@@ -10,7 +10,8 @@ metadata:
 Reply in the user's language.
 
 1. Search: `node ${CLAUDE_PLUGIN_ROOT}/knowledge/kb.mjs search "<question in English keywords>" --top 8`
-   (from inside the plugin you can use the relative path `../../knowledge/kb.mjs`).
+   (from inside the plugin you can use the relative path `../../knowledge/kb.mjs`). The first search after a
+   change to the notes rebuilds the index (about 1 s); later ones take about 0.1 s. Partial words work too.
    Narrow with `--tier topics` (original syntheses), `--tier open` (full open courses and OWASP),
    `--tier library` (reading guides), `--tier private` (the owner's local library, if present).
 2. Read the best 1–3 sections: `node …/kb.mjs show <path>:<line>` or open the file.

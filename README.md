@@ -190,6 +190,22 @@ runs a BM25 search across three tiers:
 Numbers are current: WCAG 2.2 AA and the European Accessibility Act (in force since 28 June 2025),
 OWASP Top 10:2025, ASVS 5.0, and Core Web Vitals thresholds (LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1 at p75).
 
+**How the search works.** No server, no database, no internet: plain Node over Markdown files.
+
+1. Every note is split into sections at its headings.
+2. An **inverted index** maps each word to the sections that contain it and how often. It is saved
+   to `knowledge/.cache/` and rebuilt only when a note is added, changed or removed
+   (`node knowledge/kb.mjs index` forces it).
+3. A query visits only the sections listed under its own words and ranks them with **BM25**.
+   Heading words count double, the aliases in `knowledge/INDEX.md` add synonyms (INP → interaction
+   to next paint), and the original notes in `topics/` come first.
+4. The vocabulary is kept sorted, so a **binary search** completes partial words: `accessib` finds
+   accessibility and accessible.
+5. A **min-heap** keeps only the best results instead of sorting them all.
+
+A search from the command line takes about 0.1 s (it was 0.6–0.9 s before the index), and about
+1 ms inside a running process.
+
 ## Quality gates and hooks
 
 Hooks are plain Node, so they work the same on Windows, macOS and Linux.

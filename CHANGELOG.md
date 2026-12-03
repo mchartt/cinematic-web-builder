@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 (2026-12-03)
+
+### Changed
+- Knowledge search uses an inverted index cached on disk (rebuilt only when a note changes), binary search
+  over the sorted vocabulary for partial words, and a min-heap for the top results. Same ranking as
+  before (golden test); a command-line search drops from 0.6–0.9 s to about 0.1 s.
+- New command: `node knowledge/kb.mjs index`.
+
 ## 3.0.0 (2026-12-03)
 
 A rewrite around one entry point and the whole life of a site. See [docs/MIGRATION-v3.md](docs/MIGRATION-v3.md).

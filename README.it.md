@@ -193,6 +193,22 @@ fa una ricerca BM25 su tre livelli:
 I numeri sono aggiornati: WCAG 2.2 AA e European Accessibility Act (in vigore dal 28 giugno 2025),
 OWASP Top 10:2025, ASVS 5.0 e soglie dei Core Web Vitals (LCP ≤ 2,5 s, INP ≤ 200 ms, CLS ≤ 0,1 al 75° percentile).
 
+**Come funziona la ricerca.** Niente server, database o internet: solo Node che legge file Markdown.
+
+1. Ogni scheda viene divisa in sezioni seguendo i titoli.
+2. Un **indice invertito** associa a ogni parola le sezioni che la contengono e quante volte. È
+   salvato in `knowledge/.cache/` e si ricostruisce solo quando una scheda viene aggiunta,
+   cambiata o tolta (`node knowledge/kb.mjs index` lo forza).
+3. Una domanda visita solo le sezioni elencate sotto le sue parole e le ordina con **BM25**. Le
+   parole dei titoli contano il doppio, gli alias in `knowledge/INDEX.md` aggiungono sinonimi
+   (INP → interaction to next paint) e le schede originali di `topics/` vengono prima.
+4. Il vocabolario è tenuto in ordine, così una **ricerca binaria** completa le parole a metà:
+   `accessib` trova accessibility e accessible.
+5. Un **min-heap** tiene solo i risultati migliori invece di ordinarli tutti.
+
+Una ricerca da terminale impiega circa 0,1 s (prima dell'indice erano 0,6–0,9 s) e circa 1 ms
+dentro un processo già avviato.
+
 ## Cancelli di qualità e hook
 
 Gli hook sono in Node puro, quindi funzionano allo stesso modo su Windows, macOS e Linux.
