@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cinematic-web-builder promo</title>
+<link rel="stylesheet" href="devices.css">
+<style>
+  :root { --ink: #f4f1ea; --muted: #9d9ba3; --accent: #ff5a2c; --violet: #8b7bff; --ok: #3ddc84; --line: rgba(255,255,255,.1); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #09090b; }
+  body { position: relative; font-family: "Inter", system-ui, sans-serif; color: var(--ink); }
+  .bg { position: absolute; inset: 0;
+    background: radial-gradient(900px 600px at var(--gx, 70%) var(--gy, 40%), rgba(255,90,44,.28), transparent 70%),
+                radial-gradient(800px 560px at 96% 96%, rgba(139,123,255,.24), transparent 70%), #09090b; }
+  .grid { position: absolute; inset: 0; opacity: .45;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 60px 60px; mask-image: radial-gradient(ellipse 75% 80% at 60% 50%, #000 30%, transparent 85%); }
+  .scene { position: absolute; inset: 0; display: none; }
+  .scene.on { display: block; }
+  .center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .eyebrow { display: inline-flex; gap: 12px; align-items: center; padding: 10px 20px 10px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); font: 500 24px/1 Inter; color: #d9d7de; }
+  .eyebrow b { width: 11px; height: 11px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px var(--accent); }
+  .huge { font: 800 150px/.95 Inter; letter-spacing: -.05em; }
+  .big { font: 800 96px/1 Inter; letter-spacing: -.04em; }
+  .grad { background: linear-gradient(92deg, #fff 10%, #ffb9a2 55%, var(--accent) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { font: 400 36px/1.4 Inter; color: var(--muted); }
+  .label { position: absolute; left: 120px; top: 96px; font: 600 26px/1 Inter; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .title { position: absolute; left: 120px; top: 140px; font: 800 64px/1.05 Inter; letter-spacing: -.035em; max-width: 1720px; white-space: nowrap; }
+  /* terminal */
+  .term { position: absolute; left: 120px; top: 300px; width: 1060px; height: 640px; border-radius: 22px; overflow: hidden;
+    background: #111214; box-shadow: 0 0 0 1px var(--line), 0 40px 120px rgba(0,0,0,.6); }
+  .term__bar { height: 52px; display: flex; gap: 12px; align-items: center; padding: 0 22px; background: #1b1c1f; color: #77767c; font: 500 20px/1 Inter; }
+  .term__bar i { width: 15px; height: 15px; border-radius: 50%; display: block; }
+  .term__body { padding: 34px 38px; font: 500 30px/1.55 ui-monospace, "JetBrains Mono", "DejaVu Sans Mono", monospace; color: #e7e5ea; }
+  .prompt { color: var(--accent); }
+  .route { color: var(--ok); }
+  .dim { color: #75747b; }
+  .caret { display: inline-block; width: 16px; height: 34px; background: var(--ink); vertical-align: -6px; }
+  .phases { position: absolute; left: 1260px; top: 300px; width: 540px; display: grid; gap: 12px; }
+  .phase { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 14px; font: 600 26px/1 Inter;
+    background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px var(--line); color: #6f6e75; }
+  .phase span { font: 600 20px/1 ui-monospace, monospace; width: 36px; color: inherit; }
+  .phase.lit { color: var(--ink); background: rgba(255,90,44,.12); box-shadow: inset 0 0 0 1px rgba(255,90,44,.5); }
+  /* concepts */
+  .cards { position: absolute; left: 120px; top: 330px; display: flex; gap: 40px; }
+  .card { width: 530px; border-radius: 24px; padding: 34px; background: #121316; box-shadow: 0 0 0 1px var(--line), 0 30px 80px rgba(0,0,0,.5); }
+  .card h3 { font: 800 44px/1 Inter; letter-spacing: -.03em; }
+  .card p { margin-top: 12px; font: 400 24px/1.4 Inter; color: var(--muted); height: 68px; }
+  .swatches { margin-top: 26px; display: flex; height: 120px; border-radius: 14px; overflow: hidden; }
+  .swatches div { flex: 1; }
+  .meter { margin-top: 26px; height: 12px; border-radius: 99px; background: rgba(255,255,255,.07); overflow: hidden; }
+  .meter div { height: 100%; background: linear-gradient(90deg, var(--violet), var(--accent)); width: 0; }
+  .meter-label { margin-top: 12px; font: 500 20px/1 Inter; color: var(--muted); }
+  .card.chosen { box-shadow: 0 0 0 3px var(--accent), 0 30px 90px rgba(255,90,44,.25); }
+  .badge { display: inline-block; margin-top: 18px; padding: 8px 14px; border-radius: 10px; background: var(--accent); color: #140a06; font: 700 20px/1 Inter; }
+  .tokens { position: absolute; left: 120px; top: 900px; font: 500 24px/1 ui-monospace, monospace; color: var(--muted); }
+  .tokens b { color: var(--ink); font-weight: 600; }
+  /* showcase */
+  .stage { position: absolute; left: 50%; top: 90px; transform: translateX(-56%); }
+  .stage .phone { position: absolute; right: -190px; top: 210px; }
+  .shot { position: absolute; inset: 0; }
+  .cap { position: absolute; left: 0; right: 0; bottom: 34px; text-align: center; font: 600 28px/1 Inter; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  /* gates */
+  .gates { position: absolute; left: 120px; top: 320px; width: 1680px; display: grid; gap: 18px; }
+  .gate { display: grid; grid-template-columns: 70px 1fr 300px; align-items: center; padding: 24px 32px; border-radius: 18px;
+    background: #121316; box-shadow: 0 0 0 1px var(--line); font: 600 34px/1.2 Inter; }
+  .gate .who { font: 500 22px/1 ui-monospace, monospace; color: var(--muted); display: block; margin-top: 8px; }
+  .gate .st { justify-self: end; font: 700 26px/1 Inter; padding: 12px 18px; border-radius: 12px; background: rgba(255,255,255,.06); color: var(--muted); }
+  .gate .st.ok { background: rgba(61,220,132,.14); color: var(--ok); }
+  .gate .st.bad { background: rgba(255,90,44,.16); color: var(--accent); }
+  .dot { width: 22px; height: 22px; border-radius: 50%; background: #3a3a40; }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 14px var(--ok); }
+  .dot.bad { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+  /* lanes */
+  .lanes { position: absolute; left: 120px; top: 320px; width: 1680px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .lane { padding: 34px; border-radius: 22px; background: #121316; box-shadow: 0 0 0 1px var(--line); }
+  .lane code { font: 700 34px/1 ui-monospace, monospace; color: var(--accent); }
+  .lane p { margin-top: 16px; font: 400 26px/1.4 Inter; color: var(--muted); }
+  .kb { position: absolute; left: 120px; top: 880px; font: 500 30px/1.4 Inter; color: var(--muted); }
+  .kb b { color: var(--ink); }
+  /* outro */
+  .install { margin-top: 56px; font: 500 34px/1 ui-monospace, monospace; padding: 22px 30px; border-radius: 16px; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px var(--line); }
+  .star { margin-top: 44px; display: inline-flex; align-items: center; gap: 16px; padding: 22px 36px; border-radius: 999px;
+    background: var(--accent); color: #140a06; font: 800 44px/1 Inter; letter-spacing: -.01em; box-shadow: 0 20px 60px rgba(255,90,44,.4); }
+  .url { margin-top: 30px; font: 500 30px/1 Inter; color: var(--muted); }
+  .fade { position: absolute; inset: 0; background: #09090b; pointer-events: none; }
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div><div class="grid"></div>
+
+<section class="scene" id="s1">
+  <div class="center">
+    <span class="eyebrow"><b></b>Claude Code plugin · open source</span>
+    <div class="huge" style="margin-top:56px" id="s1a">One sentence.</div>
+    <div class="huge grad" id="s1b">A live website.</div>
+  </div>
+</section>
+
+<section class="scene" id="s2">
+  <div class="label">1 · Just say it</div>
+  <div class="title">A router reads your project and picks the path.</div>
+  <div class="term"><div class="term__bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>&nbsp; claude</div>
+    <div class="term__body"><div><span class="prompt">&gt;</span> <span id="typed"></span><span class="caret" id="caret"></span></div>
+      <div id="r1" class="dim" style="margin-top:26px">● start · reading docs/state.md… no project yet</div>
+      <div id="r2" class="route">→ New site · build-site · guided mode</div>
+      <div id="r3" class="dim" style="margin-top:26px">I'll explain every choice and ask you only for decisions.</div>
+    </div></div>
+  <div class="phases" id="phases"></div>
+</section>
+
+<section class="scene" id="s3">
+  <div class="label">2 · Design before code</div>
+  <div class="title">Named concepts. An independent critic. Then a token system.</div>
+  <div class="cards" id="cards"></div>
+  <div class="tokens" id="tokens">tokens.css · <b>--color-accent</b> · <b>--space-4</b> · <b>--font-display</b> · DESIGN.md · contrast computed</div>
+</section>
+
+<section class="scene" id="s4">
+  <div class="shot" id="shots"></div>
+  <div class="cap" id="cap"></div>
+</section>
+
+<section class="scene" id="s5">
+  <div class="label">3 · Gates, not hopes</div>
+  <div class="title">Every phase ends with a check that can say no.</div>
+  <div class="gates" id="gates"></div>
+</section>
+
+<section class="scene" id="s6">
+  <div class="label">4 · The whole life of a site</div>
+  <div class="title">Six lanes. One entry point.</div>
+  <div class="lanes" id="lanes"></div>
+  <div class="kb" id="kb">Answers cite sources: <b>87 original topic notes</b> · <b>web.dev Learn</b> · <b>OWASP Cheat Sheets</b> · <b>ASVS 5.0</b></div>
+</section>
+
+<section class="scene" id="s7">
+  <div class="center">
+    <span class="eyebrow"><b></b>Free · MIT · Windows · macOS · Linux</span>
+    <div class="big" style="margin-top:46px">Cinematic <span class="grad">Web Builder</span></div>
+    <div class="install" id="install">/plugin marketplace add mchartt/cinematic-web-builder</div>
+    <div class="star" id="star">⭐ Leave me a star</div>
+    <div class="url">github.com/mchartt/cinematic-web-builder</div>
+  </div>
+</section>
+
+<div class="fade" id="fade"></div>
+
+<script type="module">
+import { macbook, iphone } from './devices.js';
+
+// Timeline in seconds. Each scene is rendered to its own file by render-promo.py.
+export const SCENES = [
+  { id: 's1', start: 0, end: 5 },
+  { id: 's2', start: 5, end: 15 },
+  { id: 's3', start: 15, end: 24 },
+  { id: 's4', start: 24, end: 35 },
+  { id: 's5', start: 35, end: 44 },
+  { id: 's6', start: 44, end: 52 },
+  { id: 's7', start: 52, end: 60 },
+];
+const FADE = 0.35;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const span = (t, a, b) => ease((t - a) / (b - a));
+const $ = (id) => document.getElementById(id);
+const show = (el, p, dy = 30) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * dy}px)`; };
+
+// --- static content -----------------------------------------------------------------------
+const PHASES = ['setup', 'interview', 'goals', 'site-type', 'architecture', 'design', 'assets', 'build', 'verify', 'deploy', 'recipes'];
+$('phases').innerHTML = PHASES.map((p, i) => `<div class="phase"><span>${String(i).padStart(2, '0')}</span>${p}</div>`).join('');
+
+const CONCEPTS = [
+  { name: 'Chalk & Rope', text: 'Raw concrete, chalk white, rope orange. Big condensed type.', colors: ['#efebe4', '#2b2a28', '#e8622c', '#b7b0a4'], score: .64 },
+  { name: 'Night Wall', text: 'Dark wall, neon holds, motion that climbs as you scroll.', colors: ['#0f1115', '#1f8cff', '#ffd23f', '#e8e8ec'], score: .88 },
+  { name: 'Summit Paper', text: 'Topographic lines, paper tones, calm editorial grid.', colors: ['#f3efe6', '#40523f', '#c9a86a', '#1d1d1b'], score: .71 },
+];
+$('cards').innerHTML = CONCEPTS.map((c, i) => `<div class="card" id="card${i}"><h3>${c.name}</h3><p>${c.text}</p>
+  <div class="swatches">${c.colors.map((x) => `<div style="background:${x}"></div>`).join('')}</div>
+  <div class="meter"><div id="meter${i}"></div></div><div class="meter-label">design-critic · fit to the brief</div>
+  <span class="badge" id="badge${i}" style="opacity:0">Chosen</span></div>`).join('');
+
+const SHOTS = [
+  ['shots/elias-monroe.png', 'Editorial author site', 'cover', '58% 0'],
+  ['shots/corbel-dashboard.png', 'Dashboard · App Mode', 'contain', '0% 0'],
+  ['shots/clothing-rail.png', 'Interactive clothing rail', 'contain', '45% 0'],
+  ['shots/kedhareswer.png', 'Fashion campaign', 'cover', '60% 0'],
+];
+$('shots').innerHTML = SHOTS.map(([src, , fit, pos], i) => `<div class="shot" id="shot${i}"><div class="stage">${macbook(src, { width: 1160, fit, position: 'center top', background: '#111' })}<div class="phone">${iphone(src, { width: 300, position: pos })}</div></div></div>`).join('');
+
+const GATES = [
+  ['Text contrast ≥ 4.5:1', 'hook · after every edit', 'fail-then-fix'],
+  ['Colours and fonts come from design tokens', 'hook · after every edit', 'ok'],
+  ['Accessibility: WCAG 2.2 AA, axe', 'qa-tester · verify', 'ok'],
+  ['Core Web Vitals budget: LCP ≤ 2.5 s · INP ≤ 200 ms · CLS ≤ 0.1', 'qa-tester · Lighthouse', 'ok'],
+  ['OWASP ASVS 5.0 review · headers · CSP', 'security-reviewer · before deploy', 'ok'],
+];
+$('gates').innerHTML = GATES.map(([t, who], i) => `<div class="gate" id="gate${i}"><span class="dot" id="dot${i}"></span><div>${t}<span class="who">${who}</span></div><span class="st" id="st${i}">checking…</span></div>`).join('');
+
+const LANES = [
+  ['build-site', 'Idea → live site. Guided or studio mode.'],
+  ['change-site', 'New pages, features, fixes. Smallest safe change.'],
+  ['redesign-site', 'Audit first. Keep what works and the SEO.'],
+  ['audit-site', 'Honest scorecard for any URL. Read-only.'],
+  ['secure-site', 'Threat model, ASVS level, headers, forms.'],
+  ['maintain-site', 'Updates, backups, monitoring, freshness.'],
+];
+$('lanes').innerHTML = LANES.map(([n, p], i) => `<div class="lane" id="lane${i}"><code>${n}</code><p>${p}</p></div>`).join('');
+
+const SENTENCE = 'Make me a website for my climbing gym';
+
+// --- one function per scene: draws the scene at local time t (seconds) ----------------------
+const DRAW = {
+  s1(t) {
+    show($('s1a'), span(t, .2, 1.1), 40);
+    show($('s1b'), span(t, 1.4, 2.4), 40);
+    document.body.style.setProperty('--gx', `${60 + t * 2}%`);
+  },
+  s2(t) {
+    const typed = Math.floor(clamp((t - .4) / 2.6) * SENTENCE.length);
+    $('typed').textContent = SENTENCE.slice(0, typed);
+    $('caret').style.opacity = typed < SENTENCE.length || Math.floor(t * 2) % 2 ? 1 : 0;
+    show($('r1'), span(t, 3.3, 3.8), 10);
+    show($('r2'), span(t, 4.0, 4.5), 10);
+    show($('r3'), span(t, 4.8, 5.3), 10);
+    [...$('phases').children].forEach((el, i) => {
+      show(el, span(t, .3 + i * .08, .8 + i * .08), 16);
+      el.classList.toggle('lit', t > 5.4 + i * .36);
+    });
+  },
+  s3(t) {
+    CONCEPTS.forEach((c, i) => {
+      show($(`card${i}`), span(t, .2 + i * .35, 1 + i * .35), 50);
+      $(`meter${i}`).style.width = `${span(t, 2.4, 4.4) * c.score * 100}%`;
+      const chosen = i === 1 && t > 5;
+      $(`card${i}`).classList.toggle('chosen', chosen);
+      $(`badge${i}`).style.opacity = chosen ? span(t, 5, 5.4) : 0;
+      $(`card${i}`).style.filter = t > 5 && i !== 1 ? `saturate(${1 - span(t, 5, 5.6) * .7}) brightness(${1 - span(t, 5, 5.6) * .35})` : '';
+    });
+    show($('tokens'), span(t, 6.2, 7), 12);
+  },
+  s4(t) {
+    const each = 11 / SHOTS.length;
+    SHOTS.forEach((s, i) => {
+      const local = t - i * each;
+      const p = clamp(local / .6) * (1 - clamp((local - each + .3) / .6));
+      const el = $(`shot${i}`);
+      el.style.opacity = i === 0 ? (1 - clamp((local - each + .3) / .6)) : p;
+      el.style.transform = `scale(${1.04 - .04 * clamp(local / each)})`;
+    });
+    $('cap').textContent = SHOTS[Math.min(SHOTS.length - 1, Math.floor(t / each))][1];
+  },
+  s5(t) {
+    GATES.forEach(([, , mode], i) => {
+      show($(`gate${i}`), span(t, .2 + i * .25, .8 + i * .25), 24);
+      const at = 2 + i * .9;
+      const st = $(`st${i}`), dot = $(`dot${i}`);
+      let state = t < at ? 'wait' : 'ok';
+      if (mode === 'fail-then-fix' && t >= at) state = t < at + 2.2 ? 'bad' : 'ok';
+      st.className = 'st' + (state === 'ok' ? ' ok' : state === 'bad' ? ' bad' : '');
+      dot.className = 'dot' + (state === 'ok' ? ' ok' : state === 'bad' ? ' bad' : '');
+      st.textContent = state === 'wait' ? 'checking…' : state === 'bad' ? '3.1:1 · fixing' : (mode === 'fail-then-fix' ? '✓ fixed · 5.2:1' : '✓ pass');
+    });
+  },
+  s6(t) {
+    LANES.forEach((_, i) => show($(`lane${i}`), span(t, .3 + i * .22, 1 + i * .22), 30));
+    show($('kb'), span(t, 3.2, 4), 14);
+  },
+  s7(t) {
+    document.body.style.setProperty('--gx', '50%');
+    show($('install'), span(t, .9, 1.6), 20);
+    const s = span(t, 1.8, 2.6);
+    $('star').style.opacity = s;
+    $('star').style.transform = `scale(${.85 + .15 * s + Math.sin(Math.max(0, t - 2.6) * 3) * .015})`;
+  },
+};
+
+// Moves every element to time t (seconds from the start of the film). Deterministic.
+window.seek = (t) => {
+  const scene = SCENES.find((s) => t >= s.start && t < s.end) ?? SCENES.at(-1);
+  for (const s of SCENES) $(s.id).classList.toggle('on', s === scene);
+  const local = t - scene.start;
+  DRAW[scene.id](local);
+  const edge = Math.min(local, scene.end - scene.start - local);
+  $('fade').style.opacity = scene.id === 's1' && local < FADE ? 1 - local / FADE : clamp(1 - edge / FADE) * (scene.id === 's7' && local > 4 ? 0 : 1);
+};
+window.SCENES = SCENES;
+await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+await document.fonts.ready;
+window.seek(0);
+document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

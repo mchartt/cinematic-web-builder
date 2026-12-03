@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>scroll-film engine example</title>
+  <meta name="description" content="Example page of the cinematic-web-builder scroll-film engine.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='7' fill='%23e8b04a'/%3E%3C/svg%3E">
+  <style>
+    /* Example design tokens: in a real project they live in src/styles/tokens.css */
+    :root {
+      --color-ink: #f5f3ef;
+      --color-ink-on-light: #14110f;
+      --color-accent: #e8b04a;
+      --font-display: Georgia, 'Times New Roman', serif;
+      --font-text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --space-gutter: clamp(16px, 4vw, 48px);
+      --film-seam-color: #101010;   /* overwritten by the engine with the sampled colour */
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #0b0b0b; color: var(--color-ink); font-family: var(--font-text); }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; justify-content: space-between;
+      align-items: center; padding: 18px var(--space-gutter); color: var(--color-ink);
+      transition: color 0.4s ease;
+    }
+    .site-header::before {   /* soft scrim: the header never sits on the bare film */
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 180%; z-index: -1;
+      background: linear-gradient(to bottom, rgba(8, 4, 2, 0.62), rgba(8, 4, 2, 0));
+    }
+    .site-header--on-light { color: var(--color-ink-on-light); }
+    .site-header--on-light::before { background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)); }
+    .brand-name { font-family: var(--font-display); font-size: 1.4rem; letter-spacing: 0.04em; color: inherit; text-decoration: none; }
+    .site-nav a { color: inherit; margin-left: 20px; text-decoration: none; }
+
+    .chapter-indicator { position: fixed; left: var(--space-gutter); bottom: 24px; z-index: 10; width: 160px; font-size: 0.8rem; }
+    .chapter-indicator__bar { height: 2px; background: currentColor; transform-origin: left; transform: scaleX(0); margin-top: 6px; }
+
+    .film { position: relative; height: 600vh; }
+    .film__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+    .film__canvas { display: block; width: 100%; height: 100%; }
+    .film__seam-fade {   /* final fade towards the colour of the next section */
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(to bottom, transparent, var(--film-seam-color));
+      opacity: var(--film-seam-fade, 0);
+    }
+    .beat {
+      position: absolute; left: var(--space-gutter); bottom: 18vh; max-width: min(560px, 80vw);
+      visibility: hidden; will-change: opacity, transform;
+    }
+    .beat h1, .beat h2 { font-family: var(--font-display); font-weight: 400; margin: 0 0 8px; font-size: clamp(2rem, 6vw, 4.5rem); line-height: 1.02; }
+    .beat p { margin: 0; font-size: 1.1rem; }
+    .beat::before {
+      content: ""; position: absolute; z-index: -1; inset: -70% -24% -70% -14%;
+      background: radial-gradient(60% 58% at 22% 50%, rgba(6, 3, 1, 0.72), rgba(6, 3, 1, 0.42) 45%, transparent 78%);
+    }
+
+    .after-film { background: var(--film-seam-color); }
+    .content-section { min-height: min(92vh, 900px); display: grid; place-items: center; padding: 64px var(--space-gutter); }
+    .content-section .wrap { max-width: 760px; }
+    .content-section h2 { font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 5rem); margin: 0 0 16px; font-weight: 400; }
+    .call-to-action {
+      display: inline-block; margin-top: 24px; padding: 16px 28px; border-radius: 999px;
+      background: var(--color-accent); color: #1a1206; font-weight: 600; text-decoration: none;
+    }
+    .call-to-action:focus-visible, .site-nav a:focus-visible, .brand-name:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+    footer { padding: 32px var(--space-gutter); background: #0b0b0b; font-size: 0.9rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-header, .beat { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <a class="brand-name" href="./">Fractal</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="#story">Story</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="chapter-indicator" aria-hidden="true">
+    <span id="chapter-label"></span>
+    <div class="chapter-indicator__bar" id="chapter-bar"></div>
+  </div>
+
+  <main>
+    <section class="film" id="film" aria-label="Introduction">
+      <div class="film__stage">
+        <canvas class="film__canvas" id="film-canvas" role="img" aria-label="A journey into a warm-coloured fractal"></canvas>
+        <div class="film__seam-fade"></div>
+        <div class="beat" data-beat-in="-0.1" data-beat-peak="0" data-beat-out="0.16">
+          <h1>Every detail holds another.</h1>
+          <p>Mathematics you look at like a landscape.</p>
+        </div>
+        <div class="beat" data-beat-in="0.3" data-beat-peak="0.4" data-beat-out="0.52">
+          <h2>Infinite, but made to measure.</h2>
+        </div>
+        <div class="beat" data-beat-in="0.72" data-beat-peak="0.84" data-beat-out="2">
+          <h2>The rest you discover up close.</h2>
+        </div>
+      </div>
+    </section>
+
+    <div class="after-film">
+      <section class="content-section" id="story">
+        <div class="wrap">
+          <h2>A story born from an equation</h2>
+          <p>Sections below the film start from the exact colour of the last frame: the passage has no seam.</p>
+          <a class="call-to-action" href="#contact">Book a visit</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer id="contact">scroll-film engine example · cinematic-web-builder</footer>
+
+  <script type="module">
+    import { createScrollFilm } from '../index.js';
+
+    createScrollFilm({
+      section: document.getElementById('film'),
+      canvas: document.getElementById('film-canvas'),
+      filmInfoUrl: 'film/desktop/film.json',
+      mobileFilmInfoUrl: 'film/mobile/film.json',
+      beats: document.querySelectorAll('.beat'),
+      header: document.getElementById('site-header'),
+      chapterIndicator: {
+        labelElement: document.getElementById('chapter-label'),
+        barElement: document.getElementById('chapter-bar'),
+        chapters: [
+          { title: 'I. The threshold', startsAt: 0 },
+          { title: 'II. Inside', startsAt: 0.34 },
+          { title: 'III. The centre', startsAt: 0.7 },
+        ],
+      },
+    }).catch((error) => console.error('Film not started:', error));
+  </script>
+</body>
+</html>

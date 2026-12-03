@@ -1,0 +1,20 @@
+cinematic-web-builder
+Copyright (c) 2026 Matteo Cesandri. Licensed under the MIT License (see LICENSE).
+
+This plugin bundles third-party work. Each keeps its own licence:
+
+- skills/impeccable/ and agents/impeccable-*.md
+  Impeccable (https://github.com/pbakaus/impeccable), Apache License 2.0.
+  See skills/impeccable/LICENSE and skills/impeccable/NOTICE. Unmodified.
+
+- skills/cinematic-ui/
+  Cinematic UI 2.0, Director's Cut (https://github.com/akseolabs-seo/cinematic-ui), MIT License.
+  See skills/cinematic-ui/LICENSE and skills/cinematic-ui/UPSTREAM.md.
+
+- knowledge/open/
+  Open-licensed documentation reproduced with attribution. Each source folder holds a
+  LICENSE-NOTE.md with the licence (for example CC BY 4.0 or CC BY-SA 4.0), the original URL
+  and the list of changes. Share-alike material stays under its share-alike licence.
+
+The files in knowledge/topics/ and knowledge/library/ are original works by the plugin authors,
+released under the MIT License. They cite books and articles as sources; they do not reproduce them.

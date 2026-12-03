@@ -1,0 +1,8 @@
+.superpowers/
+node_modules/
+.DS_Store
+.env
+# Owner's personal library: never committed, never pushed (copyrighted texts)
+private/library/
+__pycache__/
+tools/render/_promo/

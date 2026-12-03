@@ -1,0 +1,85 @@
+{
+  "description": "Rules for every site: placeholder text and content not yet provided. Applied to visible text and to alternative texts (alt, aria-label, title), never to technical attributes such as form placeholders.",
+  "rules": [
+    {
+      "id": "lorem-ipsum",
+      "pattern": "lorem\\s+ipsum",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Dummy 'lorem ipsum' text left on the page",
+      "fix": "Replace it with real copy from the brief or ask the person for the content"
+    },
+    {
+      "id": "placeholder-to-provide",
+      "pattern": "\\[TO PROVIDE[^\\]]*\\]",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Content still to be provided by the person",
+      "fix": "Ask for the missing data: never invent it"
+    },
+    {
+      "id": "placeholder-da-fornire",
+      "pattern": "\\[DA FORNIRE[^\\]]*\\]",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Content still to be provided by the person (v2 marker)",
+      "fix": "Ask for the missing data: never invent it"
+    },
+    {
+      "id": "work-markers",
+      "pattern": "\\b(TODO|FIXME|TBD|XXX)\\b",
+      "flags": "",
+      "severity": "error",
+      "reason": "Pending-work marker visible to visitors",
+      "fix": "Complete the content or remove the marker"
+    },
+    {
+      "id": "word-placeholder",
+      "pattern": "\\bplaceholder\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "The word 'placeholder' appears in visible text",
+      "fix": "Replace with real content"
+    },
+    {
+      "id": "template-text-en",
+      "pattern": "\\byour\\s+(headline|text|copy|tagline|title|description)\\s+here\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Template sample text (English)",
+      "fix": "Write the real copy"
+    },
+    {
+      "id": "template-text-it",
+      "pattern": "\\b(inserisci|scrivi)\\s+(qui\\s+)?(il|la|un|una|lo)\\s+(titolo|testo|descrizione|sottotitolo)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Template sample text (Italian)",
+      "fix": "Write the real copy"
+    },
+    {
+      "id": "sample-text-it",
+      "pattern": "\\btesto\\s+(di\\s+esempio|segnaposto|fittizio)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Text declared as a sample (Italian)",
+      "fix": "Write the real copy"
+    },
+    {
+      "id": "example-email",
+      "pattern": "\\b[\\w.+-]+@(example|esempio)\\.(com|it|org)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Example email address",
+      "fix": "Use the real address provided by the person"
+    },
+    {
+      "id": "sample-text-en",
+      "pattern": "\\b(sample|dummy|filler)\\s+(text|copy|content)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Text declared as a sample (English)",
+      "fix": "Write the real copy"
+    }
+  ]
+}

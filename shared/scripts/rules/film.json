@@ -1,0 +1,109 @@
+{
+  "description": "Rules for cinematic sites: copy must not narrate the trick (scroll, camera, shot) but sell the brand. Someone who cannot see the film must read every line as an ad for the product.",
+  "rules": [
+    {
+      "id": "how-to-read-en",
+      "pattern": "how\\s+to\\s+read\\s+this\\s+(page|site)",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Tells the visitor how to read the page",
+      "fix": "Remove the sentence: if the film works it needs no explanation"
+    },
+    {
+      "id": "how-to-read-it",
+      "pattern": "come\\s+leggere\\s+(questa|questo|la|il)\\s+(pagina|sito)",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Tells the visitor how to read the page",
+      "fix": "Remove the sentence: if the film works it needs no explanation"
+    },
+    {
+      "id": "as-you-scroll-en",
+      "pattern": "\\bas\\s+you\\s+scroll\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Narrates scrolling instead of letting people live it",
+      "fix": "Rewrite about the product, not the movement"
+    },
+    {
+      "id": "as-you-scroll-it",
+      "pattern": "\\bmentre\\s+(scorri|scorrete|scendi|scendete)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Narrates scrolling instead of letting people live it",
+      "fix": "Rewrite about the product, not the movement"
+    },
+    {
+      "id": "scroll-instructions-en",
+      "pattern": "\\b(keep|continue)\\s+scrolling\\b|\\bscroll\\s+(down|on|further)\\b|\\bscroll\\s+to\\s+(begin|start|continue|explore|discover)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Scroll instructions in the copy",
+      "fix": "If a hint is needed, use an animated icon with aria-hidden, not a sentence"
+    },
+    {
+      "id": "scroll-instructions-it",
+      "pattern": "\\b(continua|continuate|continuare)\\s+a\\s+scorrere\\b|\\bscorri\\s+(verso\\s+il\\s+basso|giù|in\\s+basso|per\\s+(iniziare|scoprire|continuare|esplorare))\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Scroll instructions in the copy",
+      "fix": "If a hint is needed, use an animated icon with aria-hidden, not a sentence"
+    },
+    {
+      "id": "page-talks-about-itself-en",
+      "pattern": "\\bthis\\s+(page|site|website)\\s+(is|was|will|shows|explains|tells)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "The page talks about itself",
+      "fix": "Talk about the brand, not the page"
+    },
+    {
+      "id": "page-talks-about-itself-it",
+      "pattern": "\\b(questa\\s+pagina|questo\\s+sito)\\s+(è|era|sarà|mostra|spiega|racconta)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "The page talks about itself",
+      "fix": "Talk about the brand, not the page"
+    },
+    {
+      "id": "one-shot-technique-en",
+      "pattern": "\\b(one|a)\\s+(single|continuous|unbroken)\\s+(shot|take|camera\\s+move)\\b|\\bcontinuous\\s+(descent|scroll|journey|shot|take)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Describes the shooting technique",
+      "fix": "Visitors must live the single shot, not read about it"
+    },
+    {
+      "id": "one-shot-technique-it",
+      "pattern": "\\b(un'unica|una\\s+sola|un'unica\\s+lunga)\\s+(ripresa|inquadratura)\\b|\\bripresa\\s+continua\\b|\\bpiano\\s+sequenza\\b|\\bdiscesa\\s+continua\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Describes the shooting technique",
+      "fix": "Visitors must live the single shot, not read about it"
+    },
+    {
+      "id": "camera-moves-en",
+      "pattern": "\\b(pull[-\\s]?back|push[-\\s]?in|dolly\\s+(in|out|zoom)|tracking\\s+shot|crane\\s+shot)\\b|\\bthe\\s+camera\\s+(moves|pulls|pushes|descends|rises|glides|travels|zooms|pans|tilts)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Names a camera move in visitor-facing copy",
+      "fix": "Replace with a claim, a refusal or a line about the product"
+    },
+    {
+      "id": "camera-moves-it",
+      "pattern": "\\bla\\s+(telecamera|camera|cinepresa|ripresa|inquadratura)\\s+(scende|sale|avanza|arretra|si\\s+stringe|si\\s+allarga|si\\s+ferma|si\\s+posa|continua|scivola|entra|esce|attraversa)\\b|\\bcarrellata\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Names a camera move in visitor-facing copy",
+      "fix": "Replace with a claim, a refusal or a line about the product"
+    },
+    {
+      "id": "framing-en",
+      "pattern": "\\b(the\\s+)?(frame|lens|shot)\\s+(narrows|widens|holds|rests|settles|comes\\s+to\\s+rest)\\b",
+      "flags": "i",
+      "severity": "error",
+      "reason": "Describes the framing instead of the brand",
+      "fix": "Rewrite about the product"
+    }
+  ]
+}

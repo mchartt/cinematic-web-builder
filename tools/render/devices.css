@@ -1,0 +1,140 @@
+/* Device frames for README imagery. Pure CSS, no images: scale with --w on each device.
+   MacBook Pro 14" (Space Black) and iPhone Pro (titanium) with Dynamic Island and side buttons. */
+
+/* ---------- MacBook Pro ---------- */
+.mbp { --w: 640px; position: relative; width: var(--w); }
+.mbp__lid {
+  position: relative;
+  padding: calc(var(--w) * .021) calc(var(--w) * .021) calc(var(--w) * .03);
+  border-radius: calc(var(--w) * .034) calc(var(--w) * .034) calc(var(--w) * .01) calc(var(--w) * .01);
+  background: #050506;
+  box-shadow:
+    0 0 0 calc(var(--w) * .0032) #3c3d42,             /* aluminium rim */
+    0 0 0 calc(var(--w) * .0048) #1b1c1f,
+    inset 0 0 0 1px rgba(255,255,255,.06),
+    0 calc(var(--w) * .05) calc(var(--w) * .09) rgba(0,0,0,.55);
+}
+.mbp__screen {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: calc(var(--w) * .011) calc(var(--w) * .011) calc(var(--w) * .004) calc(var(--w) * .004);
+  background: #111;
+}
+.mbp__screen img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+.mbp__notch {
+  position: absolute; left: 50%; top: 0; z-index: 3; transform: translateX(-50%);
+  width: 11.5%; height: 3.3%;
+  background: #050506;
+  border-radius: 0 0 calc(var(--w) * .012) calc(var(--w) * .012);
+}
+.mbp__notch::after {           /* camera lens */
+  content: ""; position: absolute; left: 50%; top: 32%; transform: translateX(-50%);
+  width: calc(var(--w) * .0085); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a4a6a 0 18%, #0d1220 40%, #000 72%);
+}
+.mbp__label {
+  position: absolute; left: 50%; bottom: calc(var(--w) * .0085); transform: translateX(-50%);
+  font: 500 calc(var(--w) * .0125)/1 "Inter", system-ui, sans-serif; letter-spacing: .02em;
+  color: #6c6d73; white-space: nowrap;
+}
+.mbp__glare {                  /* soft reflection across the glass */
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 38%);
+}
+.mbp__base {
+  position: relative; left: -8.5%; width: 117%;
+  height: calc(var(--w) * .026);
+  margin-top: -1px;
+  border-radius: calc(var(--w) * .003) calc(var(--w) * .003) calc(var(--w) * .05) calc(var(--w) * .05) / calc(var(--w) * .003) calc(var(--w) * .003) calc(var(--w) * .022) calc(var(--w) * .022);
+  background: linear-gradient(180deg, #7a7c82 0%, #45474c 14%, #2b2c30 50%, #151618 100%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 calc(var(--w) * .02) calc(var(--w) * .04) rgba(0,0,0,.6);
+}
+.mbp__base::before {           /* thumb groove to open the lid */
+  content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+  width: 14%; height: 42%;
+  border-radius: 0 0 calc(var(--w) * .014) calc(var(--w) * .014);
+  background: linear-gradient(180deg, #0e0f11, #26272b);
+  box-shadow: inset 0 -1px 0 rgba(255,255,255,.08);
+}
+.mbp__base::after {            /* contact shadow on the floor */
+  content: ""; position: absolute; left: 4%; right: 4%; bottom: calc(var(--w) * -.03);
+  height: calc(var(--w) * .03); border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.65), rgba(0,0,0,0) 70%);
+  z-index: -1;
+}
+
+/* ---------- iPhone Pro ---------- */
+.iph { --w: 200px; position: relative; width: var(--w); aspect-ratio: 393 / 852; }
+.iph__frame {
+  position: absolute; inset: 0;
+  border-radius: calc(var(--w) * .175);
+  padding: calc(var(--w) * .014);
+  background:
+    linear-gradient(135deg, #8a8b90 0%, #3b3c40 12%, #5d5e63 30%, #2a2b2e 55%, #6d6e73 80%, #3a3b3f 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.25),
+    0 calc(var(--w) * .1) calc(var(--w) * .16) rgba(0,0,0,.6),
+    0 calc(var(--w) * .02) calc(var(--w) * .04) rgba(0,0,0,.45);
+}
+.iph__bezel {
+  position: relative; width: 100%; height: 100%;
+  border-radius: calc(var(--w) * .16);
+  padding: calc(var(--w) * .026);
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05);
+}
+.iph__screen {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: calc(var(--w) * .135);
+  background: #111;
+}
+.iph__screen > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 0); }
+.iph__island {
+  position: absolute; left: 50%; top: calc(var(--w) * .028); z-index: 4; transform: translateX(-50%);
+  width: 32%; height: calc(var(--w) * .092); border-radius: 999px; background: #000;
+}
+.iph__island::after {          /* front camera */
+  content: ""; position: absolute; right: 11%; top: 50%; transform: translateY(-50%);
+  height: 46%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, #2d3b5c 0 16%, #0b0f1a 42%, #000 70%);
+}
+.iph__status {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 3;
+  height: calc(var(--w) * .15);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: calc(var(--w) * .012) calc(var(--w) * .085) 0 calc(var(--w) * .105);
+  font: 600 calc(var(--w) * .05)/1 "Inter", system-ui, sans-serif; letter-spacing: -.01em;
+  color: var(--status, #fff);
+}
+.iph__status svg { height: calc(var(--w) * .042); width: auto; fill: currentColor; }
+.iph__status .icons { display: flex; gap: calc(var(--w) * .017); align-items: center; }
+.iph__home {
+  position: absolute; left: 50%; bottom: calc(var(--w) * .024); z-index: 3; transform: translateX(-50%);
+  width: 36%; height: calc(var(--w) * .013); border-radius: 999px; background: var(--status, #fff); opacity: .9;
+}
+.iph__glare {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(120deg, rgba(255,255,255,.12) 0%, rgba(255,255,255,0) 32%);
+}
+.iph__btn {                    /* side buttons sit just outside the frame */
+  position: absolute; width: calc(var(--w) * .016); border-radius: calc(var(--w) * .01);
+  background: linear-gradient(90deg, #2a2b2e, #8a8b90 45%, #3a3b3e);
+  box-shadow: 0 0 1px rgba(0,0,0,.6);
+}
+.iph__btn--action { left: calc(var(--w) * -.012); top: 19%; height: 5.5%; }
+.iph__btn--volup  { left: calc(var(--w) * -.012); top: 28%; height: 9.5%; }
+.iph__btn--voldn  { left: calc(var(--w) * -.012); top: 39.5%; height: 9.5%; }
+.iph__btn--power  { right: calc(var(--w) * -.012); top: 30%; height: 14%; }
+.iph__btn--camera { right: calc(var(--w) * -.009); top: 58%; height: 7%; width: calc(var(--w) * .011);
+                    background: linear-gradient(90deg, #4a4b4f, #b9babe 50%, #4a4b4f); }
+
+/* ---------- Browser window (for flat gallery shots) ---------- */
+.win { --w: 720px; width: var(--w); border-radius: calc(var(--w) * .014); overflow: hidden;
+       background: #1a1b1e; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 30px 80px rgba(0,0,0,.55); }
+.win__bar { height: calc(var(--w) * .045); display: flex; align-items: center; gap: calc(var(--w) * .009);
+            padding: 0 calc(var(--w) * .018); background: linear-gradient(#2a2b2f, #222326); }
+.win__bar i { width: calc(var(--w) * .016); aspect-ratio: 1; border-radius: 50%; display: block; }
+.win__bar i:nth-child(1) { background: #ff5f57; } .win__bar i:nth-child(2) { background: #febc2e; } .win__bar i:nth-child(3) { background: #28c840; }
+.win__url { margin-left: calc(var(--w) * .03); flex: 1; max-width: 55%; height: 58%; border-radius: 999px; background: #17181b;
+            color: #8b8c92; font: 500 calc(var(--w) * .0165)/1 "Inter", sans-serif; display: flex; align-items: center; padding: 0 1.2em; }
+.win img { display: block; width: 100%; }

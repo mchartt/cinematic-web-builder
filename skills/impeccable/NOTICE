@@ -1,0 +1,9 @@
+Impeccable 4.12.0 (engine 0.1.32)
+Copyright the Impeccable authors (github.com/pbakaus/impeccable). https://impeccable.style
+Licensed under the Apache License, Version 2.0 (see LICENSE in this folder).
+
+This folder and the five agents/impeccable-*.md files are an unmodified copy of the
+Impeccable distribution for Claude Code, bundled in the cinematic-web-builder plugin.
+The engine binary is not included: the launcher (scripts/impeccable) downloads it from
+https://github.com/pbakaus/impeccable/releases on first use and verifies it against
+scripts/engine-checksums.txt.

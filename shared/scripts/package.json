@@ -1,0 +1,14 @@
+{
+  "name": "cinematic-web-builder-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Script di verifica del plugin cinematic-web-builder. Eseguire `npm install` una volta in questa cartella prima di usare verifica-pagina.mjs.",
+  "scripts": {
+    "postinstall": "node -e \"console.log('cinematic-web-builder: script pronti. Serve Chrome/Chromium installato, oppure CHROME_PATH.')\""
+  },
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "puppeteer-core": "^23.0.0"
+  }
+}

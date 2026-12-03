@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    {
+      "id": "hero-gym-floor",
+      "kind": "photo",
+      "description": "Weights room seen from the entrance, morning light",
+      "usage": [
+        "home/hero"
+      ],
+      "source": "ai-generated",
+      "tool": "openai:gpt-image",
+      "prompt": "Wide shot of a modern gym floor at morning light, ...",
+      "license": "Generated for this project; check provider terms",
+      "author": "",
+      "altText": "Bright weights room with dumbbell racks",
+      "original": "assets/originals/hero-gym-floor.png",
+      "optimized": [
+        "assets/optimised/hero-gym-floor-1600.webp"
+      ],
+      "costUsd": 0.07,
+      "createdAt": "2026-11-03"
+    }
+  ]
+}

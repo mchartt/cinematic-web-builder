@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>showcase</title>
+<link rel="stylesheet" href="devices.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 720px; overflow: hidden; }
+  body { position: relative; font-family: "Inter", system-ui, sans-serif; background: var(--bg, #0b0b0d); }
+  .bg { position: absolute; inset: 0;
+    background: radial-gradient(700px 460px at 50% 42%, var(--glow, rgba(255,255,255,.10)), transparent 72%); }
+  .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 160px;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.25)); }
+  .stage { position: absolute; left: 50%; top: 64px; transform: translateX(-54%); }
+  .phone { position: absolute; right: -150px; top: 150px; }
+  .caption { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center;
+    font: 500 15px/1 "Inter"; letter-spacing: .06em; text-transform: uppercase; color: var(--cap, #8a8890); }
+</style>
+</head>
+<body>
+  <div class="bg"></div><div class="floor"></div>
+  <div class="stage" id="stage"></div>
+  <div class="caption" id="caption"></div>
+<script type="module">
+  import { macbook, iphone } from './devices.js';
+  const q = new URLSearchParams(location.search);
+  const theme = q.get('theme') || 'dark';
+  if (theme === 'light') {
+    document.body.style.setProperty('--bg', '#ecebe7');
+    document.body.style.setProperty('--glow', 'rgba(255,255,255,.9)');
+    document.body.style.setProperty('--cap', '#6d6b66');
+  }
+  if (q.get('glow')) document.body.style.setProperty('--glow', q.get('glow'));
+  document.getElementById('caption').textContent = q.get('caption') || '';
+  document.getElementById('stage').innerHTML =
+    macbook(q.get('mac'), { width: 760, position: q.get('macPos') || 'center top', fit: q.get('macFit') || 'contain', background: q.get('macBg') || '#111' }) +
+    `<div class="phone">${iphone(q.get('phone') || q.get('mac'), { width: 190, position: q.get('phonePos') || '50% 0', status: q.get('phoneStatus') || '#fff' })}</div>`;
+  await Promise.all([...document.images].map(i => i.decode().catch(() => {})));
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

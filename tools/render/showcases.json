@@ -1,0 +1,81 @@
+{
+  "cover": {
+    "mac": "shots/elias-monroe.png",
+    "phone": "shots/folio.png",
+    "phonePos": "50% 0",
+    "phoneStatus": "#fff"
+  },
+  "showcases": [
+    {
+      "id": "elias-monroe",
+      "title": "Editorial author site",
+      "caption": "Editorial author site",
+      "mac": "shots/elias-monroe.png",
+      "phonePos": "58% 0",
+      "phoneStatus": "#111",
+      "theme": "light",
+      "macFit": "cover"
+    },
+    {
+      "id": "corbel-dashboard",
+      "title": "Commerce dashboard",
+      "caption": "Commerce dashboard \u00b7 App Mode",
+      "mac": "shots/corbel-dashboard.png",
+      "phonePos": "0% 0",
+      "phoneStatus": "#111",
+      "theme": "light"
+    },
+    {
+      "id": "clothing-rail",
+      "title": "Interactive clothing rail",
+      "caption": "Interactive clothing rail",
+      "mac": "shots/clothing-rail.png",
+      "phonePos": "45% 0",
+      "glow": "rgba(255,190,120,.16)"
+    },
+    {
+      "id": "kedhareswer",
+      "title": "Fashion campaign",
+      "caption": "Fashion campaign landing",
+      "mac": "shots/kedhareswer.png",
+      "phonePos": "60% 0",
+      "glow": "rgba(255,255,255,.12)",
+      "macFit": "cover"
+    },
+    {
+      "id": "folio",
+      "title": "Portfolio file",
+      "caption": "Portfolio \u00b7 tactile folio",
+      "mac": "shots/folio.png",
+      "phonePos": "50% 0",
+      "glow": "rgba(120,200,210,.16)"
+    },
+    {
+      "id": "glass-folders",
+      "title": "Glass folders",
+      "caption": "Glass file manager UI",
+      "mac": "shots/glass-folders.png",
+      "phonePos": "22% 0",
+      "glow": "rgba(255,110,80,.14)",
+      "macFit": "cover"
+    }
+  ],
+  "live": [
+    {
+      "id": "openaccessmap",
+      "url": "https://openaccessmap.onrender.com/",
+      "title": "OpenAccessMap",
+      "caption": "OpenAccessMap \u00b7 live",
+      "mac": "shots/openaccessmap-desktop.png",
+      "phone": "shots/openaccessmap-phone.png"
+    },
+    {
+      "id": "cadence-coordinator",
+      "url": "https://cadence-coordinator.onrender.com/",
+      "title": "Cadence Coordinator",
+      "caption": "Cadence Coordinator \u00b7 live",
+      "mac": "shots/cadence-coordinator-desktop.png",
+      "phone": "shots/cadence-coordinator-phone.png"
+    }
+  ]
+}

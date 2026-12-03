@@ -1,0 +1,50 @@
+{
+  "_comment": "Single source of the scroll-film numbers. Python scripts and docs read from here: change a threshold only here and write the reason in 'reasons'.",
+  "junction": {
+    "passSsim": 0.88,
+    "reviewSsim": 0.8
+  },
+  "continuity": {
+    "sampleEveryFrames": 4,
+    "cutRatioToLocalMedian": 0.6,
+    "cutAbsoluteDrop": 0.35,
+    "frozenSsim": 0.995,
+    "maxFrozenPairs": 2,
+    "localWindowPairs": 3
+  },
+  "frames": {
+    "fps": 24,
+    "desktopWidth": 1280,
+    "mobileWidth": 720,
+    "jpegQuality": 6
+  },
+  "film": {
+    "defaultClipCount": 5,
+    "defaultClipSeconds": 5,
+    "minClipSeconds": 4,
+    "maxClipSeconds": 15
+  },
+  "keyframeSize": {
+    "16:9": [
+      1536,
+      864
+    ],
+    "9:16": [
+      864,
+      1536
+    ],
+    "1:1": [
+      1152,
+      1152
+    ]
+  },
+  "reasons": {
+    "junction.passSsim": "Above 0.88 the seam between two clips is invisible even when the scroll stops exactly there (measured in the field).",
+    "junction.reviewSsim": "Between 0.80 and 0.88 it must be watched in motion. Below 0.80 it is usually a real cut, but chaotic textures (clouds, sparks, water) can drop to 0.60 while being perfect: always look at the side-by-side.",
+    "continuity.cutRatioToLocalMedian": "A cut is a sudden drop against its neighbours: below 60% of the local median, or more than 0.35 below it (cutAbsoluteDrop). Two images of different scenes score SSIM 0.1-0.45 whatever the movement; smooth movement, even fast, gives values consistent with the neighbours. The old skill's 45% threshold let through a cut at 0.43 against a median of 0.91 (verified with a test). A fixed absolute threshold would instead reject perfect fast moves.",
+    "frames.desktopWidth": "1280 px: a compromise between sharpness on large screens (drawn at DPR 1) and the decode window's memory. Trade resolution for frame count, never the other way round.",
+    "frames.mobileWidth": "Vertical 9:16 film 720 px wide: the same pixel count as desktop, with a composition designed for the phone.",
+    "frames.jpegQuality": "ffmpeg scale from 2 (best) to 31: 6 is where the weight drops a lot and the difference on a moving image cannot be seen.",
+    "film.defaultClipSeconds": "5 seconds is the distance the model can travel without 'teleporting'. For a longer journey: more clips, not longer clips."
+  }
+}
