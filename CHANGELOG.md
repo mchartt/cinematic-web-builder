@@ -37,6 +37,12 @@ the held-out set is the fair one.
 - Skill versions follow the plugin version; `validate-plugin` checks it, and checks
   `marketplace.json` too.
 
+### Routing acceptance run
+- `tests/routing-eval.mjs` sends 50 requests (`fixtures/routing-cases.json`: the 30 rows of the
+  routing table and 20 new wordings, mostly Italian) to Claude Code with the plugin loaded and a
+  scratch project in the right state, and checks the lane `start` chooses. `--natural` checks
+  that the skills trigger without a hint. Runs on your computer; CI checks the cases are valid.
+
 ## 3.1.0 (2026-12-03)
 
 ### Changed
