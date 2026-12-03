@@ -1,7 +1,7 @@
 ---
 title: Using OWASP ASVS 5.0 on website projects
 area: security
-aliases: [asvs, verification standard, security requirements, security levels]
+aliases: [asvs, verification standard, security requirements, security levels, requisiti di sicurezza, verifica sicurezza]
 ---
 # Using OWASP ASVS 5.0 on website projects
 

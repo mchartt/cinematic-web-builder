@@ -1,7 +1,7 @@
 ---
 title: AI in the product and in the design workflow
 area: trends-ai
-aliases: [ai features, chatbot, ai ux, generative design, prompting for design, llm in ui]
+aliases: [ai features, chatbot, ai ux, generative design, prompting for design, llm in ui, intelligenza artificiale nel design, ai nel sito]
 ---
 # AI in the product and in the design workflow
 

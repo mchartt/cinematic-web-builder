@@ -2,7 +2,7 @@
 name: setup
 description: "Prepares tools, accounts and connectors for building a website with cinematic-web-builder, and advises case by case which MCP connector or service fits (Figma, Canva, Google Drive, Higgsfield, fal, OpenAI images, Superdesign, GitHub, Vercel, Netlify, Cloudflare, Supabase, Stripe). Checks installed programs, guides safe API-key setup without ever showing keys, creates the recipe library on GitHub. Triggers: \"setup\", \"what do I need to build the site\", \"which tools\", \"connect fal\", \"where do I put the API key\", \"which MCP should I use\", \"configure the environment\". Phase 0 of build-site."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Setup

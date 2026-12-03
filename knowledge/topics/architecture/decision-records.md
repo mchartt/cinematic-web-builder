@@ -1,7 +1,7 @@
 ---
 title: Architecture decision records (ADR)
 area: architecture
-aliases: [adr, decision log, architecture decisions, trade-offs]
+aliases: [adr, decision log, architecture decisions, trade-offs, decisioni di architettura, registro delle decisioni]
 ---
 # Architecture decision records (ADR)
 

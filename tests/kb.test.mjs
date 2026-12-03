@@ -37,3 +37,8 @@ test('list prints the topic areas', () => {
   assert.match(out, /security/);
   assert.match(out, /typography/);
 });
+
+test('several wordings separated by | are searched and fused', () => {
+  const out = run('search', 'sito lento | page speed lcp | slow loading', '--top', '3');
+  assert.match(out, /topics\/performance\//);
+});

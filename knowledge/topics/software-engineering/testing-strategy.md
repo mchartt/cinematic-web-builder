@@ -1,7 +1,7 @@
 ---
 title: Testing strategy for websites and web apps
 area: software-engineering
-aliases: [testing, unit tests, e2e, playwright, vitest, visual regression, equivalence classes, boundary values]
+aliases: [testing, unit tests, e2e, playwright, vitest, visual regression, equivalence classes, boundary values, test automatici, collaudo, test del sito]
 ---
 # Testing strategy for websites and web apps
 

@@ -1,7 +1,7 @@
 ---
 title: Microcopy, voice and writing for the web
 area: ux
-aliases: [ux writing, copywriting, tone of voice, headlines, cta text, plain language]
+aliases: [ux writing, copywriting, tone of voice, headlines, cta text, plain language, testi dei pulsanti, messaggi di errore, tono di voce]
 ---
 # Microcopy, voice and writing for the web
 

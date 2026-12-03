@@ -1,7 +1,7 @@
 ---
 title: Page templates: about, product, blog, pricing, contact, auth, checkout, legal
 area: patterns
-aliases: [page types, product page, checkout page, about page, contact page, pricing page, sign in]
+aliases: [page types, product page, checkout page, about page, contact page, pricing page, sign in, struttura delle pagine, pagina di atterraggio, landing page, home page]
 ---
 # Page templates
 

@@ -1,7 +1,7 @@
 ---
 title: WCAG 2.2 essentials for websites
 area: accessibility
-aliases: [wcag, a11y, contrast ratio, success criteria, AA]
+aliases: [wcag, a11y, contrast ratio, success criteria, AA, contrasto del testo, testo difficile da leggere, leggibilita, requisiti accessibilita]
 ---
 # WCAG 2.2 essentials for websites
 

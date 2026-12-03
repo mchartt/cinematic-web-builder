@@ -1,7 +1,7 @@
 ---
 title: Accessible images, media and motion
 area: accessibility
-aliases: [alt text, captions, reduced motion, vestibular, autoplay]
+aliases: [alt text, captions, reduced motion, vestibular, autoplay, testo alternativo, sottotitoli, alt text immagini, video accessibili]
 ---
 # Accessible images, media and motion
 

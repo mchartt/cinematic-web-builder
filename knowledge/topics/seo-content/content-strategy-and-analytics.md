@@ -1,7 +1,7 @@
 ---
 title: Content strategy, blogging, analytics and conversion
 area: seo-content
-aliases: [content marketing, blogging, editorial calendar, analytics, ga4, conversion tracking, kpi, roi]
+aliases: [content marketing, blogging, editorial calendar, analytics, ga4, conversion tracking, kpi, roi, strategia dei contenuti, statistiche del sito, analisi visite, conversioni]
 ---
 # Content strategy, blogging, analytics and conversion
 

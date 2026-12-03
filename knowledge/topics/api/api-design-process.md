@@ -1,7 +1,7 @@
 ---
 title: API design process: capabilities before endpoints
 area: api
-aliases: [api design, capabilities, consumer needs, api first, design process]
+aliases: [api design, capabilities, consumer needs, api first, design process, progettare una api, servizi per app]
 ---
 # API design process: capabilities before endpoints
 

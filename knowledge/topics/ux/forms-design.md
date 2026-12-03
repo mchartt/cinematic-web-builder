@@ -1,7 +1,7 @@
 ---
 title: Form design
 area: ux
-aliases: [forms, input, validation, checkout form, sign up, contact form, autocomplete]
+aliases: [forms, input, validation, checkout form, sign up, contact form, autocomplete, moduli, modulo di contatto, campi del modulo, modulo scomodo]
 ---
 # Form design
 

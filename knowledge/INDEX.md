@@ -182,3 +182,204 @@ Query words on the left are expanded with the words on the right.
 - eaa: european accessibility act
 - supabase: postgres auth rls
 - passkeys: webauthn authentication
+
+### Everyday words
+
+How people describe a problem, mapped to the words the notes use.
+
+- hacker: security attack injection breach
+- hackers: security attack injection breach
+- hacked: incident breach compromised recovery
+- stolen: breach incident leak
+- leak: breach incident data protection
+- spam: bots abuse honeypot rate limiting
+- bots: abuse anti automation captcha
+- crowded: density white space clutter
+- messy: clutter hierarchy layout mistakes
+- cluttered: density white space hierarchy
+- ugly: aesthetics hierarchy typography pairing
+- boring: expressive distinctive hierarchy
+- readable: legibility contrast line length
+- unreadable: legibility contrast
+- dizzy: vestibular reduced motion
+- nausea: vestibular reduced motion
+- phone: mobile touch responsive
+- phones: mobile touch responsive
+- mobile: touch responsive viewport
+- tiny: tap target size
+- menu: navigation information architecture
+- confusing: usability navigation information architecture
+- lost: navigation wayfinding backup restore
+- photos: images photography
+- pictures: images photography
+- heavy: image weight compression performance budget
+- google: search seo
+- found: search seo indexing
+- ranking: seo search
+- maps: local seo business profile
+- shop: local business ecommerce
+- online: hosting deploy domain
+- cost: pricing hosting budget
+- down: uptime outage monitoring incident
+- crash: errors monitoring incident
+- template: generic slop anti
+- trust: credibility brand colour meaning
+- language: internationalisation localisation translation
+- languages: internationalisation localisation translation
+- translate: internationalisation localisation
+- form: forms validation fields
+- contact: forms leads call to action
+- leave: bounce conversion call to action
+- convert: conversion call to action
+
+### Italiano
+
+Italian query words, mapped to the English words the notes use.
+
+- sito: website site
+- pagina: page
+- pagine: pages
+- lento: slow performance speed loading core web vitals
+- lenta: slow performance speed loading
+- lentamente: slow loading performance
+- velocita: speed performance core web vitals
+- veloce: fast performance
+- caricamento: loading
+- caricano: loading
+- caricare: loading upload
+- pesante: heavy weight performance budget
+- pesanti: heavy weight compression
+- immagine: image
+- immagini: images
+- foto: photography photos images
+- fotografia: photography
+- video: video media
+- colore: colour color
+- colori: colours color palette
+- tavolozza: palette
+- scuro: dark
+- chiaro: light
+- tema: theme
+- contrasto: contrast
+- testo: text body copy
+- testi: text copy content
+- leggibile: readable legibility
+- leggibilita: legibility readability
+- carattere: font typeface
+- caratteri: fonts typefaces
+- titolo: heading headline title
+- titoli: headings
+- griglia: grid layout
+- colonne: columns grid
+- spazio: space spacing
+- spazi: spacing white space
+- bianco: white
+- impaginazione: layout
+- disposizione: layout
+- gerarchia: hierarchy
+- marchio: brand
+- identita: identity brand
+- logo: logo brand identity
+- tastiera: keyboard focus
+- accessibilita: accessibility wcag
+- disabili: disability accessibility
+- ciechi: blind screen reader
+- lettore: reader
+- schermo: screen
+- animazione: animation motion
+- animazioni: animations motion
+- movimento: motion
+- mal: vestibular reduced motion
+- mare: vestibular reduced motion
+- scorrimento: scroll
+- scroll: scroll scrolling
+- menu: navigation menu
+- navigazione: navigation
+- pulsante: button
+- pulsanti: buttons tap targets
+- bottone: button
+- bottoni: buttons
+- telefono: phone mobile touch
+- cellulare: mobile phone touch
+- smartphone: mobile touch
+- piccolo: small tiny
+- piccoli: small tiny tap target
+- modulo: form
+- moduli: forms
+- campo: field
+- campi: fields
+- errore: error
+- errori: errors
+- messaggio: message microcopy
+- messaggi: messages microcopy
+- contatto: contact
+- contatti: contacts contact
+- prenotazione: booking reservation
+- recensioni: reviews
+- recensione: review
+- attivita: business local
+- locale: local
+- negozio: shop store local ecommerce
+- posizionamento: ranking seo
+- parole: words keywords
+- chiave: key keyword
+- ricerca: search research
+- motore: engine
+- indicizzazione: indexing seo
+- dominio: domain dns
+- pubblicare: publish deploy hosting
+- pubblicazione: deploy hosting launch
+- ospitare: hosting
+- hosting: hosting deploy
+- costo: cost pricing
+- costi: costs pricing
+- sicurezza: security
+- sicuro: secure security
+- attacco: attack
+- attacchi: attacks
+- password: password authentication credentials
+- accesso: login access authentication
+- registrazione: signup registration
+- utenti: users
+- utente: user
+- dati: data
+- database: database postgres
+- backup: backup restore
+- ripristino: restore recovery backup
+- violato: breach hacked incident
+- violazione: breach incident
+- privacy: privacy gdpr
+- consenso: consent cookies
+- cookie: cookies consent
+- legge: law legal
+- obblighi: obligations legal
+- multilingua: multilingual internationalisation localisation
+- lingua: language localisation
+- lingue: languages localisation translation
+- traduzione: translation localisation
+- framework: framework stack
+- tecnologia: technology stack
+- scegliere: choose choosing
+- architettura: architecture
+- struttura: structure
+- cartelle: folders project structure
+- test: testing tests
+- prove: tests testing
+- manutenzione: maintenance updates monitoring
+- aggiornamenti: updates maintenance
+- monitoraggio: monitoring uptime
+- prestazioni: performance
+- obiettivi: goals objectives
+- requisiti: requirements
+- storie: stories user stories
+- persone: personas users
+- utilizzabilita: usability heuristics
+- usabilita: usability heuristics
+- tendenze: trends
+- mappa: map
+- mappe: maps
+- tabella: table data display
+- prezzi: pricing table
+- vetrina: brochure landing page
+- copertina: hero
+- tipografia: typography

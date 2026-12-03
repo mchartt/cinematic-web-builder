@@ -1,7 +1,7 @@
 ---
 title: Backups, incident response and recovery
 area: security
-aliases: [backup, restore, incident, defacement, compromised site, disaster recovery, rollback]
+aliases: [backup, restore, incident, defacement, compromised site, disaster recovery, rollback, sito violato, sito hackerato, cosa fare se, ripristino, backup, password rubate]
 ---
 # Backups, incident response and recovery
 

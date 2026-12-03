@@ -1,7 +1,7 @@
 ---
 title: Keyboard access and focus management
 area: accessibility
-aliases: [focus ring, tab order, focus trap, skip link, roving tabindex]
+aliases: [focus ring, tab order, focus trap, skip link, roving tabindex, navigazione da tastiera, tasto tab, focus visibile, ordine del focus]
 ---
 # Keyboard access and focus management
 

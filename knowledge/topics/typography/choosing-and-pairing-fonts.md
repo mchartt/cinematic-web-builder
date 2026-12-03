@@ -1,7 +1,7 @@
 ---
 title: Choosing and pairing fonts
 area: typography
-aliases: [font pairing, google fonts, font licence, display font, text font]
+aliases: [font pairing, google fonts, font licence, display font, text font, scegliere i font, abbinare i caratteri, font brutti insieme]
 ---
 # Choosing and pairing fonts
 

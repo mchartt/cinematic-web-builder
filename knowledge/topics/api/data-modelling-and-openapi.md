@@ -1,7 +1,7 @@
 ---
 title: API data modelling, OpenAPI and JSON Schema
 area: api
-aliases: [openapi, swagger, json schema, data model, api contract, pagination]
+aliases: [openapi, swagger, json schema, data model, api contract, pagination, modello dei dati api, contratto api]
 ---
 # API data modelling, OpenAPI and JSON Schema
 

@@ -1,7 +1,7 @@
 ---
 title: Supabase architecture for production web apps
 area: backend-data
-aliases: [supabase, postgres, postgrest, gotrue, realtime, storage, edge functions, baas]
+aliases: [supabase, postgres, postgrest, gotrue, realtime, storage, edge functions, baas, backend supabase, database postgres gestito]
 ---
 # Supabase architecture for production web apps
 

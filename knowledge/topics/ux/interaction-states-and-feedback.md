@@ -1,7 +1,7 @@
 ---
 title: Interaction states and feedback
 area: ux
-aliases: [states, loading, empty state, error state, skeleton, hover, focus, disabled]
+aliases: [states, loading, empty state, error state, skeleton, hover, focus, disabled, stati dei pulsanti, caricamento, messaggi di conferma]
 ---
 # Interaction states and feedback
 

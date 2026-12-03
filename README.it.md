@@ -205,6 +205,16 @@ OWASP Top 10:2025, ASVS 5.0 e soglie dei Core Web Vitals (LCP ≤ 2,5 s, INP ≤
 4. Il vocabolario è tenuto in ordine, così una **ricerca binaria** completa le parole a metà:
    `accessib` trova accessibility e accessible.
 5. Un **min-heap** tiene solo i risultati migliori invece di ordinarli tutti.
+6. Le parole sono ridotte alla radice, così plurali e forme verbali si incontrano (`fonts` trova font).
+7. Funzionano anche le domande in italiano o a parole semplici: `INDEX.md` collega parole italiane
+   e di uso comune ("sito lento", "hacked", "crowded") ai termini usati nelle schede.
+8. Più formulazioni nella stessa chiamata vengono cercate separatamente e unite per posizione:
+   `node knowledge/kb.mjs search "sito lento | page speed lcp | slow loading"`.
+
+**Quanto è affidabile.** `node tests/kb-eval.mjs` misura 100 domande con risposta nota; la CI fallisce
+se cala la quota di risposte giuste nei primi 3. Nella 3.2.0: 98% con parole tecniche, 85% sulle
+domande scritte prima delle modifiche, 100% su quelle in italiano (usate per scrivere gli alias,
+quindi ottimistico).
 
 Una ricerca da terminale impiega circa 0,1 s (prima dell'indice erano 0,6–0,9 s) e circa 1 ms
 dentro un processo già avviato.

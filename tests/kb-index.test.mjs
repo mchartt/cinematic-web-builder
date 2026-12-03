@@ -20,14 +20,15 @@ function tempKb(files) {
 }
 
 // The public notes only: BM25 scores depend on every indexed section, and private/library exists
-// only on the owner's computer. The golden file was produced by the previous linear scan.
+// only on the owner's computer. After an intended ranking change (stemming, aliases, new notes),
+// rewrite the golden file with `node tests/kb-eval.mjs --update-golden` and review the diff.
 const knowledge = path.join(here, '..', 'knowledge');
 const publicKb = createKb({
   tiers: { topics: path.join(knowledge, 'topics'), open: path.join(knowledge, 'open'), library: path.join(knowledge, 'library') },
   cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'kb-public-')),
 });
 
-test('indexed search returns the same ranking and scores as the previous linear scan', () => {
+test('search returns the reviewed ranking and scores (golden file)', () => {
   for (const { q, tier, hits } of golden) {
     const got = publicKb.search(q, { top: 8, tier }).map((h) => ({ file: h.file, line: h.line, score: +h.score.toFixed(6) }));
     assert.deepEqual(got, hits, `query "${q}" in ${tier}`);

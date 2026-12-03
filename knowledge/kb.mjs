@@ -2,6 +2,7 @@
 // Knowledge-base search for cinematic-web-builder. No dependencies, works offline.
 //
 //   node knowledge/kb.mjs search "<query>" [--top 8] [--tier open|topics|library|private]
+//   node knowledge/kb.mjs search "<wording 1> | <wording 2> | <wording 3>"   several wordings, fused
 //   node knowledge/kb.mjs index                  rebuild the cached index now
 //   node knowledge/kb.mjs list
 //   node knowledge/kb.mjs show <path>[:line]     print a section (from that line to the next heading)
@@ -27,14 +28,46 @@ const TIERS = {
   library: path.join(here, 'library'),
   private: path.join(here, '..', 'private', 'library'),
 };
-const STOP = new Set('a an and are as at be by for from has have how i in is it its of on or that the this to was what when where which who why with you your can do does not no use using vs'.split(' '));
+const STOP = new Set(('a an and are as at be by for from has have how i in is it its of on or that the this to was what when where which who why with you your can do does not no use using vs'
+  // Italian function words: queries in Italian are matched through the Italian aliases in INDEX.md.
+  + ' il lo la le gli del dello della delle dei degli che per come una uno con non nel nella nei sul sulla alla alle dal dalla sono quale quali dove cosa mio mia miei mie tuo tua suo sua troppo molto piu'
+  ).split(' '));
+// Original, current syntheses first; whole books (private) a little behind, because their long
+// chapters match many words without being the most direct answer. Measured with tests/kb-eval.mjs --all.
+const TIER_WEIGHT = { topics: 1.25, private: Number(process.env.CWB_KB_PRIVATE_WEIGHT ?? 0.8) };
+// Back matter matches everything and answers nothing.
+const BACK_MATTER = /^(\d+[.\s-]*)?(references|bibliography|index|contents|table of contents|acknowledg(e)?ments|about the authors?|further reading)\b/i;
 const K1 = 1.2;
 const B = 0.75;
+
+const VOWEL = /[aeiouy]/;
+
+/** Light English stemmer: plural, -ing, -ed and a final -e, so "fonts"/"font" and "loading"/"load" meet.
+ *  Conservative on purpose: it never cuts a stem below 3 letters and leaves words with digits alone.
+ *  The same function runs on notes and queries, so a stem only has to be consistent, not a real word. */
+export function stem(word) {
+  if (word.length <= 3 || /\d/.test(word)) return word;
+  let w = word;
+  if (w.endsWith('ies') && w.length > 4) w = `${w.slice(0, -3)}y`;
+  else if (/(ss|us|is)$/.test(w)) { /* class, status, analysis: not plurals */ }
+  else if (/(ches|shes|xes|zes|sses)$/.test(w)) w = w.slice(0, -2);
+  else if (w.endsWith('s')) w = w.slice(0, -1);
+  for (const suffix of ['ing', 'ed']) {
+    const base = w.slice(0, -suffix.length);
+    if (w.endsWith(suffix) && base.length >= 3 && VOWEL.test(base)) {
+      w = /([^aeiouslz])\1$/.test(base) ? base.slice(0, -1) : base; // running -> run, but install -> install
+      break;
+    }
+  }
+  if (w.length > 4 && w.endsWith('e') && !w.endsWith('ee')) w = w.slice(0, -1);
+  return w;
+}
 
 export function tokenize(text) {
   return (text.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').match(/[a-z0-9][a-z0-9-]*/g) ?? [])
     .flatMap((token) => (token.includes('-') ? [token, ...token.split('-')] : [token]))
-    .filter((token) => token.length > 2 && !STOP.has(token));
+    .filter((token) => token.length > 2 && !STOP.has(token))
+    .map(stem);
 }
 
 export function loadAliases() {
@@ -44,7 +77,7 @@ export function loadAliases() {
   const section = text.split(/^## Aliases\s*$/m)[1]?.split(/^## /m)[0] ?? '';
   const aliases = {};
   for (const line of section.split('\n')) {
-    const m = line.match(/^[-*]?\s*`?([\w -]+?)`?\s*:\s*(.+)$/);
+    const m = line.match(/^[-*]\s*`?([^:`]+?)`?\s*:\s*(.+)$/);
     if (!m) continue;
     const words = tokenize(m[2]);
     for (const key of tokenize(m[1])) aliases[key] = [...(aliases[key] ?? []), ...words];
@@ -89,7 +122,7 @@ function sections(file, tier, root = TIERS[tier]) {
     }
   });
   if (current.body.join('').trim()) out.push(current);
-  return out;
+  return out.filter((s) => !BACK_MATTER.test(s.heading));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -102,7 +135,7 @@ function sections(file, tier, root = TIERS[tier]) {
 // The vocabulary is kept sorted, so exact lookups and prefix lookups ("accessib" -> accessibility,
 // accessible) are binary searches: an implicit balanced search tree over the terms.
 
-const INDEX_VERSION = 2;
+const INDEX_VERSION = 4;
 const MAX_PREFIX_EXPANSIONS = 12;
 
 function signatureOf(tiers) {
@@ -169,25 +202,37 @@ export function createKb({ tiers = TIERS, cacheDir = process.env.CWB_KB_CACHE ||
     return index.vocab[i] === term ? i : -1;
   }
 
-  /** Query terms with their weight: words as typed (1), aliases (0.5), completions of partial words (0.5). */
+  /** Query terms with their weight: words as typed (1), aliases (0.5), completions of partial words (0.5).
+   *  `origin` maps each term to the typed words it stands for, so a match through an alias or a
+   *  completion still counts as covering that word. */
   function queryTerms(query) {
     const original = tokenize(query);
+    const aliases = loadAliases();
     const weighted = new Map();
-    for (const t of expandQuery(original, loadAliases())) weighted.set(t, original.includes(t) ? 1 : 0.5);
+    const origin = new Map();
+    const add = (term, weight, from) => {
+      if (!weighted.has(term) || weighted.get(term) < weight) weighted.set(term, weight);
+      if (!origin.has(term)) origin.set(term, new Set());
+      origin.get(term).add(from);
+    };
+    for (const t of original) {
+      add(t, 1, t);
+      for (const alias of aliases[t] ?? []) add(alias, 0.5, t);
+    }
     for (const t of original) {
       if (lookup(t) >= 0 || t.length < 3) continue;
       const completions = prefixRange(index.vocab, t)
         .map((w) => [w, index.postings[lookup(w)].length])
         .sort((a, b) => b[1] - a[1])
         .slice(0, MAX_PREFIX_EXPANSIONS);
-      for (const [w] of completions) if (!weighted.has(w)) weighted.set(w, 0.5);
+      for (const [w] of completions) add(w, 0.5, t);
     }
-    return { original: new Set(original), weighted };
+    return { original: new Set(original), weighted, origin };
   }
 
   function search(query, { top = 8, tier = null } = {}) {
     const { docs, postings, avg } = load();
-    const { original, weighted } = queryTerms(query);
+    const { original, weighted, origin } = queryTerms(query);
     const n = docs.length;
     const acc = new Map();
     for (const [t, weight] of weighted) {
@@ -201,15 +246,16 @@ export function createKb({ tiers = TIERS, cacheDir = process.env.CWB_KB_CACHE ||
         const d = docs[id];
         if (tier && d[3] !== tier) continue;
         const f = list[k + 1];
-        const entry = acc.get(id) ?? { score: 0, matched: 0 };
+        const entry = acc.get(id) ?? { score: 0, covered: new Set() };
         entry.score += weight * idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + (B * d[4]) / avg)));
-        if (original.has(t)) entry.matched++;
+        for (const word of origin.get(t)) entry.covered.add(word);
         acc.set(id, entry);
       }
     }
     const candidates = [];
-    for (const [id, { score, matched }] of acc) {
-      const boosted = docs[id][3] === 'topics' ? score * 1.25 : score; // original, current syntheses first
+    for (const [id, { score, covered }] of acc) {
+      const matched = covered.size;
+      const boosted = score * (TIER_WEIGHT[docs[id][3]] ?? 1);
       if (boosted > 0) candidates.push({ id, score: boosted * (1 + matched / Math.max(1, original.size)) });
     }
     const words = original.size ? original : new Set(weighted.keys());
@@ -223,9 +269,33 @@ export function createKb({ tiers = TIERS, cacheDir = process.env.CWB_KB_CACHE ||
   return { search, stats: () => ({ source, sections: index?.docs.length ?? 0, terms: index?.vocab.length ?? 0 }), rebuild };
 }
 
+/** Several wordings of one question, fused by reciprocal rank (k = 60): a section that ranks well for
+ *  more than one wording comes first. Each wording is searched on its own, so one bad wording cannot
+ *  drown the others. Scores are fused ranks, not BM25 scores. */
+export function fuse(resultLists, top = 8) {
+  const K = 60;
+  const fused = new Map();
+  for (const hits of resultLists) {
+    hits.forEach((hit, rank) => {
+      const key = `${hit.file}:${hit.line}`;
+      const entry = fused.get(key) ?? { ...hit, score: 0 };
+      entry.score += 1 / (K + rank + 1);
+      fused.set(key, entry);
+    });
+  }
+  return [...fused.values()].sort((a, b) => b.score - a.score).slice(0, top);
+}
+
 const defaultKb = createKb();
 export function search(query, options) {
   return defaultKb.search(query, options);
+}
+
+/** `query` may hold several wordings separated by "|": "sito lento | page speed | core web vitals lcp". */
+export function searchAny(query, { top = 8, tier = null } = {}, kb = defaultKb) {
+  const wordings = query.split('|').map((q) => q.trim()).filter(Boolean);
+  if (wordings.length <= 1) return kb.search(query, { top, tier });
+  return fuse(wordings.map((q) => kb.search(q, { top: Math.max(top, 20), tier })), top);
 }
 
 function snippet(text, words) {
@@ -271,7 +341,7 @@ if (isMain) {
   if (command === 'search') {
     const top = Number(option('top', 8));
     const tier = option('tier', null);
-    const hits = search(args.join(' '), { top, tier });
+    const hits = searchAny(args.join(' '), { top, tier });
     console.log(hits.length ? hits.map((h) => `${h.file}:${h.line}  ${h.heading}\n    ${h.snippet}`).join('\n') : 'no results');
   } else if (command === 'index') {
     const t = performance.now();
@@ -282,6 +352,6 @@ if (isMain) {
   } else if (command === 'show' && args[0]) {
     console.log(show(args[0]));
   } else {
-    console.log('usage: node knowledge/kb.mjs search "<query>" [--top N] [--tier open|topics|library|private] | index | list | show <tier/path>[:line]');
+    console.log('usage: node knowledge/kb.mjs search "<query>[ | <other wording>...]" [--top N] [--tier open|topics|library|private] | index | list | show <tier/path>[:line]');
   }
 }

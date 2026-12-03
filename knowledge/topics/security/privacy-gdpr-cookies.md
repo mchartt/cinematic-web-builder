@@ -1,7 +1,7 @@
 ---
 title: Privacy, GDPR and cookie consent
 area: security
-aliases: [gdpr, privacy policy, cookies, consent banner, eprivacy, analytics privacy, data protection]
+aliases: [gdpr, privacy policy, cookies, consent banner, eprivacy, analytics privacy, data protection, banner dei cookie, privacy, consenso, informativa]
 ---
 # Privacy, GDPR and cookie consent
 

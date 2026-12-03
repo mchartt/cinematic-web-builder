@@ -1,0 +1,630 @@
+{
+  "_about": "Relevance set for knowledge search. Each query lists the topic files that count as a correct answer. 'terms': expert keywords in English. 'plain': a client's words in English. 'it': Italian. 'heldout': written before tuning aliases and stemming; never used to choose them. Run: node tests/kb-eval.mjs An accepted name starting with open/ or library/ is a file in that tier; any other name is a topics/ file.",
+  "terms": [
+    [
+      "minimum contrast ratio for body text",
+      [
+        "accessibility/wcag-2-2-essentials"
+      ]
+    ],
+    [
+      "how to make focus visible for keyboard users",
+      [
+        "accessibility/keyboard-and-focus"
+      ]
+    ],
+    [
+      "european accessibility act deadline",
+      [
+        "accessibility/eu-accessibility-law"
+      ]
+    ],
+    [
+      "when to use aria-label",
+      [
+        "accessibility/semantic-html-and-aria"
+      ]
+    ],
+    [
+      "prefers-reduced-motion parallax",
+      [
+        "motion/reduced-motion"
+      ]
+    ],
+    [
+      "pair a serif heading with a sans body font",
+      [
+        "typography/choosing-and-pairing-fonts"
+      ]
+    ],
+    [
+      "font-display swap and preload woff2",
+      [
+        "typography/web-font-loading"
+      ]
+    ],
+    [
+      "modular type scale ratio line height",
+      [
+        "typography/type-scale-and-rhythm"
+      ]
+    ],
+    [
+      "primitive semantic component tokens",
+      [
+        "design-systems/design-tokens"
+      ]
+    ],
+    [
+      "dark theme color scheme",
+      [
+        "color/dark-mode-and-theming"
+      ]
+    ],
+    [
+      "complementary analogous palette 60-30-10",
+      [
+        "color/color-theory-and-palettes"
+      ]
+    ],
+    [
+      "improve largest contentful paint",
+      [
+        "performance/core-web-vitals"
+      ]
+    ],
+    [
+      "avif webp srcset sizes",
+      [
+        "imagery/image-delivery"
+      ]
+    ],
+    [
+      "content security policy nonce",
+      [
+        "security/security-headers-and-csp"
+      ]
+    ],
+    [
+      "store api keys safely environment variables",
+      [
+        "security/secrets-and-supply-chain"
+      ]
+    ],
+    [
+      "cookie banner consent gdpr",
+      [
+        "security/privacy-gdpr-cookies"
+      ]
+    ],
+    [
+      "spam bots on contact form honeypot",
+      [
+        "security/forms-abuse-and-rate-limiting"
+      ]
+    ],
+    [
+      "row level security policies supabase tenants",
+      [
+        "backend-data/row-level-security-and-multitenancy"
+      ]
+    ],
+    [
+      "magic link login session",
+      [
+        "backend-data/auth-and-sessions"
+      ]
+    ],
+    [
+      "astro or next.js which framework",
+      [
+        "architecture/choosing-a-stack"
+      ]
+    ],
+    [
+      "static site generation vs server rendering islands",
+      [
+        "architecture/rendering-strategies"
+      ]
+    ],
+    [
+      "architecture decision record template",
+      [
+        "architecture/decision-records"
+      ]
+    ],
+    [
+      "google business profile reviews local ranking",
+      [
+        "seo-content/local-seo-reviews-links"
+      ]
+    ],
+    [
+      "meta description title tag canonical",
+      [
+        "seo-content/on-page-and-technical-seo"
+      ]
+    ],
+    [
+      "search intent keyword research",
+      [
+        "seo-content/keyword-and-intent-research"
+      ]
+    ],
+    [
+      "error message wording button labels",
+      [
+        "ux/microcopy-and-voice"
+      ]
+    ],
+    [
+      "nielsen heuristics",
+      [
+        "ux/usability-heuristics"
+      ]
+    ],
+    [
+      "loading empty error states",
+      [
+        "ux/interaction-states-and-feedback"
+      ]
+    ],
+    [
+      "tap target size thumb zone",
+      [
+        "ux/mobile-and-touch"
+      ]
+    ],
+    [
+      "inline validation form fields",
+      [
+        "ux/forms-design"
+      ]
+    ],
+    [
+      "hero section headline call to action",
+      [
+        "patterns/hero-sections"
+      ]
+    ],
+    [
+      "scroll driven storytelling pinned sections",
+      [
+        "motion/scroll-storytelling"
+      ]
+    ],
+    [
+      "generic ai looking design avoid",
+      [
+        "trends-ai/anti-template-and-ai-slop"
+      ]
+    ],
+    [
+      "domain dns netlify vercel cloudflare",
+      [
+        "operations/hosting-domains-deploy"
+      ]
+    ],
+    [
+      "uptime monitoring backups updates monthly",
+      [
+        "operations/maintenance-and-monitoring"
+      ]
+    ],
+    [
+      "unit test e2e playwright test pyramid",
+      [
+        "software-engineering/testing-strategy"
+      ]
+    ],
+    [
+      "liskov substitution solid coupling",
+      [
+        "software-engineering/code-quality-principles"
+      ]
+    ],
+    [
+      "too much white space density",
+      [
+        "visual-foundations/white-space-and-density"
+      ]
+    ],
+    [
+      "12 column grid gutters",
+      [
+        "visual-foundations/grid-and-layout"
+      ]
+    ],
+    [
+      "logo brand identity",
+      [
+        "visual-foundations/brand-identity"
+      ]
+    ]
+  ],
+  "plain": [
+    [
+      "my website is slow on phones",
+      [
+        "performance/core-web-vitals",
+        "performance/loading-and-caching",
+        "performance/performance-budget"
+      ]
+    ],
+    [
+      "text is hard to read on the background",
+      [
+        "accessibility/wcag-2-2-essentials"
+      ]
+    ],
+    [
+      "people cannot navigate with the tab key",
+      [
+        "accessibility/keyboard-and-focus"
+      ]
+    ],
+    [
+      "visitors leave without contacting me",
+      [
+        "patterns/hero-sections",
+        "ux/ux-foundations",
+        "seo-content/content-strategy-and-analytics"
+      ]
+    ],
+    [
+      "my site looks like every other template",
+      [
+        "trends-ai/anti-template-and-ai-slop"
+      ]
+    ],
+    [
+      "how do I stop hackers injecting scripts",
+      [
+        "security/xss-injection-and-output-encoding",
+        "security/security-headers-and-csp",
+        "open/owasp-cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet"
+      ]
+    ],
+    [
+      "which colours make people trust a brand",
+      [
+        "color/color-meaning-and-culture"
+      ]
+    ],
+    [
+      "customers speak another language",
+      [
+        "architecture/i18n-and-localisation"
+      ]
+    ],
+    [
+      "show up on google maps for my shop",
+      [
+        "seo-content/local-seo-reviews-links"
+      ]
+    ],
+    [
+      "someone stole the passwords from my database",
+      [
+        "security/incident-response-and-backups",
+        "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet"
+      ]
+    ],
+    [
+      "the animation makes me dizzy",
+      [
+        "motion/reduced-motion"
+      ]
+    ],
+    [
+      "the page feels crowded and messy",
+      [
+        "visual-foundations/white-space-and-density",
+        "visual-foundations/common-layout-mistakes"
+      ]
+    ],
+    [
+      "the letters look ugly together",
+      [
+        "typography/choosing-and-pairing-fonts"
+      ]
+    ],
+    [
+      "photos take forever to appear",
+      [
+        "imagery/image-delivery"
+      ]
+    ],
+    [
+      "nobody finds my site on google",
+      [
+        "seo-content/seo-fundamentals",
+        "seo-content/on-page-and-technical-seo"
+      ]
+    ],
+    [
+      "where do I put my website online and how much",
+      [
+        "operations/hosting-domains-deploy"
+      ]
+    ],
+    [
+      "the menu is confusing",
+      [
+        "ux/information-architecture-and-navigation"
+      ]
+    ],
+    [
+      "the form is annoying to fill in",
+      [
+        "ux/forms-design"
+      ]
+    ],
+    [
+      "my site went down and I lost everything",
+      [
+        "security/incident-response-and-backups",
+        "operations/maintenance-and-monitoring"
+      ]
+    ],
+    [
+      "the buttons are too small on my phone",
+      [
+        "ux/mobile-and-touch"
+      ]
+    ]
+  ],
+  "it": [
+    [
+      "contrasto minimo del testo",
+      [
+        "accessibility/wcag-2-2-essentials"
+      ]
+    ],
+    [
+      "come scegliere i font",
+      [
+        "typography/choosing-and-pairing-fonts"
+      ]
+    ],
+    [
+      "tema scuro",
+      [
+        "color/dark-mode-and-theming"
+      ]
+    ],
+    [
+      "velocità di caricamento della pagina",
+      [
+        "performance/core-web-vitals",
+        "performance/loading-and-caching"
+      ]
+    ],
+    [
+      "banner dei cookie privacy",
+      [
+        "security/privacy-gdpr-cookies"
+      ]
+    ],
+    [
+      "spam nel modulo di contatto",
+      [
+        "security/forms-abuse-and-rate-limiting"
+      ]
+    ],
+    [
+      "quale framework scegliere",
+      [
+        "architecture/choosing-a-stack"
+      ]
+    ],
+    [
+      "recensioni google attività locale",
+      [
+        "seo-content/local-seo-reviews-links"
+      ]
+    ],
+    [
+      "messaggi di errore dei moduli",
+      [
+        "ux/microcopy-and-voice",
+        "ux/forms-design"
+      ]
+    ],
+    [
+      "griglia a colonne",
+      [
+        "visual-foundations/grid-and-layout"
+      ]
+    ],
+    [
+      "navigazione da tastiera",
+      [
+        "accessibility/keyboard-and-focus"
+      ]
+    ],
+    [
+      "immagini troppo pesanti",
+      [
+        "imagery/image-delivery"
+      ]
+    ],
+    [
+      "palette di colori",
+      [
+        "color/color-theory-and-palettes"
+      ]
+    ],
+    [
+      "dove pubblicare il sito e dominio",
+      [
+        "operations/hosting-domains-deploy"
+      ]
+    ],
+    [
+      "sito multilingua",
+      [
+        "architecture/i18n-and-localisation"
+      ]
+    ],
+    [
+      "animazioni e mal di mare",
+      [
+        "motion/reduced-motion"
+      ]
+    ],
+    [
+      "backup e ripristino",
+      [
+        "security/incident-response-and-backups"
+      ]
+    ],
+    [
+      "pulsanti piccoli sul telefono",
+      [
+        "ux/mobile-and-touch"
+      ]
+    ],
+    [
+      "logo e identità del marchio",
+      [
+        "visual-foundations/brand-identity"
+      ]
+    ],
+    [
+      "parole chiave per il posizionamento",
+      [
+        "seo-content/keyword-and-intent-research"
+      ]
+    ]
+  ],
+  "heldout": [
+    [
+      "what line length is comfortable for reading",
+      [
+        "typography/type-scale-and-rhythm",
+        "open/webdev-learn/design/typography"
+      ]
+    ],
+    [
+      "skip to main content link",
+      [
+        "accessibility/keyboard-and-focus"
+      ]
+    ],
+    [
+      "alt text for decorative images",
+      [
+        "accessibility/accessible-media-and-motion"
+      ]
+    ],
+    [
+      "container queries vs media queries",
+      [
+        "css-platform/layout-techniques",
+        "css-platform/responsive-design"
+      ]
+    ],
+    [
+      "view transitions between pages",
+      [
+        "css-platform/view-transitions-and-popovers"
+      ]
+    ],
+    [
+      "clickjacking frame-ancestors header",
+      [
+        "security/security-headers-and-csp",
+        "open/owasp-cheatsheets/Clickjacking_Defense_Cheat_Sheet"
+      ]
+    ],
+    [
+      "the site is hacked what now",
+      [
+        "security/incident-response-and-backups"
+      ]
+    ],
+    [
+      "sql injection prevention",
+      [
+        "security/xss-injection-and-output-encoding"
+      ]
+    ],
+    [
+      "pricing table comparison layout",
+      [
+        "patterns/data-display",
+        "patterns/content-components",
+        "patterns/page-templates"
+      ]
+    ],
+    [
+      "landing page structure",
+      [
+        "patterns/page-templates"
+      ]
+    ],
+    [
+      "newsletter signup and social sharing",
+      [
+        "seo-content/email-social-monetisation"
+      ]
+    ],
+    [
+      "user personas and jobs to be done",
+      [
+        "ux/ux-foundations"
+      ]
+    ],
+    [
+      "requirements and user stories",
+      [
+        "software-engineering/process-and-requirements"
+      ]
+    ],
+    [
+      "openapi json schema",
+      [
+        "api/data-modelling-and-openapi"
+      ]
+    ],
+    [
+      "il sito è lento",
+      [
+        "performance/core-web-vitals",
+        "performance/loading-and-caching",
+        "performance/performance-budget"
+      ]
+    ],
+    [
+      "font che si caricano lentamente",
+      [
+        "typography/web-font-loading"
+      ]
+    ],
+    [
+      "sicurezza delle password e login",
+      [
+        "backend-data/auth-and-sessions"
+      ]
+    ],
+    [
+      "foto professionali per il sito",
+      [
+        "imagery/photography-and-art-direction"
+      ]
+    ],
+    [
+      "the headline does not stand out",
+      [
+        "visual-foundations/visual-hierarchy-and-focal-point"
+      ]
+    ],
+    [
+      "web map with markers",
+      [
+        "maps/web-map-design"
+      ]
+    ]
+  ]
+}

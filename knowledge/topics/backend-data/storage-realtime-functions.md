@@ -1,7 +1,7 @@
 ---
 title: File storage, realtime and serverless functions
 area: backend-data
-aliases: [storage, uploads, realtime, websockets, edge functions, serverless, webhooks, cron]
+aliases: [storage, uploads, realtime, websockets, edge functions, serverless, webhooks, cron, caricare file, archiviazione file, funzioni serverless, tempo reale]
 ---
 # File storage, realtime and serverless functions
 

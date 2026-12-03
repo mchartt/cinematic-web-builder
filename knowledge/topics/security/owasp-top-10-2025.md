@@ -1,7 +1,7 @@
 ---
 title: OWASP Top 10:2025 for website builders
 area: security
-aliases: [owasp, top 10, web security risks, vulnerabilities, appsec]
+aliases: [owasp, top 10, web security risks, vulnerabilities, appsec, rischi di sicurezza, vulnerabilita principali]
 ---
 # OWASP Top 10:2025 for website builders
 

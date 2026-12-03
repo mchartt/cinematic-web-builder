@@ -1,7 +1,7 @@
 ---
 title: Project structure, content modelling and extensibility
 area: architecture
-aliases: [folder structure, content collections, cms modelling, extensibility, modular architecture]
+aliases: [folder structure, content collections, cms modelling, extensibility, modular architecture, struttura delle cartelle, organizzare il codice, contenuti separati]
 ---
 # Project structure, content modelling and extensibility
 

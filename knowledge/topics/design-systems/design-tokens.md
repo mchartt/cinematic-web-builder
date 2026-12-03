@@ -1,7 +1,7 @@
 ---
 title: Design tokens in three tiers
 area: design-systems
-aliases: [tokens, design tokens, w3c dtcg, primitives, semantic tokens, component tokens, css variables]
+aliases: [tokens, design tokens, w3c dtcg, primitives, semantic tokens, component tokens, css variables, variabili di design, token, sistema di design]
 ---
 # Design tokens in three tiers
 

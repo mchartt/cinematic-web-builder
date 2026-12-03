@@ -1,7 +1,7 @@
 ---
 title: Brand identity, logo and brand standards on the web
 area: visual-foundations
-aliases: [branding, logo, identity, brand guidelines, voice]
+aliases: [branding, logo, identity, brand guidelines, voice, identita del marchio, logo, immagine coordinata]
 ---
 # Brand identity, logo and brand standards on the web
 

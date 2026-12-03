@@ -1,7 +1,7 @@
 ---
 title: On-page and technical SEO checklist
 area: seo-content
-aliases: [title tag, meta description, canonical, sitemap, robots, structured data, schema.org, open graph]
+aliases: [title tag, meta description, canonical, sitemap, robots, structured data, schema.org, open graph, titolo e descrizione, seo tecnica, indicizzazione]
 ---
 # On-page and technical SEO checklist
 

@@ -1,7 +1,7 @@
 ---
 title: REST resources and HTTP semantics
 area: api
-aliases: [rest, http methods, status codes, resources, paths, idempotency, problem details]
+aliases: [rest, http methods, status codes, resources, paths, idempotency, problem details, metodi http, codici di stato, risorse rest]
 ---
 # REST resources and HTTP semantics
 

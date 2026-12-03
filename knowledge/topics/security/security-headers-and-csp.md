@@ -1,7 +1,7 @@
 ---
 title: Security headers and Content Security Policy
 area: security
-aliases: [csp, content security policy, hsts, headers, x-frame-options, permissions policy, nonce]
+aliases: [csp, content security policy, hsts, headers, x-frame-options, permissions policy, nonce, intestazioni di sicurezza, header di sicurezza]
 ---
 # Security headers and Content Security Policy
 

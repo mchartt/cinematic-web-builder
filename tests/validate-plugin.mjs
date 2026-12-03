@@ -46,6 +46,11 @@ function checkPluginJson() {
   }
   const market = path.join(root, '.claude-plugin', 'marketplace.json');
   if (!fs.existsSync(market)) err(market, 'missing marketplace.json');
+  else {
+    for (const m of fs.readFileSync(market, 'utf8').matchAll(/"version":\s*"([^"]+)"/g)) {
+      if (m[1] !== json.version) err(market, `version ${m[1]} differs from plugin.json ${json.version}`);
+    }
+  }
   if (!fs.existsSync(path.join(root, 'LICENSE'))) err(path.join(root, 'LICENSE'), 'missing LICENSE');
 }
 
@@ -62,7 +67,15 @@ function checkSkills() {
     if (description.length > 1024) err(file, `description ${description.length} chars (max 1024)`);
     const lines = fm.body.split('\n').length;
     if (lines > 500) err(file, `body ${lines} lines (max 500)`);
+    // Our own skills carry the plugin version; vendored ones (UPSTREAM.md or NOTICE) keep theirs.
+    const vendored = ['UPSTREAM.md', 'NOTICE'].some((f) => fs.existsSync(path.join(skillsDir, name, f)));
+    const version = fs.readFileSync(file, 'utf8').match(/^\s+version:\s*["']?([^"'\s]+)/m)?.[1];
+    if (!vendored && version !== pluginVersion()) err(file, `metadata.version ${version} differs from plugin.json ${pluginVersion()}`);
   }
+}
+
+function pluginVersion() {
+  return JSON.parse(fs.readFileSync(path.join(root, '.claude-plugin', 'plugin.json'), 'utf8')).version;
 }
 
 function checkAgents() {

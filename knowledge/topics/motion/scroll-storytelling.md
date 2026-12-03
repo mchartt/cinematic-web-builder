@@ -1,7 +1,7 @@
 ---
 title: Scroll storytelling and scroll-driven animation
 area: motion
-aliases: [scrollytelling, scroll film, parallax, pinned sections, scroll timeline, gsap scrolltrigger]
+aliases: [scrollytelling, scroll film, parallax, pinned sections, scroll timeline, gsap scrolltrigger, racconto allo scorrimento, animazioni allo scroll, sito cinematografico]
 ---
 # Scroll storytelling and scroll-driven animation
 

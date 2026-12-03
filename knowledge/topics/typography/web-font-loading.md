@@ -1,7 +1,7 @@
 ---
 title: Loading web fonts fast and stably
 area: typography
-aliases: [font-display, woff2, preload, fout, foit, font subsetting, size-adjust]
+aliases: [font-display, woff2, preload, fout, foit, font subsetting, size-adjust, font lenti a caricarsi, caricamento dei font]
 ---
 # Loading web fonts fast and stably
 

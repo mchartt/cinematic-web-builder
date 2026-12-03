@@ -1,7 +1,7 @@
 ---
 title: UX foundations: UI vs UX, research, personas
 area: ux
-aliases: [user experience, user research, personas, jobs to be done, empathy]
+aliases: [user experience, user research, personas, jobs to be done, empathy, esperienza utente, bisogni degli utenti, persone tipo]
 ---
 # UX foundations: UI vs UX, research, personas
 

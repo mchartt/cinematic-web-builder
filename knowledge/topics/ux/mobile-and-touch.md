@@ -1,7 +1,7 @@
 ---
 title: Mobile-first and touch design
 area: ux
-aliases: [mobile first, responsive, touch targets, thumb zone, viewport]
+aliases: [mobile first, responsive, touch targets, thumb zone, viewport, telefono, pulsanti piccoli, uso con il pollice]
 ---
 # Mobile-first and touch design
 

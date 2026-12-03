@@ -1,7 +1,7 @@
 ---
 title: Core Web Vitals and how to pass them
 area: performance
-aliases: [cwv, lcp, inp, cls, page speed, lighthouse, crux]
+aliases: [cwv, lcp, inp, cls, page speed, lighthouse, crux, sito lento, velocita del sito, caricamento lento, prestazioni]
 ---
 # Core Web Vitals and how to pass them
 

@@ -1,7 +1,7 @@
 ---
 title: Common amateur layout mistakes and their fixes
 area: visual-foundations
-aliases: [layout errors, layout sins, beginner mistakes, design critique checklist]
+aliases: [layout errors, layout sins, beginner mistakes, design critique checklist, errori di impaginazione, pagina disordinata]
 ---
 # Common amateur layout mistakes and their fixes
 

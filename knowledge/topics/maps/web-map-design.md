@@ -1,7 +1,7 @@
 ---
 title: Interactive web map design
 area: maps
-aliases: [web maps, cartography, maplibre, leaflet, choropleth, symbology, map ux]
+aliases: [web maps, cartography, maplibre, leaflet, choropleth, symbology, map ux, mappa interattiva, mappa nel sito, segnaposti]
 ---
 # Interactive web map design
 

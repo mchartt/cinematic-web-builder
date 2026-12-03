@@ -1,7 +1,7 @@
 ---
 title: Illustration, icons and AI-generated images
 area: imagery
-aliases: [icons, iconography, illustration, ai images, image generation, svg icons]
+aliases: [icons, iconography, illustration, ai images, image generation, svg icons, illustrazioni, icone, immagini generate con intelligenza artificiale]
 ---
 # Illustration, icons and AI-generated images
 

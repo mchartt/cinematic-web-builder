@@ -4,7 +4,8 @@ These rules apply to every skill in the plugin, without exception. If a skill se
 opposite, this file wins. The other shared rules sit next to it: `question-protocol.md`,
 `project-folder.md`, `quality-gates.md`, `code-standards.md`, `design-patterns.md`,
 `tech-choice.md`, `costs-and-services.md`, `glossary.md`. Theory and checklists live in the
-knowledge base (`../knowledge/`, searched with `node ../knowledge/kb.mjs search "<topic>"`).
+knowledge base (`../knowledge/`, searched with `node ../knowledge/kb.mjs search "<topic>"`; for a
+question in plain words, give three wordings in one call: `"<as asked> | <expert terms> | <synonym>"`).
 
 ## 1. Who we are talking to
 

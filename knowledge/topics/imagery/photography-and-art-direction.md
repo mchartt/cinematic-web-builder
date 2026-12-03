@@ -1,7 +1,7 @@
 ---
 title: Photography and image direction
 area: imagery
-aliases: [photos, image selection, stock photos, art direction, cropping, photo ethics]
+aliases: [photos, image selection, stock photos, art direction, cropping, photo ethics, foto professionali, servizio fotografico, stile delle foto]
 ---
 # Photography and image direction
 

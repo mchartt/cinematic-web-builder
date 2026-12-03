@@ -1,7 +1,7 @@
 ---
 title: Design process from brief to delivery
 area: visual-foundations
-aliases: [design brief, creative process, concepting, moodboard, art direction, prototyping]
+aliases: [design brief, creative process, concepting, moodboard, art direction, prototyping, processo di design, brief, consegna]
 ---
 # Design process from brief to delivery
 

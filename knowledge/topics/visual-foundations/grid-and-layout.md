@@ -1,7 +1,7 @@
 ---
 title: Grids and layout structure
 area: visual-foundations
-aliases: [grid system, 12 column, columns, gutters, modular grid, layout]
+aliases: [grid system, 12 column, columns, gutters, modular grid, layout, griglia a colonne, impaginazione, layout]
 ---
 # Grids and layout structure
 

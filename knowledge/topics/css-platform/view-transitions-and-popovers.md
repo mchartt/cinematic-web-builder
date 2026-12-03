@@ -1,7 +1,7 @@
 ---
 title: View transitions, popover, dialog and anchor positioning
 area: css-platform
-aliases: [view transition api, page transitions, popover api, dialog element, tooltip, anchor]
+aliases: [view transition api, page transitions, popover api, dialog element, tooltip, anchor, transizioni tra pagine, finestre di dialogo, popup]
 ---
 # View transitions, popover, dialog and anchor positioning
 

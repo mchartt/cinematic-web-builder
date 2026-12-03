@@ -1,7 +1,7 @@
 ---
 title: Web and visual design trends for 2026
 area: trends-ai
-aliases: [trends, design trends 2026, macrotrends, aesthetics, styles]
+aliases: [trends, design trends 2026, macrotrends, aesthetics, styles, tendenze del design, stile attuale]
 ---
 # Web and visual design trends for 2026
 

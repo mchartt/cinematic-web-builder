@@ -1,7 +1,7 @@
 ---
 title: Reduced motion and accessible animation
 area: motion
-aliases: [prefers-reduced-motion, motion sensitivity, vestibular, still cut]
+aliases: [prefers-reduced-motion, motion sensitivity, vestibular, still cut, animazioni che danno fastidio, mal di mare, nausea, ridurre le animazioni]
 ---
 # Reduced motion and accessible animation
 

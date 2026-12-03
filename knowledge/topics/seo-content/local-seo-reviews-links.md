@@ -1,7 +1,7 @@
 ---
 title: Local SEO, reviews, reputation and links
 area: seo-content
-aliases: [local seo, google business profile, reviews, reputation, link building, citations, nap]
+aliases: [local seo, google business profile, reviews, reputation, link building, citations, nap, recensioni google, attivita locale, scheda google, comparire su google maps]
 ---
 # Local SEO, reviews, reputation and links
 

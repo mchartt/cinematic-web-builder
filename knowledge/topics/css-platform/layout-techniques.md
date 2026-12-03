@@ -1,7 +1,7 @@
 ---
 title: Layout techniques: flex, grid, container queries, intrinsic design
 area: css-platform
-aliases: [flexbox, css grid, intrinsic layout, auto-fit, minmax, responsive layout]
+aliases: [flexbox, css grid, intrinsic layout, auto-fit, minmax, responsive layout, impaginazione css, flexbox, griglia css]
 ---
 # Layout techniques
 

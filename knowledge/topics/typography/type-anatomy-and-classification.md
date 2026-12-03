@@ -1,7 +1,7 @@
 ---
 title: Type anatomy and classification
 area: typography
-aliases: [typeface, font family, serif, sans serif, x-height, glyph]
+aliases: [typeface, font family, serif, sans serif, x-height, glyph, tipi di carattere, graziato, bastoni]
 ---
 # Type anatomy and classification
 

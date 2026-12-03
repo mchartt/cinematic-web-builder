@@ -1,7 +1,7 @@
 ---
 title: Information architecture and navigation
 area: ux
-aliases: [ia, sitemap, navigation, menu, card sorting, breadcrumbs, wayfinding]
+aliases: [ia, sitemap, navigation, menu, card sorting, breadcrumbs, wayfinding, menu confuso, navigazione, struttura del sito]
 ---
 # Information architecture and navigation
 

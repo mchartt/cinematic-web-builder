@@ -1,7 +1,7 @@
 ---
 title: Type scale, line length and vertical rhythm
 area: typography
-aliases: [modular scale, fluid type, clamp, line height, measure, leading]
+aliases: [modular scale, fluid type, clamp, line height, measure, leading, dimensioni del testo, scala tipografica, interlinea, lunghezza della riga]
 ---
 # Type scale, line length and vertical rhythm
 

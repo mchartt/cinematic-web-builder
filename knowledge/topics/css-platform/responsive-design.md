@@ -1,7 +1,7 @@
 ---
 title: Responsive design checklist
 area: css-platform
-aliases: [responsive, breakpoints, fluid design, mobile layout, viewport units]
+aliases: [responsive, breakpoints, fluid design, mobile layout, viewport units, sito adattivo, schermi diversi, versione mobile]
 ---
 # Responsive design checklist
 

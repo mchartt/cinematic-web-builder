@@ -1,7 +1,7 @@
 ---
 title: Secrets and the software supply chain
 area: security
-aliases: [secrets, api keys, env, dependencies, npm audit, sri, dependabot, github actions security]
+aliases: [secrets, api keys, env, dependencies, npm audit, sri, dependabot, github actions security, chiavi segrete, chiavi api, dipendenze sicure]
 ---
 # Secrets and the software supply chain
 

@@ -2,7 +2,7 @@
 name: scroll-film
 description: "Builds a scroll-film website: the top of the page is one continuous cinematic shot that advances as the visitor scrolls and then dissolves into content. Two lanes: pure-code motion (GSAP/Lenis or the Cinematic UI kit, free) or a film generated with an image-to-video engine (Seedance 2.0 on fal, Higgsfield connector or CLI) chained clip by clip and projected on canvas. Triggers: \"scroll film\", \"cinematic website\", \"scrollytelling\", \"site that moves as you scroll\", \"one continuous shot\", \"scroll-driven video website\", \"sito film\". Part of cinematic-web-builder: usually called by build when the motion level is cinematic. NOT for slides, static brochure sites or HTML explainers."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Scroll-film

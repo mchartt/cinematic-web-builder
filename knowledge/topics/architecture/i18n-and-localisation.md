@@ -1,7 +1,7 @@
 ---
 title: Internationalisation and localisation
 area: architecture
-aliases: [i18n, l10n, multilingual, hreflang, translation, locale routing]
+aliases: [i18n, l10n, multilingual, hreflang, translation, locale routing, sito multilingua, traduzioni, piu lingue, clienti stranieri]
 ---
 # Internationalisation and localisation
 

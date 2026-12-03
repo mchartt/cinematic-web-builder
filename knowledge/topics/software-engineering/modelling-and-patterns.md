@@ -1,7 +1,7 @@
 ---
 title: Modelling (UML) and design patterns for web code
 area: software-engineering
-aliases: [uml, class diagram, component diagram, design patterns, adapter, facade, strategy, observer]
+aliases: [uml, class diagram, component diagram, design patterns, adapter, facade, strategy, observer, modellazione, diagrammi uml, design pattern]
 ---
 # Modelling (UML) and design patterns for web code
 

@@ -1,7 +1,7 @@
 ---
 title: SEO fundamentals in 2026
 area: seo-content
-aliases: [seo, search engine optimisation, google ranking, eeat, helpful content, ai overviews]
+aliases: [seo, search engine optimisation, google ranking, eeat, helpful content, ai overviews, posizionamento su google, farsi trovare su google, seo di base]
 ---
 # SEO fundamentals in 2026
 

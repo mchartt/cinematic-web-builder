@@ -1,7 +1,7 @@
 ---
 title: Relational database design for web apps
 area: backend-data
-aliases: [postgres, schema design, normalisation, indexes, migrations, constraints]
+aliases: [postgres, schema design, normalisation, indexes, migrations, constraints, progettare il database, tabelle, relazioni]
 ---
 # Relational database design for web apps
 

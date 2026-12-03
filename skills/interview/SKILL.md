@@ -2,7 +2,7 @@
 name: interview
 description: "Turns a vague website idea into a clear, complete brief through a guided interview from general to specific (business, audience, problem, main action, content, style, references, constraints), insisting with concrete examples until every essential item is clear and free of contradictions. Triggers: \"I have an idea for a site\", \"help me figure out what I want\", \"ask me the right questions\", \"define the project\", \"site brief\", \"I don't know where to start\", \"ho un'idea per un sito\". Phase 1 of build-site; produces docs/brief.md."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Interview: from idea to brief

@@ -1,7 +1,7 @@
 ---
 title: Colour meaning, emotion and culture
 area: color
-aliases: [colour psychology, colour associations, cultural colours]
+aliases: [colour psychology, colour associations, cultural colours, significato dei colori, psicologia del colore, fiducia, emozioni dei colori]
 ---
 # Colour meaning, emotion and culture
 

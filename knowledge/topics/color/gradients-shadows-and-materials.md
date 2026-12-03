@@ -1,7 +1,7 @@
 ---
 title: Gradients, shadows and surface materials
 area: color
-aliases: [gradient, shadow, elevation, glassmorphism, neumorphism, specular, grain]
+aliases: [gradient, shadow, elevation, glassmorphism, neumorphism, specular, grain, sfumature, ombre, materiali, vetro]
 ---
 # Gradients, shadows and surface materials
 

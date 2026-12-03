@@ -2,7 +2,7 @@
 name: secure-site
 description: "Security for website projects: threat model, OWASP ASVS 5.0 level choice, security headers and Content Security Policy, forms and abuse protection, authentication and sessions, authorisation and Supabase Row Level Security, secrets and supply chain (OWASP Top 10:2025 A03), privacy and cookies, logging, backups and incident plan. Works as gate 7S in build-site, as a check inside change-site, or alone on any site. Triggers: \"is my site secure\", \"security review\", \"add a CSP\", \"harden the site\", \"OWASP\", \"sicurezza del sito\", \"proteggi il modulo\"."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Secure site

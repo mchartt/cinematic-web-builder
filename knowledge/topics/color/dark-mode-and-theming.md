@@ -1,7 +1,7 @@
 ---
 title: Dark mode and theming
 area: color
-aliases: [dark theme, prefers-color-scheme, light-dark, color-scheme, themes]
+aliases: [dark theme, prefers-color-scheme, light-dark, color-scheme, themes, tema scuro, modalita scura, temi]
 ---
 # Dark mode and theming
 

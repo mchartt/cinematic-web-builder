@@ -1,7 +1,7 @@
 ---
 title: LLM-assisted map and data-visual workflows
 area: maps
-aliases: [prompt cartography, llm maps, prompt workflow, critique pipeline, rag for design]
+aliases: [prompt cartography, llm maps, prompt workflow, critique pipeline, rag for design, mappa con intelligenza artificiale]
 ---
 # LLM-assisted map and data-visual workflows
 

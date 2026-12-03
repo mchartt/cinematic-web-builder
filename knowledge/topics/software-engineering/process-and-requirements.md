@@ -1,7 +1,7 @@
 ---
 title: Process models and requirements engineering for websites
 area: software-engineering
-aliases: [sdlc, agile, waterfall, incremental, requirements, user stories, moscow, nfr]
+aliases: [sdlc, agile, waterfall, incremental, requirements, user stories, moscow, nfr, requisiti, storie utente, processo di sviluppo]
 ---
 # Process models and requirements engineering for websites
 

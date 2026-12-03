@@ -1,7 +1,7 @@
 ---
 title: Escaping the template look (anti AI-slop)
 area: trends-ai
-aliases: [ai slop, generic design, template look, ai tells, distinctive design, anti template]
+aliases: [ai slop, generic design, template look, ai tells, distinctive design, anti template, sito che sembra un modello, sito tutto uguale, sito generico, aspetto generato]
 ---
 # Escaping the template look
 

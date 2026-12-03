@@ -1,7 +1,7 @@
 ---
 title: Loading strategy, JavaScript cost and caching
 area: performance
-aliases: [critical path, preload, defer, code splitting, cdn, cache-control, third party scripts]
+aliases: [critical path, preload, defer, code splitting, cdn, cache-control, third party scripts, cache, caricamento, sito lento al primo accesso]
 ---
 # Loading strategy, JavaScript cost and caching
 

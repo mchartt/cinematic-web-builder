@@ -1,7 +1,7 @@
 ---
 title: Accessibility law in the EU and beyond
 area: accessibility
-aliases: [eaa, european accessibility act, en 301 549, ada, accessibility statement, legge stanca]
+aliases: [eaa, european accessibility act, en 301 549, ada, accessibility statement, legge stanca, legge accessibilita, obblighi accessibilita, dichiarazione di accessibilita, sanzioni]
 ---
 # Accessibility law in the EU and beyond
 

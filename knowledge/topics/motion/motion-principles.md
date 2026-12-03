@@ -1,7 +1,7 @@
 ---
 title: Motion principles, timing and easing
 area: motion
-aliases: [animation, easing, duration, micro-interactions, choreography, gsap]
+aliases: [animation, easing, duration, micro-interactions, choreography, gsap, animazioni, movimento, tempi delle animazioni]
 ---
 # Motion principles, timing and easing
 

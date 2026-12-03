@@ -1,7 +1,7 @@
 ---
 title: API security, efficiency and evolution
 area: api
-aliases: [api security, versioning, breaking changes, rate limiting, caching, etag, oauth]
+aliases: [api security, versioning, breaking changes, rate limiting, caching, etag, oauth, sicurezza api, versioni api, limiti di richieste]
 ---
 # API security, efficiency and evolution
 

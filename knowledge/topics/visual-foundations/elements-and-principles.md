@@ -1,7 +1,7 @@
 ---
 title: Elements and principles of visual design
 area: visual-foundations
-aliases: [design principles, contrast, balance, rhythm, unity, figure ground, gestalt]
+aliases: [design principles, contrast, balance, rhythm, unity, figure ground, gestalt, principi del design, elementi visivi]
 ---
 # Elements and principles of visual design
 

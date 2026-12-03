@@ -1,7 +1,7 @@
 ---
 title: Choosing a stack in 2026
 area: architecture
-aliases: [tech stack, framework choice, astro vs nextjs, wordpress, shopify, headless cms]
+aliases: [tech stack, framework choice, astro vs nextjs, wordpress, shopify, headless cms, quale tecnologia, quale framework, scegliere il framework, wordpress o codice]
 ---
 # Choosing a stack in 2026
 

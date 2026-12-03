@@ -1,7 +1,7 @@
 ---
 title: Usability heuristics for review
 area: ux
-aliases: [heuristic evaluation, nielsen heuristics, usability review]
+aliases: [heuristic evaluation, nielsen heuristics, usability review, usabilita, euristiche, facilita d uso]
 ---
 # Usability heuristics for review
 

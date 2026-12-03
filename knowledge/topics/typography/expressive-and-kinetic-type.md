@@ -1,7 +1,7 @@
 ---
 title: Expressive and kinetic typography
 area: typography
-aliases: [kinetic type, oversized type, type as image, variable font animation, split text]
+aliases: [kinetic type, oversized type, type as image, variable font animation, split text, tipografia espressiva, testo animato]
 ---
 # Expressive and kinetic typography
 

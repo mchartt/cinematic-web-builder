@@ -1,7 +1,7 @@
 ---
 title: Rendering strategies: static, server, islands, edge
 area: architecture
-aliases: [ssg, ssr, isr, csr, spa, mpa, islands, edge rendering, static site, hydration]
+aliases: [ssg, ssr, isr, csr, spa, mpa, islands, edge rendering, static site, hydration, sito statico, rendering lato server, generazione statica]
 ---
 # Rendering strategies
 

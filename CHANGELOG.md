@@ -1,5 +1,42 @@
 # Changelog
 
+## 3.2.0 (2026-12-03)
+
+### Knowledge search: finds the right note more often
+Measured on 100 questions in `tests/fixtures/kb-relevance.json` (`node tests/kb-eval.mjs`), share
+with the right note in the top 3, public notes:
+
+| Questions | 3.1.0 | 3.2.0 |
+|---|---|---|
+| Expert keywords, English (40) | 95% | 98% |
+| Plain words, English (20), one wording | 20% | 45% |
+| Plain words, English, three wordings fused (simulated) | – | 85% |
+| Italian (20) | 30% | 100% |
+| Held out: written before tuning, never used to choose aliases (20) | 70% | 85% |
+
+The plain and Italian sets were used while writing the aliases, so their gains are optimistic;
+the held-out set is the fair one.
+
+- Light English stemming: plurals and verb forms meet ("fonts"/"font", "loading"/"loaded").
+- Italian queries: Italian function words are ignored, and the aliases in `knowledge/INDEX.md`
+  map about 190 common Italian words and everyday English words ("slow", "hacked", "crowded")
+  to the terms the notes use. Every topic note also lists Italian keywords and plain phrases.
+- A match through an alias or a word completion now counts as covering the word typed.
+- Several wordings in one search, fused by reciprocal rank:
+  `node knowledge/kb.mjs search "sito lento | page speed lcp | slow loading"`. The `knowledge`
+  skill now searches with three wordings by default.
+- The private tier (your own books) weighs 0.8 and back matter (references, index, contents) is
+  skipped, so long chapters push the topic notes down less. Override with `CWB_KB_PRIVATE_WEIGHT`.
+- New relevance tests in CI with floors per group; `node tests/kb-eval.mjs --update-golden`
+  rewrites the exact-ranking snapshot after an intended ranking change.
+
+### Skills
+- `audit-site`: severity cut-offs per area (Core Web Vitals, accessibility, security, privacy,
+  SEO, design), so two audits of the same site agree.
+- `maintain-site`: what to do with each finding and how fast, by severity.
+- Skill versions follow the plugin version; `validate-plugin` checks it, and checks
+  `marketplace.json` too.
+
 ## 3.1.0 (2026-12-03)
 
 ### Changed
@@ -7,6 +44,12 @@
   over the sorted vocabulary for partial words, and a min-heap for the top results. Same ranking as
   before (golden test); a command-line search drops from 0.6–0.9 s to about 0.1 s.
 - New command: `node knowledge/kb.mjs index`.
+
+### Fixed
+- Windows: notes checked out with CRLF line endings lost their front matter and aliases, so scores
+  differed from Linux. Line endings are normalised on read, files are read in sorted order on every
+  system, and `.gitattributes` keeps LF in the repository.
+- The golden search test uses only the public notes, so it passes without the owner's private library.
 
 ## 3.0.0 (2026-12-03)
 

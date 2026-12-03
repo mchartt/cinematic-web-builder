@@ -2,7 +2,7 @@
 name: build-site
 description: "Director of cinematic-web-builder: takes an idea to a complete, working website online, or resumes one, coordinating the phase skills in order (setup, interview, goals, site type, architecture, design, assets, build, secure, verify, deploy, recipes) with quality gates, independent reviewer agents and a project notebook in docs/ so work resumes anywhere. Two modes: guided (plain words, for non-experts) and studio (ADRs, NFRs with numbers, test-first, reviewers at every gate, for professionals and client work). Usually reached through the start skill. Triggers: \"build me a website\", \"from idea to online\", \"professional site for a client\", \"do it properly\", \"resume the site\", \"creami un sito\", \"sito professionale\"."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Build site: from idea to online

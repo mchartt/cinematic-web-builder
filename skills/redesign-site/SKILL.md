@@ -2,7 +2,7 @@
 name: redesign-site
 description: "Redesigns an existing website without losing what works: audit first, content inventory, decision between refresh and full redesign, new direction with the plugin's design process, URL map with 301 redirects, SEO and analytics parity, side-by-side screening of old and new, staged launch. Triggers: \"redesign my site\", \"our site looks old\", \"new look for the website\", \"rebuild the client's site\", \"rifai il sito\", \"restyling del sito\", \"nuovo design\"."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Redesign site

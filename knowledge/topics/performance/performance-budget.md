@@ -1,7 +1,7 @@
 ---
 title: Performance budgets
 area: performance
-aliases: [budget, page weight, javascript budget, lighthouse ci, size limit]
+aliases: [budget, page weight, javascript budget, lighthouse ci, size limit, budget di prestazioni, peso della pagina, limiti di peso]
 ---
 # Performance budgets
 

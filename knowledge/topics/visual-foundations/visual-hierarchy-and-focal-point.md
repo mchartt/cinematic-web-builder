@@ -1,7 +1,7 @@
 ---
 title: Visual hierarchy and focal point
 area: visual-foundations
-aliases: [hierarchy, eye path, scanning, f pattern, z pattern, emphasis]
+aliases: [hierarchy, eye path, scanning, f pattern, z pattern, emphasis, gerarchia visiva, punto focale, il titolo non risalta]
 ---
 # Visual hierarchy and focal point
 

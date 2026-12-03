@@ -2,7 +2,7 @@
 name: build
 description: "Builds the website code from the approved architecture, design system and content: creates the project (Astro, Next.js or HTML), sets up formatting, linting, tests and a CI workflow, writes content in data files, components and sections with a registry, services behind adapters and a facade, SEO, accessibility, security baseline, reduced motion, and uses the Cinematic UI kit or scroll-film for motion-led sites. Works in complete vertical pages and shows results early. Triggers: \"build the site\", \"write the code\", \"create the pages\", \"implement the design\", \"add a section\", \"add a page\", \"costruisci il sito\". Phase 7 of build-site."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Build the site

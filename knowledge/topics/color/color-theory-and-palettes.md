@@ -1,7 +1,7 @@
 ---
 title: Colour theory and building palettes
 area: color
-aliases: [colour, palette, harmony, complementary, analogous, 60-30-10, oklch]
+aliases: [colour, palette, harmony, complementary, analogous, 60-30-10, oklch, palette di colori, scegliere i colori, abbinare i colori, ruota dei colori]
 ---
 # Colour theory and building palettes
 

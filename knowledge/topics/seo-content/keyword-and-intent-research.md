@@ -1,7 +1,7 @@
 ---
 title: Keyword and search intent research
 area: seo-content
-aliases: [keywords, search intent, keyword research, topic clusters, long tail]
+aliases: [keywords, search intent, keyword research, topic clusters, long tail, parole chiave, cosa cercano le persone, ricerca parole chiave]
 ---
 # Keyword and search intent research
 

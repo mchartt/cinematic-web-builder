@@ -2,7 +2,7 @@
 name: site-type
 description: "Chooses the type of website (e-commerce, local business such as gym, restaurant or studio, personal portfolio, photo gallery, landing page, blog or magazine, event, cinematic brand site, web app or dashboard) and derives sitemap, sections, features with priority, external services, page modes, and legal, accessibility (EAA) and security duties, using one profile per type. Triggers: \"what kind of site do I need\", \"shop or brochure?\", \"which pages\", \"sitemap\", \"site for my gym/restaurant\", \"portfolio\", \"dashboard\", \"che tipo di sito\". Phase 3 of build-site; produces docs/site-type.md."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Site type

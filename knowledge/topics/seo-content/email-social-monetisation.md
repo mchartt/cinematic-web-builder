@@ -1,7 +1,7 @@
 ---
 title: Email capture, social integration and monetisation
 area: seo-content
-aliases: [newsletter, lead capture, email marketing, social media, monetization, affiliate]
+aliases: [newsletter, lead capture, email marketing, social media, monetization, affiliate, newsletter, social, guadagnare con il sito]
 ---
 # Email capture, social integration and monetisation
 

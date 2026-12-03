@@ -1,7 +1,7 @@
 ---
 title: Modern CSS and platform features (Baseline, 2026)
 area: css-platform
-aliases: [baseline, new css, nesting, has, container queries, subgrid, scope, css features]
+aliases: [baseline, new css, nesting, has, container queries, subgrid, scope, css features, css moderno, novita css]
 ---
 # Modern CSS and platform features (Baseline, 2026)
 

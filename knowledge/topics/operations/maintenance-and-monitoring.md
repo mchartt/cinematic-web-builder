@@ -1,7 +1,7 @@
 ---
 title: Maintenance routines and monitoring
 area: operations
-aliases: [maintenance, monitoring, uptime, updates, website care plan, checklist]
+aliases: [maintenance, monitoring, uptime, updates, website care plan, checklist, manutenzione del sito, aggiornamenti, sito offline, controlli mensili]
 ---
 # Maintenance routines and monitoring
 

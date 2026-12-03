@@ -1,7 +1,7 @@
 ---
 title: Image formats and responsive delivery
 area: imagery
-aliases: [avif, webp, srcset, sizes, lazy loading, responsive images, picture element]
+aliases: [avif, webp, srcset, sizes, lazy loading, responsive images, picture element, immagini pesanti, ottimizzare le immagini, foto lente a caricarsi, formati immagine]
 ---
 # Image formats and responsive delivery
 

@@ -1,7 +1,7 @@
 ---
 title: Authentication flows and sessions
 area: backend-data
-aliases: [authentication, login, magic link, otp, oauth, passkeys, password reset, sessions]
+aliases: [authentication, login, magic link, otp, oauth, passkeys, password reset, sessions, accesso utenti, login, registrazione, password, sessione]
 ---
 # Authentication flows and sessions
 

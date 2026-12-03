@@ -1,7 +1,7 @@
 ---
 title: Hosting, domains, DNS and deployment
 area: operations
-aliases: [hosting, domain, dns, deploy, ci cd, vercel, netlify, cloudflare pages, github pages]
+aliases: [hosting, domain, dns, deploy, ci cd, vercel, netlify, cloudflare pages, github pages, mettere online il sito, dove pubblicare, dominio, hosting, quanto costa]
 ---
 # Hosting, domains, DNS and deployment
 

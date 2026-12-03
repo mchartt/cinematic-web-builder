@@ -1,7 +1,7 @@
 ---
 title: Content components: features, cards, stats, testimonials, team, logos, FAQ
 area: patterns
-aliases: [cards, features section, social proof, testimonials, faq, stats, team page]
+aliases: [cards, features section, social proof, testimonials, faq, stats, team page, blocchi di contenuto, schede, testimonianze, domande frequenti]
 ---
 # Content components
 

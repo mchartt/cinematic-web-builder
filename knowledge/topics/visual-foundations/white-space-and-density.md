@@ -1,7 +1,7 @@
 ---
 title: White space and density
 area: visual-foundations
-aliases: [negative space, whitespace, spacing scale, breathing room, density]
+aliases: [negative space, whitespace, spacing scale, breathing room, density, spazio bianco, pagina affollata, troppo pieno, respiro]
 ---
 # White space and density
 

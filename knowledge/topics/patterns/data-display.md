@@ -1,7 +1,7 @@
 ---
 title: Tables, charts, timelines and widgets
 area: patterns
-aliases: [data table, charts, data visualization, timeline, wizard, stepper, dashboard widgets]
+aliases: [data table, charts, data visualization, timeline, wizard, stepper, dashboard widgets, tabelle, tabella dei prezzi, grafici, confronto]
 ---
 # Tables, charts, timelines and widgets
 

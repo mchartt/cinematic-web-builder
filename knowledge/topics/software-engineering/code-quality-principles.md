@@ -1,7 +1,7 @@
 ---
 title: Code quality: contracts, ADTs, SOLID, Liskov, coupling, metrics
 area: software-engineering
-aliases: [solid, liskov, lsp, abstract data type, invariants, coupling, cohesion, cyclomatic complexity, metrics]
+aliases: [solid, liskov, lsp, abstract data type, invariants, coupling, cohesion, cyclomatic complexity, metrics, qualita del codice, principi solid, codice pulito]
 ---
 # Code quality principles
 

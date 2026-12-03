@@ -1,7 +1,7 @@
 ---
 title: Semantic HTML and ARIA
 area: accessibility
-aliases: [aria, landmarks, roles, accessible name, screen reader]
+aliases: [aria, landmarks, roles, accessible name, screen reader, html semantico, lettore di schermo, etichette accessibili]
 ---
 # Semantic HTML and ARIA
 

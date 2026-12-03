@@ -1,7 +1,7 @@
 ---
 title: Component specs, documentation and governance
 area: design-systems
-aliases: [component library, design system docs, design.md, storybook, governance]
+aliases: [component library, design system docs, design.md, storybook, governance, componenti, documentazione dei componenti, libreria di componenti]
 ---
 # Component specs, documentation and governance
 

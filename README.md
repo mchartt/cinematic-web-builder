@@ -202,6 +202,15 @@ OWASP Top 10:2025, ASVS 5.0, and Core Web Vitals thresholds (LCP ≤ 2.5 s, INP 
 4. The vocabulary is kept sorted, so a **binary search** completes partial words: `accessib` finds
    accessibility and accessible.
 5. A **min-heap** keeps only the best results instead of sorting them all.
+6. Words are reduced to a simple stem, so plurals and verb forms meet (`fonts` finds font).
+7. Questions in Italian or in plain words work: `INDEX.md` maps common Italian and everyday words
+   ("sito lento", "hacked", "crowded") to the terms the notes use.
+8. Several wordings in one call are searched separately and fused by rank:
+   `node knowledge/kb.mjs search "sito lento | page speed lcp | slow loading"`.
+
+**How good is it.** `node tests/kb-eval.mjs` measures 100 questions with known answers; CI fails if
+the share of right answers in the top 3 drops. In 3.2.0: 98% with expert keywords, 85% on questions
+written before tuning, 100% on the Italian set (used while writing the aliases, so optimistic).
 
 A search from the command line takes about 0.1 s (it was 0.6–0.9 s before the index), and about
 1 ms inside a running process.

@@ -1,7 +1,7 @@
 ---
 title: Hero sections
 area: patterns
-aliases: [hero, above the fold, first screen, header section, landing hero]
+aliases: [hero, above the fold, first screen, header section, landing hero, sezione iniziale, prima schermata, copertina, invito all azione, i visitatori non contattano]
 ---
 # Hero sections
 

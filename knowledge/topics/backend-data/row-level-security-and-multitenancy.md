@@ -1,7 +1,7 @@
 ---
 title: Row Level Security and multi-tenancy
 area: backend-data
-aliases: [rls, row level security, multi-tenant, tenants, permissions, policies, custom claims]
+aliases: [rls, row level security, multi-tenant, tenants, permissions, policies, custom claims, permessi sui dati, piu clienti nello stesso database]
 ---
 # Row Level Security and multi-tenancy
 

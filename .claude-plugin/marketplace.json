@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Cinematic Web Builder: end-to-end website studio for Claude Code.",
-    "version": "3.1.0"
+    "version": "3.2.0"
   },
   "plugins": [
     {
       "name": "cinematic-web-builder",
       "source": "./",
       "description": "From idea to a professional website online, and every change after: router, lifecycle lanes, specialist agents, hooks, knowledge base, cinematic motion.",
-      "version": "3.1.0",
+      "version": "3.2.0",
       "license": "MIT",
       "category": "design",
       "tags": ["website", "web-design", "design-system", "security", "seo", "cinematic"]

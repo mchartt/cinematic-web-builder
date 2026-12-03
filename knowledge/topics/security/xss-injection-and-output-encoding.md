@@ -1,7 +1,7 @@
 ---
 title: XSS, injection and safe rendering
 area: security
-aliases: [xss, cross site scripting, sql injection, sanitize, dangerouslySetInnerHTML, markdown rendering]
+aliases: [xss, cross site scripting, sql injection, sanitize, dangerouslySetInnerHTML, markdown rendering, iniezione di codice, script malevoli, attacchi xss, sql injection]
 ---
 # XSS, injection and safe rendering
 

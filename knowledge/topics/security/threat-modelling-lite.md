@@ -1,7 +1,7 @@
 ---
 title: Lightweight threat modelling for websites
 area: security
-aliases: [threat model, stride, abuse cases, attack surface, risk assessment]
+aliases: [threat model, stride, abuse cases, attack surface, risk assessment, analisi delle minacce, rischi del sito]
 ---
 # Lightweight threat modelling for websites
 

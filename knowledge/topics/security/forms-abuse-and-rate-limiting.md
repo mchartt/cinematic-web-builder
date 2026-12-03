@@ -1,7 +1,7 @@
 ---
 title: Protecting forms and endpoints from abuse
 area: security
-aliases: [spam, rate limiting, bots, captcha, turnstile, honeypot, csrf, card testing]
+aliases: [spam, rate limiting, bots, captcha, turnstile, honeypot, csrf, card testing, spam nei moduli, robot, captcha, abuso dei moduli]
 ---
 # Protecting forms and endpoints from abuse
 

@@ -2,7 +2,7 @@
 name: change-site
 description: "Changes an existing website safely: content edits, new pages or sections, new features (blog, booking, shop, accounts, languages), bug fixes, style tweaks. Runs an impact analysis, keeps the design system and architecture intact, tests the change and checks for regressions before publishing. Works on plugin projects and on any site whose code is available. Triggers: \"add a page\", \"add a blog\", \"change the prices\", \"update opening hours\", \"the menu is broken on mobile\", \"add booking\", \"translate the site\", \"aggiungi una pagina\", \"cambia i prezzi\", \"modifica il sito\"."
 metadata:
-  version: "3.0.0"
+  version: "3.2.0"
 ---
 
 # Change site
