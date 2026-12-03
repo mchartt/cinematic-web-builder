@@ -80,3 +80,16 @@ test('rebuild works where files cannot be deleted (it overwrites the cache inste
   assert.equal(index.docs.length, 1);
   assert.equal(kb.stats().source, 'built');
 });
+
+test('notes with Windows line endings (CRLF) are indexed exactly like LF notes', () => {
+  const note = '---\ntitle: Responsiveness\naliases: [interaction-to-next-paint]\n---\n# Responsiveness\nKeep input delay low.\n## Measure\nUse field data.\n';
+  const lf = tempKb({ 'a.md': note }).kb.search('interaction next paint input delay');
+  const crlf = tempKb({ 'a.md': note.replace(/\n/g, '\r\n') }).kb.search('interaction next paint input delay');
+  assert.ok(lf.length > 0);
+  assert.deepEqual(crlf.map(({ file, line, score }) => [file, line, score]), lf.map(({ file, line, score }) => [file, line, score]));
+});
+
+test('the walk order is the same on every file system (sorted)', () => {
+  const { kb } = tempKb({ 'b.md': '# Twin\nsame words\n', 'a.md': '# Twin\nsame words\n' });
+  assert.deepEqual(kb.search('twin').map((h) => h.file), ['topics/a.md', 'topics/b.md']);
+});

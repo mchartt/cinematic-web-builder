@@ -60,7 +60,8 @@ export function expandQuery(tokens, aliases) {
 
 function walk(dir, out = []) {
   if (!fs.existsSync(dir)) return out;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+  const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0)); // same order on every file system
+  for (const entry of entries) {
     const p = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(p, out);
     else if (entry.name.endsWith('.md') && entry.name !== 'LICENSE-NOTE.md') out.push(p);
@@ -69,7 +70,7 @@ function walk(dir, out = []) {
 }
 
 function sections(file, tier, root = TIERS[tier]) {
-  const raw = fs.readFileSync(file, 'utf8');
+  const raw = fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n'); // Windows checkouts use CRLF
   const front = raw.match(/^---\n[\s\S]*?\n---\n/);
   const aliasLine = front ? (front[0].match(/aliases:\s*\[(.*)\]/) ?? [])[1] ?? '' : '';
   const lines = (front ? '\n'.repeat(front[0].split('\n').length - 1) + raw.slice(front[0].length) : raw).split('\n');
