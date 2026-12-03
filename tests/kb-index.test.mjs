@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createKb, search, prefixRange } from '../knowledge/kb.mjs';
+import { createKb, prefixRange } from '../knowledge/kb.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const golden = JSON.parse(fs.readFileSync(path.join(here, 'fixtures', 'kb-golden.json'), 'utf8'));
@@ -19,9 +19,17 @@ function tempKb(files) {
   return { root, tier, kb: createKb({ tiers: { topics: tier }, cacheDir: path.join(root, 'cache') }) };
 }
 
+// The public notes only: BM25 scores depend on every indexed section, and private/library exists
+// only on the owner's computer. The golden file was produced by the previous linear scan.
+const knowledge = path.join(here, '..', 'knowledge');
+const publicKb = createKb({
+  tiers: { topics: path.join(knowledge, 'topics'), open: path.join(knowledge, 'open'), library: path.join(knowledge, 'library') },
+  cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'kb-public-')),
+});
+
 test('indexed search returns the same ranking and scores as the previous linear scan', () => {
   for (const { q, tier, hits } of golden) {
-    const got = search(q, { top: 8, tier }).map((h) => ({ file: h.file, line: h.line, score: +h.score.toFixed(6) }));
+    const got = publicKb.search(q, { top: 8, tier }).map((h) => ({ file: h.file, line: h.line, score: +h.score.toFixed(6) }));
     assert.deepEqual(got, hits, `query "${q}" in ${tier}`);
   }
 });

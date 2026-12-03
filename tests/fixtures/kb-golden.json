@@ -6,42 +6,42 @@
    {
     "file": "topics/accessibility/keyboard-and-focus.md",
     "line": 11,
-    "score": 27.472469
+    "score": 26.836686
    },
    {
     "file": "topics/accessibility/keyboard-and-focus.md",
     "line": 1,
-    "score": 26.912163
+    "score": 26.771086
    },
    {
     "file": "topics/accessibility/keyboard-and-focus.md",
     "line": 58,
-    "score": 21.380591
+    "score": 20.448484
    },
    {
     "file": "topics/accessibility/wcag-2-2-essentials.md",
     "line": 60,
-    "score": 17.080611
+    "score": 15.493947
    },
    {
     "file": "topics/accessibility/keyboard-and-focus.md",
     "line": 33,
-    "score": 11.558315
+    "score": 11.733065
    },
    {
     "file": "topics/accessibility/keyboard-and-focus.md",
     "line": 65,
-    "score": 11.244062
+    "score": 11.481677
    },
    {
     "file": "topics/accessibility/keyboard-and-focus.md",
     "line": 6,
-    "score": 11.153696
+    "score": 11.360596
    },
    {
     "file": "topics/accessibility/wcag-2-2-essentials.md",
     "line": 79,
-    "score": 9.850898
+    "score": 9.79913
    }
   ]
  },
@@ -52,42 +52,42 @@
    {
     "file": "topics/accessibility/wcag-2-2-essentials.md",
     "line": 21,
-    "score": 64.741688
+    "score": 63.663796
    },
    {
     "file": "topics/typography/choosing-and-pairing-fonts.md",
     "line": 18,
-    "score": 29.756985
+    "score": 29.372807
    },
    {
     "file": "topics/accessibility/wcag-2-2-essentials.md",
     "line": 34,
-    "score": 29.066886
+    "score": 28.071147
    },
    {
     "file": "topics/accessibility/wcag-2-2-essentials.md",
     "line": 1,
-    "score": 25.68124
+    "score": 25.571963
    },
    {
     "file": "topics/typography/choosing-and-pairing-fonts.md",
     "line": 8,
-    "score": 20.473353
+    "score": 20.746869
    },
    {
     "file": "topics/color/gradients-shadows-and-materials.md",
     "line": 30,
-    "score": 18.774918
-   },
-   {
-    "file": "topics/css-platform/modern-css-2026.md",
-    "line": 13,
-    "score": 18.42603
+    "score": 19.199331
    },
    {
     "file": "topics/visual-foundations/visual-hierarchy-and-focal-point.md",
     "line": 11,
-    "score": 18.282292
+    "score": 18.057057
+   },
+   {
+    "file": "topics/typography/type-scale-and-rhythm.md",
+    "line": 8,
+    "score": 17.604326
    }
   ]
  },
@@ -97,43 +97,43 @@
   "hits": [
    {
     "file": "open/owasp-cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
-    "line": 117,
-    "score": 24.959062
+    "line": 1,
+    "score": 21.356158
    },
    {
     "file": "open/owasp-cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
-    "line": 1,
-    "score": 24.922649
+    "line": 117,
+    "score": 21.323942
    },
    {
     "file": "open/owasp-cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
     "line": 91,
-    "score": 24.816824
+    "score": 21.299883
    },
    {
     "file": "open/owasp-cheatsheets/HTTP_Headers_Cheat_Sheet.md",
     "line": 132,
-    "score": 24.772591
+    "score": 21.142442
    },
    {
     "file": "open/owasp-cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
     "line": 103,
-    "score": 24.705041
-   },
-   {
-    "file": "open/owasp-cheatsheets/Django_Security_Cheat_Sheet.md",
-    "line": 140,
-    "score": 24.610348
+    "score": 21.040747
    },
    {
     "file": "open/owasp-cheatsheets/Browser_Extension_Vulnerabilities_Cheat_Sheet.md",
     "line": 153,
-    "score": 24.494475
+    "score": 20.991178
+   },
+   {
+    "file": "open/owasp-cheatsheets/Django_Security_Cheat_Sheet.md",
+    "line": 140,
+    "score": 20.951534
    },
    {
     "file": "open/owasp-cheatsheets/Content_Security_Policy_Cheat_Sheet.md",
-    "line": 373,
-    "score": 24.328421
+    "line": 87,
+    "score": 20.887091
    }
   ]
  },
@@ -142,44 +142,44 @@
   "tier": "open",
   "hits": [
    {
+    "file": "open/owasp-cheatsheets/Security_Terminology_Cheat_Sheet.md",
+    "line": 58,
+    "score": 35.727063
+   },
+   {
     "file": "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet.md",
     "line": 24,
-    "score": 40.640254
+    "score": 35.705123
    },
    {
     "file": "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet.md",
     "line": 98,
-    "score": 39.969615
-   },
-   {
-    "file": "open/owasp-cheatsheets/Security_Terminology_Cheat_Sheet.md",
-    "line": 58,
-    "score": 39.964087
-   },
-   {
-    "file": "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet.md",
-    "line": 65,
-    "score": 38.546989
+    "score": 35.375124
    },
    {
     "file": "open/owasp-cheatsheets/Cryptographic_Storage_Cheat_Sheet.md",
     "line": 8,
-    "score": 38.281622
+    "score": 34.277275
+   },
+   {
+    "file": "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet.md",
+    "line": 65,
+    "score": 33.55752
    },
    {
     "file": "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet.md",
     "line": 204,
-    "score": 37.889879
+    "score": 33.409352
    },
    {
     "file": "open/owasp-asvs-5/0x20-V11-Cryptography.md",
     "line": 63,
-    "score": 37.755395
+    "score": 32.638332
    },
    {
     "file": "open/owasp-cheatsheets/Password_Storage_Cheat_Sheet.md",
     "line": 36,
-    "score": 37.232486
+    "score": 32.527842
    }
   ]
  },
@@ -190,42 +190,42 @@
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 1,
-    "score": 80.492069
+    "score": 74.577472
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 6,
-    "score": 78.630771
+    "score": 71.275696
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 18,
-    "score": 56.097492
+    "score": 48.426391
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 33,
-    "score": 43.543524
+    "score": 40.955171
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 28,
-    "score": 40.58903
+    "score": 37.753902
    },
    {
     "file": "topics/operations/maintenance-and-monitoring.md",
     "line": 8,
-    "score": 34.905779
+    "score": 31.874222
    },
    {
     "file": "topics/seo-content/on-page-and-technical-seo.md",
     "line": 20,
-    "score": 31.948519
+    "score": 28.508816
    },
    {
     "file": "topics/seo-content/content-strategy-and-analytics.md",
     "line": 14,
-    "score": 31.521237
+    "score": 28.035205
    }
   ]
  },
@@ -236,17 +236,17 @@
    {
     "file": "library/white-space-is-not-your-enemy.md",
     "line": 18,
-    "score": 8.137143
+    "score": 8.749598
    },
    {
     "file": "library/fundamentals-graphic-design.md",
     "line": 6,
-    "score": 6.475305
+    "score": 6.790849
    },
    {
     "file": "library/prompt-cartography.md",
     "line": 6,
-    "score": 6.043725
+    "score": 6.246214
    }
   ]
  },
@@ -257,42 +257,42 @@
    {
     "file": "topics/design-systems/design-tokens.md",
     "line": 1,
-    "score": 32.665239
+    "score": 35.081355
    },
    {
     "file": "topics/design-systems/design-tokens.md",
     "line": 6,
-    "score": 23.939032
-   },
-   {
-    "file": "topics/color/dark-mode-and-theming.md",
-    "line": 30,
-    "score": 23.523118
+    "score": 26.748081
    },
    {
     "file": "topics/design-systems/design-tokens.md",
     "line": 19,
-    "score": 23.265338
+    "score": 25.685336
    },
    {
-    "file": "topics/design-systems/design-tokens.md",
-    "line": 10,
-    "score": 20.185029
+    "file": "topics/color/dark-mode-and-theming.md",
+    "line": 30,
+    "score": 25.291888
    },
    {
     "file": "topics/design-systems/design-tokens.md",
     "line": 37,
-    "score": 19.912148
-   },
-   {
-    "file": "topics/design-systems/design-tokens.md",
-    "line": 33,
-    "score": 19.122818
+    "score": 22.905906
    },
    {
     "file": "topics/design-systems/components-and-documentation.md",
     "line": 14,
-    "score": 19.089504
+    "score": 21.852819
+   },
+   {
+    "file": "topics/design-systems/design-tokens.md",
+    "line": 10,
+    "score": 21.794852
+   },
+   {
+    "file": "topics/design-systems/design-tokens.md",
+    "line": 33,
+    "score": 21.607312
    }
   ]
  },
@@ -303,42 +303,42 @@
    {
     "file": "open/owasp-cheatsheets/Laravel_Cheat_Sheet.md",
     "line": 131,
-    "score": 29.015641
+    "score": 26.602518
    },
    {
     "file": "open/owasp-cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
     "line": 61,
-    "score": 28.602659
+    "score": 26.059867
    },
    {
     "file": "open/owasp-cheatsheets/Query_Parameterization_Cheat_Sheet.md",
     "line": 8,
-    "score": 28.522081
+    "score": 25.928799
    },
    {
     "file": "open/owasp-cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.md",
     "line": 1,
-    "score": 28.331468
+    "score": 25.791256
    },
    {
     "file": "open/owasp-cheatsheets/Laravel_Cheat_Sheet.md",
     "line": 135,
-    "score": 28.056171
+    "score": 25.622754
    },
    {
     "file": "open/owasp-cheatsheets/FastAPI_Security_Cheat_Sheet.md",
     "line": 120,
-    "score": 28.056075
+    "score": 25.559138
    },
    {
     "file": "open/owasp-cheatsheets/Ruby_on_Rails_Cheat_Sheet.md",
     "line": 42,
-    "score": 27.83097
+    "score": 25.206591
    },
    {
-    "file": "open/owasp-cheatsheets/Injection_Prevention_Cheat_Sheet.md",
-    "line": 34,
-    "score": 27.815024
+    "file": "open/owasp-cheatsheets/Java_Security_Cheat_Sheet.md",
+    "line": 24,
+    "score": 25.101437
    }
   ]
  },
@@ -349,42 +349,42 @@
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 1,
-    "score": 96.318842
+    "score": 88.858947
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 6,
-    "score": 31.510961
+    "score": 28.610725
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 18,
-    "score": 25.339538
+    "score": 22.28493
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 33,
-    "score": 12.441007
+    "score": 11.701478
    },
    {
     "file": "topics/performance/core-web-vitals.md",
     "line": 28,
-    "score": 11.596866
+    "score": 10.786829
    },
    {
     "file": "topics/operations/maintenance-and-monitoring.md",
     "line": 8,
-    "score": 9.97308
-   },
-   {
-    "file": "topics/css-platform/modern-css-2026.md",
-    "line": 20,
-    "score": 9.450169
+    "score": 9.106921
    },
    {
     "file": "topics/seo-content/on-page-and-technical-seo.md",
     "line": 20,
-    "score": 9.128148
+    "score": 8.145376
+   },
+   {
+    "file": "topics/seo-content/content-strategy-and-analytics.md",
+    "line": 14,
+    "score": 8.010059
    }
   ]
  },
@@ -395,42 +395,42 @@
    {
     "file": "open/owasp-cheatsheets/Laravel_Cheat_Sheet.md",
     "line": 457,
-    "score": 39.621075
-   },
-   {
-    "file": "open/owasp-cheatsheets/Django_REST_Framework_Cheat_Sheet.md",
-    "line": 67,
-    "score": 37.772002
+    "score": 36.417682
    },
    {
     "file": "open/owasp-cheatsheets/AML_Sanctions_AI_Agent_Payments_Cheat_Sheet.md",
     "line": 125,
-    "score": 37.269792
+    "score": 33.923132
+   },
+   {
+    "file": "open/owasp-cheatsheets/Django_REST_Framework_Cheat_Sheet.md",
+    "line": 67,
+    "score": 33.824986
    },
    {
     "file": "open/owasp-cheatsheets/FastAPI_Security_Cheat_Sheet.md",
     "line": 172,
-    "score": 34.416531
+    "score": 31.226177
    },
    {
     "file": "open/owasp-cheatsheets/Django_REST_Framework_Cheat_Sheet.md",
     "line": 103,
-    "score": 34.180858
+    "score": 30.610246
    },
    {
     "file": "open/owasp-cheatsheets/REST_Assessment_Cheat_Sheet.md",
     "line": 109,
-    "score": 33.303234
-   },
-   {
-    "file": "open/owasp-cheatsheets/GraphQL_Cheat_Sheet.md",
-    "line": 73,
-    "score": 31.175108
+    "score": 29.029722
    },
    {
     "file": "open/owasp-cheatsheets/Serverless_FaaS_Security_Cheat_Sheet.md",
     "line": 70,
-    "score": 30.326017
+    "score": 27.141395
+   },
+   {
+    "file": "open/owasp-cheatsheets/GraphQL_Cheat_Sheet.md",
+    "line": 73,
+    "score": 26.443409
    }
   ]
  }
