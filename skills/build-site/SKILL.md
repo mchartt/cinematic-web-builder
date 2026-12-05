@@ -2,7 +2,7 @@
 name: build-site
 description: "Director of cinematic-web-builder: takes an idea to a complete, working website online, or resumes one, coordinating the phase skills in order (setup, interview, goals, site type, architecture, design, assets, build, secure, verify, deploy, recipes) with quality gates, independent reviewer agents and a project notebook in docs/ so work resumes anywhere. Two modes: guided (plain words, for non-experts) and studio (ADRs, NFRs with numbers, test-first, reviewers at every gate, for professionals and client work). Usually reached through the start skill. Triggers: \"build me a website\", \"from idea to online\", \"professional site for a client\", \"do it properly\", \"resume the site\", \"creami un sito\", \"sito professionale\"."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Build site: from idea to online
@@ -52,7 +52,7 @@ Show it at the start of each phase with the current one highlighted.
 | 4 Architecture | `architecture` | `docs/architecture.md`, `docs/adr/` | stack, structure, patterns, extensibility test approved |
 | 5 Design | `design` (+ `cinematic-ui` creative engine, Impeccable, design-system-architect) | `docs/design.md`, tokens, `DESIGN.md`, mockups | concepts critiqued, direction approved, design system ready |
 | 6 Assets | `assets` | `assets/manifest.json`, `docs/assets.md` | every needed asset exists with source, licence, alt text, optimised versions |
-| 7 Build | `build` (+ `scroll-film` / `cinematic-ui` kit if motion-led) | `site/` working | every Must story works locally; checks green |
+| 7 Build | `build` (+ `scroll-film` / `cinematic-ui` kit if motion-led, `model-3d` if the site shows 3D models) | `site/` working | every Must story works locally; checks green |
 | 7S Security | `secure-site` (gate mode) | `docs/security.md` | no open blocking findings for the chosen ASVS level |
 | 8 Verify | `verify` | `docs/verify.md` | zero blocking defects; budgets met |
 | 9 Online | `deploy` | `docs/deploy.md`, public URL | site answers over HTTPS, headers set, post-deploy checks green, rollback tested |

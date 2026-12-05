@@ -50,6 +50,9 @@
     { "id": 47, "state": "online", "request": "Salva questo progetto come ricetta", "expect": ["recipes"] },
     { "id": 48, "state": "none", "request": "Voglio una sezione iniziale che si muove mentre scorro", "expect": ["scroll-film", "cinematic-ui"] },
     { "id": 49, "state": "phase3", "request": "Quali obiettivi deve avere il sito?", "expect": ["goals"] },
-    { "id": 50, "state": "none", "request": "Che pagine servono a un e-commerce?", "expect": ["site-type", "knowledge"] }
+    { "id": 50, "state": "none", "request": "Che pagine servono a un e-commerce?", "expect": ["site-type", "knowledge"] },
+    { "id": 51, "state": "none", "request": "Add a photoreal 3D model of my product to the home page", "expect": ["model-3d"] },
+    { "id": 52, "state": "online", "request": "Il modello 3D del sito è troppo pesante sul telefono, sistemalo", "expect": ["model-3d", "change-site"] },
+    { "id": 53, "state": "phase7", "request": "Fammi un vaso in Blender con texture 4K e mettilo nella pagina", "expect": ["model-3d"] }
   ]
 }

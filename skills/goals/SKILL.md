@@ -2,7 +2,7 @@
 name: goals
 description: "Defines measurable website goals from the brief: one SMART main goal, KPIs with baseline and target, personas, user stories with MoSCoW priority and acceptance criteria, step-by-step scenarios, how results will be measured, and non-functional requirements with numbers (performance budget, WCAG 2.2 AA, ASVS security level, availability, maintainability). Triggers: \"site goals\", \"what should the site achieve\", \"KPIs\", \"user stories\", \"how do I know the site works\", \"feature priorities\", \"obiettivi del sito\". Phase 2 of build-site; produces docs/goals.md."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Site goals

@@ -2,7 +2,7 @@
 name: recipes
 description: "Saves, searches and reuses the 'recipes' of sites you built: for each project (e.g. a gym site) it keeps on GitHub the deciding questions, page structure, design tokens, DESIGN.md, reusable components and services, asset prompts, film storyboard, technology, hosting, security notes, costs and lessons learned, so a similar site can be recreated from there. Triggers: \"save this site as a template\", \"save the recipe\", \"have I built a similar site?\", \"reuse the gym site\", \"start from project X\", \"my site library\", \"salva la ricetta\". Last phase of build-site (save) and a shortcut at the start (search, reuse)."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Recipe library

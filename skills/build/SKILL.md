@@ -2,7 +2,7 @@
 name: build
 description: "Builds the website code from the approved architecture, design system and content: creates the project (Astro, Next.js or HTML), sets up formatting, linting, tests and a CI workflow, writes content in data files, components and sections with a registry, services behind adapters and a facade, SEO, accessibility, security baseline, reduced motion, and uses the Cinematic UI kit or scroll-film for motion-led sites. Works in complete vertical pages and shows results early. Triggers: \"build the site\", \"write the code\", \"create the pages\", \"implement the design\", \"add a section\", \"add a page\", \"costruisci il sito\". Phase 7 of build-site."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Build the site
@@ -81,6 +81,8 @@ A defect found becomes a failing test first.
   GSAP + ScrollTrigger + Lenis (`../scroll-film/references/lane-a-code.md`).
 - **Generated film**: the film section is built with `../scroll-film/SKILL.md` (F2–F3): engine copied into
   `src/scripts/scroll-film/`, frames in `public/film/`. The rest of the site is built here.
+- **3D models** (product viewer, object in a section): made and optimised with `../model-3d/SKILL.md`
+  (phases 1–6); integrated here following its §7 and `references/integration.md` for the chosen stack.
 - **Web app**: Cinematic UI App Mode (`../cinematic-ui/kit/app-shell.html`, `kit/app.js` behaviours:
   keyboard, focus, command search, filters in URL) with the eight states.
 - Always: with `prefers-reduced-motion: reduce` the composed still cut; motion never hides the headline or

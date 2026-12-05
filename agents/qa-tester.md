@@ -44,6 +44,11 @@ Decision coverage target: 80% on `lib/` and `services/`; markup is covered by en
   navigation of the main path, `prefers-reduced-motion`.
 - **Visual regression**: reference screenshots of main pages (`toHaveScreenshot` or `check-page.mjs photos`),
   updated only when a design change is approved.
+- **3D** (pages with a model viewer): Playwright at both sizes waits for the 3D-ready flag
+  (`window.__model3d.ready`, see `skills/model-3d/example/index.html`), turns the model with the arrow keys,
+  reads the median FPS and the tier served; repeats with WebGL disabled (poster must stay visible) and with
+  reduced motion (no autorotation). Run `skills/model-3d/scripts/check-3d-budget.mjs` on every shipped GLB.
+  Headless Chrome renders in software: take FPS numbers from a real phone and desktop.
 - Preview server always **in the background**, stopped at the end.
 
 ## 3. Full verification (phase 8)

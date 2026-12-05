@@ -11,6 +11,11 @@ This plugin bundles third-party work. Each keeps its own licence:
   Cinematic UI 2.0, Director's Cut (https://github.com/akseolabs-seo/cinematic-ui), MIT License.
   See skills/cinematic-ui/LICENSE and skills/cinematic-ui/UPSTREAM.md.
 
+- knowledge/topics/3d/when-to-use-3d.md, section "CSS 3D"
+  Patterns adapted from web-designer-plugin (https://github.com/MickeyAlton33/web-designer-plugin),
+  Copyright (c) 2026 Mickey Alton, MIT License. Rewritten in the plugin's words, with accessibility
+  changes (click and focus instead of hover-only, reduced motion, accessible names).
+
 - knowledge/open/
   Open-licensed documentation reproduced with attribution. Each source folder holds a
   LICENSE-NOTE.md with the licence (for example CC BY 4.0 or CC BY-SA 4.0), the original URL

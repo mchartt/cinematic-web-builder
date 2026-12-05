@@ -1,0 +1,15 @@
+{
+  "name": "cinematic-web-builder-model-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scripts of the model-3d skill. Run `npm install` once in this folder before optimize-model.mjs; check-3d-budget.mjs and allocate-3d-budget.mjs need nothing.",
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "draco3dgltf": "^1.5.9",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6"
+  }
+}
