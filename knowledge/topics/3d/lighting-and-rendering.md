@@ -41,6 +41,25 @@ Importance sampling (Chen and Moser, ch. 2.3.3) is what Cycles' light tree and
 multiple-importance sampling do: small bright lights converge faster when they are actual lights
 rather than emissive meshes.
 
+## Metals need something to reflect
+
+A metal has no diffuse colour: what you see is the environment mirrored in it. Against a near-black
+world with three small area lights, brass and gold read as brown and flat, whatever the base colour.
+The fix is the environment, not the material.
+
+- Give the reflection large, bright, soft shapes with dark gaps between them: two or three long
+  softboxes (strip lights) plus a bright overhead card. Contrast between bright and dark bands is
+  what makes metal look like metal.
+- Blender: keep the world dim but add emissive planes (Emission strength 4–15) that are invisible to
+  the camera (`Object → Visibility → Camera` off) and seen only in reflections; or use a studio HDRI.
+  Two strips on either side of the camera and one card above are enough for a Menger sponge or a vase.
+- three.js: `RoomEnvironment` is fine for ceramics but too soft for metal. Build a small environment
+  scene with emissive boxes (`MeshBasicMaterial` colour scaled above 1, e.g. `color.multiplyScalar(8)`),
+  bake it with `PMREMGenerator.fromScene(envScene, 0.02)` and set `scene.environmentIntensity` 1–1.5;
+  the kit's `stage.studio({ lights: [...] })` does exactly this. Self-host an `.hdr` if you prefer.
+- Keep roughness 0.15–0.35 for polished brass; above 0.5 the strips blur and the metal goes dull again.
+- Match the Blender poster and the web environment: same strips, same side, so the swap is invisible.
+
 ## Eevee or Cycles
 
 Eevee is real-time and close to what three.js can show: use it to preview the web look. Cycles is
@@ -59,6 +78,7 @@ physically based path tracing: use it for posters and bakes (Straccia, ch. 4 "Re
 - [ ] Same environment, key direction and tone mapping in Blender and three.js.
 - [ ] Poster rendered with denoising, at 2× the displayed CSS width, exported to AVIF/WebP.
 - [ ] Contact shadow present; no floating object.
+- [ ] Metals reflect bright strips or an HDRI, not a black world (brass must read as brass).
 - [ ] Highlights do not clip on the brightest material (check with exposure −1).
 
 ## Sources

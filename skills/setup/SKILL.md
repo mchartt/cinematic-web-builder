@@ -2,7 +2,7 @@
 name: setup
 description: "Prepares tools, accounts and connectors for building a website with cinematic-web-builder, and advises case by case which MCP connector or service fits (Figma, Canva, Google Drive, Higgsfield, fal, OpenAI images, Superdesign, GitHub, Vercel, Netlify, Cloudflare, Supabase, Stripe). Checks installed programs, guides safe API-key setup without ever showing keys, creates the recipe library on GitHub. Triggers: \"setup\", \"what do I need to build the site\", \"which tools\", \"connect fal\", \"where do I put the API key\", \"which MCP should I use\", \"configure the environment\". Phase 0 of build-site."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Setup
@@ -31,6 +31,17 @@ confirmation. On the person's computer give commands to copy; in the cloud works
 yourself (`pip install --break-system-packages …`, `npm install …`).
 
 Once: `cd ../../shared/scripts && npm install` (verification tools).
+
+Media and 3D tools, only when the site needs them (film, video, image grading, 3D):
+
+| Tool | Why | Windows | macOS | Linux | Check |
+|---|---|---|---|---|---|
+| ffmpeg | film frames, video encode, posters from video | `winget install --id Gyan.FFmpeg -e` | `brew install ffmpeg` | `sudo apt install ffmpeg` | `ffmpeg -version` |
+| Pillow | image grading and contact sheets in Python | `python -m pip install --user Pillow` | same | same | `python -c "import PIL"` |
+| KTX-Software | KTX2 textures for 3D (`optimize-model.mjs --textures ktx2`) | installer from github.com/KhronosGroup/KTX-Software releases (no winget package) | .pkg from github.com/KhronosGroup/KTX-Software releases | release package from github.com/KhronosGroup/KTX-Software | `ktx --version` |
+
+Open a new terminal after an install so PATH picks it up. Without KTX-Software the 3D lane
+falls back to WebP textures, which is fine for one or two models.
 
 ## 3. Which tools we need, case by case
 

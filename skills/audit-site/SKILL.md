@@ -2,7 +2,7 @@
 name: audit-site
 description: "Read-only audit of any website (a URL or a code folder): design and craft, UX and content, accessibility (WCAG 2.2 AA), performance (Core Web Vitals and budgets), SEO, security headers and exposure, privacy and cookies, code quality when the code is available. Produces a prioritised report with evidence and effort estimates. Triggers: \"audit my site\", \"how good is this site\", \"check this URL\", \"why is my site slow\", \"site review\", \"analizza il sito\", \"diagnosi del sito\"."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Audit site (read-only)

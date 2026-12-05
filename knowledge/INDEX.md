@@ -11,6 +11,7 @@ Three tiers. Search them all with `node knowledge/kb.mjs search "<question>"` (a
 
 ### 3d
 - [Lighting and rendering 3D for photoreal results](topics/3d/lighting-and-rendering.md)
+- [The expert modelling process: from reference to photoreal, with a render-and-fix loop](topics/3d/expert-modelling-process.md)
 - [Measuring whether 3D helps: experiments and metrics](topics/3d/measuring-3d-impact.md)
 - [Modelling for the web in Blender: form, topology, scale](topics/3d/modelling-and-topology.md)
 - [Optimising 3D assets as a decision problem](topics/3d/optimising-3d-assets.md)
@@ -79,10 +80,12 @@ Three tiers. Search them all with `node knowledge/kb.mjs search "<question>"` (a
 - [Scroll storytelling and scroll-driven animation](topics/motion/scroll-storytelling.md)
 
 ### operations
+- [Ready to publish: no placeholders, real content, legal pages, working basics](topics/operations/launch-readiness.md)
 - [Hosting, domains, DNS and deployment](topics/operations/hosting-domains-deploy.md)
 - [Maintenance routines and monitoring](topics/operations/maintenance-and-monitoring.md)
 
 ### patterns
+- [The e-commerce product page: what it must answer, and the EU rules it must follow](topics/patterns/ecommerce-product-page.md)
 - [Content components: features, cards, stats, testimonials, team, logos, FAQ](topics/patterns/content-components.md)
 - [Tables, charts, timelines and widgets](topics/patterns/data-display.md)
 - [Hero sections](topics/patterns/hero-sections.md)
@@ -131,6 +134,7 @@ Three tiers. Search them all with `node knowledge/kb.mjs search "<question>"` (a
 - [Loading web fonts fast and stably](topics/typography/web-font-loading.md)
 
 ### ux
+- [Specific content and real proof: writing a page that could only be this business](topics/ux/specific-content-and-proof.md)
 - [Form design](topics/ux/forms-design.md)
 - [Information architecture and navigation](topics/ux/information-architecture-and-navigation.md)
 - [Interaction states and feedback](topics/ux/interaction-states-and-feedback.md)
@@ -140,6 +144,7 @@ Three tiers. Search them all with `node knowledge/kb.mjs search "<question>"` (a
 - [UX foundations: UI vs UX, research, personas](topics/ux/ux-foundations.md)
 
 ### visual-foundations
+- [Concept-driven design: deriving a distinctive direction from the subject](topics/visual-foundations/concept-driven-design.md)
 - [Brand identity, logo and brand standards on the web](topics/visual-foundations/brand-identity.md)
 - [Common amateur layout mistakes and their fixes](topics/visual-foundations/common-layout-mistakes.md)
 - [Design process from brief to delivery](topics/visual-foundations/design-process-brief-to-delivery.md)
@@ -157,6 +162,17 @@ Three tiers. Search them all with `node knowledge/kb.mjs search "<question>"` (a
 ## Reading guides
 
 - [All reading guides](library/README.md)
+
+### site-types
+- [E-commerce store: size the solution, sell completely, stay lawful](topics/site-types/ecommerce-store.md)
+- [Local business: what, where, when, how much, how to reach you](topics/site-types/local-business.md)
+- [Portfolio: win the commission in the first ten seconds, prove it in the case study](topics/site-types/portfolio.md)
+- [Landing page: one goal, complete argument, a reason to remember it](topics/site-types/landing-page.md)
+
+### expert
+- [Senior UX judgment: designing the decision, not the page](topics/expert/senior-ux-judgment.md)
+- [Senior engineering judgment for websites: choosing technology like someone who has to maintain it](topics/expert/senior-engineering-judgment.md)
+- [Senior design judgment: the decisions that separate expert work from competent work](topics/expert/senior-design-judgment.md)
 
 ## Aliases
 
@@ -425,3 +441,10 @@ Italian query words, mapped to the English words the notes use.
 - ottimizzazione: optimisation trade-off pareto
 - compromesso: trade-off pareto
 - realta: reality ar vr webxr
+- pubblicare: publish launch ready legal
+- segnaposto: placeholder launch
+- negozio: shop ecommerce store
+- esperto: expert senior judgment
+- innovativo: innovative concept distinctive
+- originale: original concept distinctive
+- generico: generic template specific

@@ -2,7 +2,7 @@
 name: model-3d
 description: "Designs, makes, optimises and puts on a website photoreal 3D models (source textures up to 4K): decides whether 3D is worth it and which medium (poster, video, CSS 3D, model-viewer, three.js), picks the lane per asset (Blender scripted with bpy, AI generation plus Blender clean-up, licensed assets), models at real scale, bakes PBR maps, renders a Cycles poster, exports glTF/GLB, makes phone and desktop variants within budgets (triangles, MB, draw calls, GPU memory, FPS) with Meshopt/Draco/KTX2, integrates with three.js, React Three Fiber, Next.js or Astro with poster fallback and reduced motion, and plans an A/B test of its impact. Triggers: \"add a 3D model\", \"3D product viewer\", \"make it in Blender\", \"photoreal 3D\", \"optimise this GLB\", \"the model is too heavy\", \"three.js scene\", \"modello 3D\", \"crea un modello 3D\", \"oggetto 3D ultra realistico\", \"texture 4K\", \"fallo in Blender\", \"ottimizza il modello\", \"vetrina 3D\"."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # 3D models for the site
@@ -71,9 +71,21 @@ trade-off with numbers (phase 6), never hide it.
 
 ## 3. Model
 
-Follow `3d/modelling-and-topology`: metres, applied transforms, modifiers kept live until export,
-bevelled edges, silhouette first, detail in maps. Check against references from the page's camera
-angles. Keep `.blend` and source files in `assets/models/source/` (never in the public folder).
+Follow `3d/expert-modelling-process` (the senior sequence) and `3d/modelling-and-topology` (the rules):
+
+1. **Reference first**: 3–5 references and real dimensions in `docs/3d.md`; proportions from the
+   references, never from memory (human figure ≈ 7.5 heads).
+2. **Blockout** with primitives; check silhouette and ratios on a render before any detail.
+3. **Structure as the real thing is made**: a body with plates cut and thickened from its surface
+   (skeleton + Skin modifier, then Solidify), turned parts lathed, sheet parts thickened; gaps at joints.
+4. **Bevels and weighted normals** on every edge; detail in maps, not in triangles.
+5. **Render, look, fix**: after every step render a 4-view contact sheet (front, side, three-quarter,
+   close-up) at 16 samples + denoiser, open it, write the fix list in `docs/3d.md`, fix the biggest error
+   first. You model blind: a step is done only when you have looked at its render.
+
+Metres, applied transforms, modifiers live until export. Keep the script split into re-runnable functions
+and the `.blend` and sources in `assets/models/source/` (never in the public folder). Original designs
+only: no existing character, product or trademarked look, even renamed.
 
 ## 4. UV and PBR textures
 
@@ -82,12 +94,17 @@ margin ≈ 0.007; Base Color without light; Roughness/Metallic/Normal as Non-Col
 procedural nodes **must** be baked (glTF cannot carry them). Variation in roughness and colour is
 what reads as real.
 
-## 5. Light and poster
+## 5. Light, poster and the pre-rendered lane
 
 Follow `3d/lighting-and-rendering`: environment + soft key + fill + rim, long lens, contact shadow,
 AgX in Blender **and** `AgXToneMapping` in the page. Render the poster from the exact opening
 camera, 2× the displayed width, denoised; export AVIF/WebP in two widths. Ask `design-critic`
 (clean context, poster + `docs/design.md`) whether it fits the art direction and looks real.
+
+When the camera path is fixed and realism matters more than interaction, use the **Cycles image
+sequence** lane instead of realtime: 24–90 frames along the scroll path, 16–64 samples + denoiser,
+960–1600 px, frames on a canvas driven by scroll, first frame as poster and reduced-motion fallback
+(table and numbers in `3d/expert-modelling-process`). Over ~60 frames, encode a video with ffmpeg.
 
 ## 6. Export and web variants
 
@@ -128,6 +145,7 @@ For scroll-driven 3D shots inside a cinematic page, hand the camera to `scroll-f
 
 ## Never
 
+- Never call a model done without opening its render; never recreate an existing character or design.
 - Never invent the client's real product in 3D, or show a generated model as the real thing.
 - Never ship the 4K source to the web, or preload a model before the poster.
 - Never spend on a paid generator without a quote and a yes; never switch provider silently.

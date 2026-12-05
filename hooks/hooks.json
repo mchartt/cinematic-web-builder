@@ -1,5 +1,5 @@
 {
-  "description": "cinematic-web-builder: design and code checks after every edit (tokens, contrast, alt, focus, file size, plus the Impeccable detector on UI files) and an end-of-turn check (placeholders, verification not re-run, state file not updated; Impeccable deep pass only when UI files changed). Active only in projects with docs/state.md. Node-only: works on Windows, macOS, Linux. Turn off: CWB_HOOK=off.",
+  "description": "cinematic-web-builder: design and code checks after every edit (tokens, contrast, alt, focus, file size, plus the Impeccable detector on UI files) and an end-of-turn check (placeholders, verification not re-run, state file not updated; Impeccable deep pass only when UI files changed). Before each request about a website, a short cited brief from the knowledge notes (prompt-boost). Edit checks are active only in projects with docs/state.md. Node-only: works on Windows, macOS, Linux. Turn off: CWB_HOOK=off.",
   "hooks": {
     "SessionStart": [
       {
@@ -56,6 +56,17 @@
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/impeccable-bridge.mjs\"",
             "timeout": 60,
             "statusMessage": "Design deep pass (Impeccable, only if UI changed)"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/scripts/prompt-boost.mjs\"",
+            "timeout": 5
           }
         ]
       }

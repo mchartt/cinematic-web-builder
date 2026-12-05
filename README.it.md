@@ -6,7 +6,7 @@
   <a href="LICENSE"><img alt="Licenza MIT" src="https://img.shields.io/badge/licenza-MIT-0b0b0d?style=flat-square"></a>
   <img alt="Plugin per Claude Code" src="https://img.shields.io/badge/Claude%20Code-plugin-ff5a2c?style=flat-square">
   <img alt="22 skill" src="https://img.shields.io/badge/skill-22-1f2023?style=flat-square">
-  <img alt="11 agenti" src="https://img.shields.io/badge/agenti-11-1f2023?style=flat-square">
+  <img alt="14 agenti" src="https://img.shields.io/badge/agenti-14-1f2023?style=flat-square">
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-supportati-1f2023?style=flat-square">
   <a href="https://github.com/mchartt/cinematic-web-builder/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mchartt/cinematic-web-builder/actions/workflows/ci.yml/badge.svg"></a>
 </p>
@@ -166,6 +166,8 @@ Le revisioni girano in un **contesto pulito**: il critico non eredita l'entusias
 | `engineering-reviewer` | contratti, tipi di dato con invarianti, Liskov, SOLID, accoppiamento, asincronia, metriche, con file e riga |
 | `qa-tester` | piano di test dalle storie d'uso (classi di equivalenza, valori limite, grafi degli stati), Vitest, Playwright, axe, Lighthouse |
 | `security-reviewer` | revisione di piani e codice con OWASP Top 10:2025 e ASVS 5.0; header, CSP, segreti, dipendenze |
+| `inspector` | ai cancelli controlla ogni "fatto" contro le prove (file, esito dei test, axe, foto), niente segnaposto, nessun passo saltato |
+| `counter-inspector` | rivede l'ispettore una volta: ricontrolla i rilievi e un campione delle cose accettate; il registro limita i giri e decide con le prove, altrimenti decide la persona |
 | `3d-artist` | rivede i modelli 3D e la loro pagina: scala, topologia, UV, materiali PBR, luce, budget, memoria GPU, FPS, riserva |
 | `impeccable-*` (5) | aiutanti di Impeccable per rifinitura, movimento, asset, documentazione e modifiche dal vivo |
 
@@ -200,7 +202,7 @@ fa una ricerca BM25 su tre livelli:
 
 | Livello | Cos'è | Licenza |
 |---|---|---|
-| `knowledge/topics/` | **97 schede originali** in 21 aree: 3D, accessibilità, tipografia, colore, UX, pattern, movimento, design system, architettura, API, backend e dati, sicurezza, prestazioni, SEO e contenuti, operazioni, mappe, tendenze AI… Ognuna ha principi, cosa fare e cosa evitare, checklist, numeri e fonti | MIT |
+| `knowledge/topics/` | **109 schede originali** in 23 aree: giudizio senior di design, UX e ingegneria, tipi di sito, 3D, accessibilità, tipografia, colore, UX, pattern, movimento, design system, architettura, API, backend e dati, sicurezza, prestazioni, SEO e contenuti, operazioni, mappe, tendenze AI… Ognuna ha principi, cosa fare e cosa evitare, checklist, numeri e fonti | MIT |
 | `knowledge/open/` | documentazione aperta riprodotta con attribuzione: **web.dev Learn** (130 moduli), **OWASP Cheat Sheets** (143), **OWASP ASVS 5.0** | CC BY 3.0 / CC BY-SA 4.0 |
 | `knowledge/library/` | guide di lettura che indicano i libri migliori per ogni argomento | MIT |
 
@@ -237,6 +239,13 @@ dentro un processo già avviato.
 
 Gli hook sono in Node puro, quindi funzionano allo stesso modo su Windows, macOS e Linux.
 
+- **Prima di ogni richiesta** che riguarda un sito (prompt-boost): la richiesta viene scomposta in aspetti (3D, movimento, e-commerce, legale, prestazioni...) e ognuno riceve la sua nota e la sua quota di spazio, più le note scelte come farebbe
+  un senior (l'argomento, il tipo di sito, una nota di giudizio senior su design, UX o ingegneria, e la
+  checklist di lancio quando si costruisce o pubblica una pagina), con checklist, numeri e regole,
+  mai i libri interi; più lo stato del progetto da `docs/state.md` e la skill adatta, al massimo
+  circa 1.500 token. Resta zitto sulle risposte brevi
+  e sulle richieste fuori tema; ogni aggiunta finisce in `.cwb/boost-log.jsonl`. Si spegne con
+  `CWB_BOOST=off` o `{"promptBoost": false}`. Se serva davvero si misura in `tests/ab/`.
 - **Dopo ogni modifica** a un file di interfaccia: colori e font scritti a mano che scavalcano i
   design token, e coppie testo/sfondo con contrasto insufficiente.
 - **A fine turno**: testi segnaposto rimasti (`[TO PROVIDE]`, `[DA FORNIRE]`, lorem ipsum), un file

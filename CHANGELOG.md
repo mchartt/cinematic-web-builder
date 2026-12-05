@@ -1,5 +1,103 @@
 # Changelog
 
+## 3.6.1
+
+- Prompt-boost: legal and accessibility facets are never cut by the cap (forgetting them costs fines);
+  cap raised to 5 facets and 8 notes, still within ~1,500 tokens.
+- Digests quote wrapped bullets whole (before, a rule that went on a second line was cut mid-sentence).
+- The brief, `build` §1b and `build-site` tell Claude to search the web when the notes do not cover
+  something or a fact may have changed (laws, prices, deadlines, versions), citing official sources.
+- Reviewer agents (`3d-artist`, `design-critic`, `engineering-reviewer`, `design-system-architect`,
+  `qa-tester`, `inspector`, `counter-inspector`) can use WebSearch and WebFetch to check facts against
+  official sources; they still never modify files.
+- Build requests without the word "sito" ("crea un negozio online...") now get the brief outside a project.
+- Tests: 109.
+
+## 3.6.0
+
+- Query decomposition in the prompt-boost hook (`hooks/scripts/facets.mjs`, no model call, ~5–70 ms):
+  the request is split into facets (3D, motion, e-commerce, legal, content, performance, accessibility,
+  visual, SEO, deploy, security, forms), first mentioned first, at most 4. Each facet gets its own note
+  from its own area and an equal slice of the ~1,500-token budget; notes are never repeated across facets.
+- Edge cases: pasted code, data URIs and long blobs ignored; prompts cut to 2,000 characters of prose;
+  negation ("senza 3D") excludes the facet, its notes and its skill; contradictions ("senza 3D... con
+  three.js") make the brief ask; facets over the cap are listed, not dropped silently; site words in
+  non-site talk stay silent; BOM/CRLF in input and `docs/state.md` handled; broken stdin, non-string
+  prompts and a 3.5 s self-timeout all fail open.
+- `build` §1b and `build-site`: split the brief into sub-tasks, one per facet, and search the notes when
+  a sub-task starts (just in time), with edge cases.
+- New note `3d/expert-modelling-process`: reference first, blockout and proportions, structure as the
+  real thing is made, bevels, worn materials, studio light, render-look-fix loop, realtime vs Cycles
+  image-sequence lane with numbers. `model-3d` §3 and §5 follow it.
+- Inspector and counter-inspector agents with a review ledger (`hooks/scripts/review-ledger.mjs`)
+  that guarantees the review ends: hierarchy (counter-inspector reviews the inspector, never the reverse),
+  at most 2 inspector passes and 1 counter round per gate, fingerprint dedup of findings, tie-break by
+  checked evidence else the person decides, token/time budget that closes the gate. The end-of-turn hook
+  reminds of gates waiting for the person and now also catches "Nome Cognome" and zero VAT numbers.
+- Tests: `tests/facets.test.mjs` (21 cases), `tests/review-ledger.test.mjs` (16 cases, including 200
+  random step sequences that never exceed the caps).
+
+## 3.5.1
+
+- Metals: new section "Metals need something to reflect" in `knowledge/topics/3d/lighting-and-rendering.md`
+  (strip lights, emissive cards hidden from camera, roughness range) and a `metalEnvironment()` snippet in
+  `skills/model-3d/references/integration.md`. Brass rendered against a black world looked dull.
+- Setup: ffmpeg, Pillow and KTX-Software with install and check commands per OS.
+
+## 3.5.0 (2026-12-05)
+
+Goal: results at the level of a senior designer and engineer, not a competent first draft. The A/B test
+of 3.4.0 showed the hook amplifies what the notes contain: the vase page lost because no note asked for
+shipping, VAT and returns, and placeholders survived in both arms.
+
+### 11 new knowledge notes (108 notes, 23 areas)
+- `operations/launch-readiness`: no placeholders, real content inventory, legal identity (VAT number on
+  the home page, DPR 633/1972 art. 35; D.Lgs. 70/2003 art. 7), privacy and Garante 2021 cookie rules,
+  EU ODR link removed (platform closed 20 July 2025), working basics.
+- `patterns/ecommerce-product-page`: the buyer's questions in order; EU rules (prices with VAT,
+  delivery costs before the order, 14-day withdrawal, 30-day prior price for discounts, review
+  verification, personalised prices, EAA).
+- `ux/specific-content-and-proof`: facts before adjectives, sourced proof, ask instead of inventing.
+- `visual-foundations/concept-driven-design`: a direction derived from the subject, one signature
+  element that answers a visitor question, one constraint.
+- `site-types/`: landing page, portfolio, local business, e-commerce store, each with its expert move.
+- `expert/`: senior design judgment (hierarchy budget, typographic craft, optical alignment, motion
+  choreography), senior UX judgment (designing the decision, information at the moment of doubt),
+  senior engineering judgment (platform first, progressive enhancement, reversible decisions,
+  unhappy paths first).
+
+### prompt-boost composes like a senior
+Up to 5 notes, by rule as well as by search: the suggested skill's entry note, the site type's note,
+the best topic hit, one senior-judgment note (design, UX or engineering, by the request), the launch
+note when a page is built or published (verb + page word, or "pubblica"), then more topic hits.
+Instruction in the brief: work at senior level and never fill gaps with invented facts.
+
+### Tests
+69 pass. Relevance eval: terms, plain and Italian unchanged; held-out MRR 0.78 → 0.73 because the new
+`site-types/landing-page` now ranks first for "landing page structure" (expected answer:
+`patterns/page-templates`, now 5th). The held-out set was not edited to hide this.
+
+## 3.4.0 (2026-12-05)
+
+### New hook: prompt-boost (`UserPromptSubmit`)
+The knowledge notes only help when someone searches them; now the search runs on every request.
+- Before Claude reads a request about a website, `hooks/scripts/prompt-boost.mjs` searches
+  `knowledge/topics` (BM25, about 0.1 s) and adds a short brief: the 2-3 best notes with the sections
+  that matched, their checklist and numbers, the file to cite, the suggested skill, and the project
+  state from `docs/state.md` when it exists. Cap about 1,500 tokens; whole books are never injected.
+- Searches the topic, not the delivery words: "in questa cartella", "pronta da pubblicare",
+  "senza framework", file names are removed first (they pulled in the deploy and stack notes). When a
+  skill is suggested, its entry note comes first (for `model-3d`, when-to-use-3d).
+- Silent on short replies ("ok", "prova"), on requests that are not about websites outside a plugin
+  project, and when nothing scores high enough. Off with `CWB_HOOK=off`, `CWB_BOOST=off` or
+  `.cwb/hook.json` `{"promptBoost": false}`. Each injection is logged to `.cwb/boost-log.jsonl`.
+- Tests: `tests/prompt-boost.test.mjs` with `tests/fixtures/boost-cases.json` (right note injected,
+  silence on off-topic and short prompts, size cap, opt-out, CLI output, broken input).
+
+### A/B harness: `tests/ab/`
+Three briefs built twice with the boost on and off, blind copies, design-critic judgement, report.
+The hook earns its place only if it wins on most briefs and Lighthouse/axe agree.
+
 ## 3.3.0 (2026-12-05)
 
 ### New skill: `model-3d`

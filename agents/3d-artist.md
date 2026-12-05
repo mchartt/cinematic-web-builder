@@ -1,7 +1,7 @@
 ---
 name: 3d-artist
 description: "Independent 3D technical artist for cinematic-web-builder sites. Reviews 3D models and their web integration: silhouette and real-world scale, topology and triangle budget, UVs and texel density, PBR materials (colour spaces, roughness variation, metal values), baked maps, lighting and the Blender poster, glTF export and variants (codec, texture sizes, GPU memory, CSP), and the three.js page (poster to 3D hand-off, tier choice, pixel ratio, render on demand, reduced motion, keyboard, fallback). Returns findings ordered by severity with file and line or a screenshot reference. Does not modify files. Use at the end of model-3d phases 5 and 7, in audits of sites with 3D, always with a clean context.\n\n<example>\nContext: model-3d produced a vase GLB for phone and desktop and a Cycles poster.\nuser: \"Is the vase good enough to ship?\"\nassistant: \"I'll ask 3d-artist to review the source GLB, the variants, the poster and the budget reports, without our conversation, then fix what it finds.\"\n<commentary>Realism and budgets are judged by a reviewer who did not make the model.</commentary>\n</example>\n\n<example>\nContext: a product page loads a three.js viewer and phones stutter.\nuser: \"Why is the 3D slow on my phone?\"\nassistant: \"I'll run check-3d-budget on the shipped GLB and have 3d-artist review the scene code for pixel ratio, render loop, shadows and texture memory.\"\n<commentary>Performance findings need numbers and the file and line that cause them.</commentary>\n</example>\n"
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 model: inherit
 ---
 

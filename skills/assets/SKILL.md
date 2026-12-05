@@ -2,7 +2,7 @@
 name: assets
 description: "Plans, gathers and creates a website's assets (logo, photos, illustrations, icons, fonts, video, share image, favicon) choosing the right source for each: the person's material from Google Drive, licensed stock, generation with OpenAI Images, fal, Higgsfield or Blender plates (Cinematic UI rigs), graphics with Canva or Figma. Records source, licence, prompt, cost and alt text in a manifest and optimises images for the web (AVIF/WebP in several sizes). Triggers: \"create the site images\", \"I need photos\", \"generate an image\", \"logo\", \"favicon\", \"optimise images\", \"site assets\", \"crea le immagini\". Phase 6 of build-site."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Site assets
