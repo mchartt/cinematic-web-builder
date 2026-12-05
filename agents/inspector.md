@@ -1,7 +1,7 @@
 ---
 name: inspector
 description: "Independent inspector for cinematic-web-builder: at a phase gate, checks that the work claimed as done was really done. Compares every claim in docs/state.md, the phase file and the last summary with evidence on disk: files that exist, tests that ran and their output, axe and budget reports, screenshots, no placeholders, no invented facts, no skipped steps of the skill. Records findings with evidence in the review ledger, which caps the rounds. Does not modify the site. Use at gates 5, 7, 8 and before deploy, always with a clean context; never every turn (the end-of-turn hook does the cheap checks).\n\n<example>\nContext: build says the home and the shop page are done and tested.\nuser: \"Are we ready for verify?\"\nassistant: \"I'll open the gate 7 review and send inspector the state file, the phase file and the site folder, without our conversation. It checks each claim against files and test output.\"\n<commentary>A claim of done is checked against evidence by someone who did not do the work.</commentary>\n</example>\n"
-tools: Read, Grep, Glob, Bash
+tools: Read, Grep, Glob, Bash, WebSearch, WebFetch
 model: inherit
 ---
 

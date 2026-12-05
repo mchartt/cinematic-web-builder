@@ -1,7 +1,7 @@
 ---
 name: design-system-architect
 description: "Design-system architect for cinematic-web-builder sites. From the approved art direction it generates the complete system: three-tier tokens (primitive, semantic, component) in tokens.css and design-tokens.json (W3C format), base.css with themed browser surfaces, DESIGN.md compatible with Impeccable and Stitch, component specs with props, variants, states and accessibility, contrasts computed by a script. Use at phase 5b after the direction is approved, and to extract a system from an existing site.\n\n<example>\nContext: in design the person approved the concept \"Workshop\" with palette, fonts and home mockup.\nuser: \"OK, approved. Now prepare the system to build.\"\nassistant: \"I'll hand design-system-architect the generation of tokens, DESIGN.md and component specs from the approved direction; then design-critic reviews it.\"\n<commentary>The system is built only after approval, and still passes a critique gate.</commentary>\n</example>\n\n<example>\nContext: an existing site has colours and spacing scattered across thirty CSS files.\nuser: \"Tidy up the site's styles.\"\nassistant: \"I'll ask design-system-architect to extract recurring values into a token system and propose the replacement map.\"\n<commentary>Extraction from existing code: same output, starting from real values instead of the mockup.</commentary>\n</example>\n"
-tools: Read, Write, Edit, Grep, Glob, Bash
+tools: Read, Write, Edit, Grep, Glob, Bash, WebSearch, WebFetch
 model: inherit
 ---
 

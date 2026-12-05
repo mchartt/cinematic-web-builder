@@ -7,6 +7,9 @@
 - Digests quote wrapped bullets whole (before, a rule that went on a second line was cut mid-sentence).
 - The brief, `build` §1b and `build-site` tell Claude to search the web when the notes do not cover
   something or a fact may have changed (laws, prices, deadlines, versions), citing official sources.
+- Reviewer agents (`3d-artist`, `design-critic`, `engineering-reviewer`, `design-system-architect`,
+  `qa-tester`, `inspector`, `counter-inspector`) can use WebSearch and WebFetch to check facts against
+  official sources; they still never modify files.
 - Build requests without the word "sito" ("crea un negozio online...") now get the brief outside a project.
 - Tests: 109.
 
