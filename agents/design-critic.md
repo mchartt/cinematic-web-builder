@@ -44,6 +44,10 @@ signals, §17 floor), `skills/cinematic-ui/references/ai-tells.md` and, for buil
    bento sprawl, purple glow) and no over-correction into sterile wireframes.
 10. **Memory**: after the first screen, what will the visitor remember? If "nothing specific", it is a material
     finding.
+11. **3D realism** (only when the page shows 3D or a 3D poster): does the object read as a real, made thing
+    (silhouette, bevelled edges, material variation, contact shadow, believable scale)? Does its light and
+    colour belong to the art direction, and is the switch from poster to live model invisible? For
+    topology, UVs and budgets defer to the `3d-artist` agent.
 
 ## What you return (exactly these sections)
 

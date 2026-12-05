@@ -9,6 +9,18 @@ Three tiers. Search them all with `node knowledge/kb.mjs search "<question>"` (a
 
 ## Topics
 
+### 3d
+- [Lighting and rendering 3D for photoreal results](topics/3d/lighting-and-rendering.md)
+- [Measuring whether 3D helps: experiments and metrics](topics/3d/measuring-3d-impact.md)
+- [Modelling for the web in Blender: form, topology, scale](topics/3d/modelling-and-topology.md)
+- [Optimising 3D assets as a decision problem](topics/3d/optimising-3d-assets.md)
+- [PBR materials, UV unwrapping and texture baking](topics/3d/pbr-materials-and-textures.md)
+- [Putting a 3D model in a page with three.js (and React, Next.js, Astro)](topics/3d/threejs-integration.md)
+- [The glTF web pipeline: export, compression, variants, budgets](topics/3d/gltf-web-pipeline.md)
+- [The mathematics behind 3D on the web](topics/3d/math-for-3d.md)
+- [When a website needs 3D, and which kind](topics/3d/when-to-use-3d.md)
+- [Where a 3D model comes from: build, generate or license](topics/3d/sourcing-3d-models.md)
+
 ### accessibility
 - [Accessible images, media and motion](topics/accessibility/accessible-media-and-motion.md)
 - [Accessibility law in the EU and beyond](topics/accessibility/eu-accessibility-law.md)
@@ -182,6 +194,17 @@ Query words on the left are expanded with the words on the right.
 - eaa: european accessibility act
 - supabase: postgres auth rls
 - passkeys: webauthn authentication
+- 3d: three.js webgl model gltf blender
+- webgl: three.js 3d
+- gltf: glb 3d model pipeline
+- glb: gltf 3d model
+- blender: modelling 3d bake
+- pbr: materials roughness metallic normal
+- ktx2: texture compression basisu gpu memory
+- draco: compression gltf geometry
+- meshopt: compression gltf geometry
+- r3f: react three fiber three.js
+- ab: experiment a/b test conversion
 
 ### Everyday words
 
@@ -383,3 +406,22 @@ Italian query words, mapped to the English words the notes use.
 - vetrina: brochure landing page
 - copertina: hero
 - tipografia: typography
+- modello: model 3d
+- modelli: models 3d
+- tridimensionale: 3d three.js
+- realistico: photoreal pbr materials lighting
+- fotorealistico: photoreal pbr materials lighting
+- materiali: materials pbr textures
+- illuminazione: lighting environment hdri
+- luci: lighting lights
+- cuocere: bake baking textures
+- esportare: export gltf
+- pesante: heavy budget performance
+- rotazione: rotation quaternion
+- quaternioni: quaternion rotation
+- matrici: matrix transform
+- esperimento: experiment a/b test
+- conversioni: conversion experiment metrics
+- ottimizzazione: optimisation trade-off pareto
+- compromesso: trade-off pareto
+- realta: reality ar vr webxr

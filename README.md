@@ -92,6 +92,7 @@ The `start` router matches meaning, in English or Italian. A few examples:
 | "Is my site secure?" / "add login" | **secure-site**: threat model, OWASP ASVS 5.0, headers, CSP |
 | "Monthly check" / "update dependencies" | **maintain-site** |
 | "Make the hero feel like a film" | **cinematic-ui** and **scroll-film** |
+| "Add a photoreal 3D model of my product" | **model-3d**: Blender, baked 4K PBR, phone and desktop GLB, three.js with a poster fallback |
 | "What's INP?" | **knowledge**: an answer with sources |
 
 ## How it works
@@ -164,6 +165,7 @@ Reviews run in a **clean context**, so a critic never inherits the enthusiasm of
 | `engineering-reviewer` | contracts, ADTs and invariants, Liskov, SOLID, coupling, async, metrics, with file and line |
 | `qa-tester` | test plan from user stories (equivalence classes, boundaries, state graphs), Vitest, Playwright, axe, Lighthouse |
 | `security-reviewer` | OWASP Top 10:2025 and ASVS 5.0 review of plans and code; headers, CSP, secrets, dependencies |
+| `3d-artist` | reviews 3D models and their page: scale, topology, UVs, PBR materials, light, budgets, GPU memory, FPS, fallback |
 | `impeccable-*` (5) | finish, motion, asset, documentation and live-edit helpers from Impeccable |
 
 ## Cinematic motion
@@ -176,6 +178,18 @@ Reviews run in a **clean context**, so a critic never inherits the enthusiasm of
   storyboard direction, continuity inside each clip and seams between clips.
 - **Reduced motion** is always honoured, and performance budgets are checked on a mid-range phone.
 
+## 3D models
+
+**model-3d** decides first whether 3D is worth it (a poster, a video or CSS 3D is often enough), then
+makes the model in one of three lanes: a reproducible Blender script (`bpy`), AI generation cleaned up
+in Blender, or a licensed asset. Textures are baked at 4K; the web gets a 2K desktop and a 1K phone
+variant within numeric budgets (triangles, MB, draw calls, GPU memory, FPS), compressed with
+quantization, Meshopt, Draco or KTX2, and a Cycles poster that is the LCP image and the fallback.
+Scripts: `blender-model.py` (model, unwrap, bake, GLB, poster), `optimize-model.mjs` (variants, with
+bisection on the simplify ratio), `check-3d-budget.mjs` (zero-dependency GLB budget check, CSP
+warning for WebAssembly decoders), `allocate-3d-budget.mjs` (knapsack split of a page budget).
+A working demo lives in `skills/model-3d/example/`.
+
 ## Knowledge base
 
 The skills and agents look things up instead of guessing. `node knowledge/kb.mjs search "focus order"`
@@ -183,7 +197,7 @@ runs a BM25 search across three tiers:
 
 | Tier | What it is | Licence |
 |---|---|---|
-| `knowledge/topics/` | **87 original topic files** in 20 areas: accessibility, typography, colour, UX, patterns, motion, design systems, architecture, APIs, backend and data, security, performance, SEO and content, operations, maps, AI trends… Each has principles, do and don't lists, checklists, numbers and sources | MIT |
+| `knowledge/topics/` | **97 original topic files** in 21 areas: 3D, accessibility, typography, colour, UX, patterns, motion, design systems, architecture, APIs, backend and data, security, performance, SEO and content, operations, maps, AI trends… Each has principles, do and don't lists, checklists, numbers and sources | MIT |
 | `knowledge/open/` | open documentation reproduced with attribution: **web.dev Learn** (130 modules), **OWASP Cheat Sheets** (143), **OWASP ASVS 5.0** | CC BY 3.0 / CC BY-SA 4.0 |
 | `knowledge/library/` | reading guides that point you to the best books on each topic | MIT |
 
@@ -308,6 +322,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how skills, agents and knowledge file
 - **Cinematic Web Builder** © 2026 Matteo Cesandri, [MIT](LICENSE).
 - **[Cinematic UI](https://github.com/akseolabs-seo/cinematic-ui)** by akseolabs-seo, MIT, merged in `skills/cinematic-ui/`.
 - **[Impeccable](https://github.com/pbakaus/impeccable)** by Paul Bakaus, Apache 2.0, bundled unmodified.
+- **[web-designer-plugin](https://github.com/MickeyAlton33/web-designer-plugin)** by Mickey Alton, MIT: CSS 3D patterns adapted (rewritten, with accessibility fixes) in `knowledge/topics/3d/when-to-use-3d.md`.
 - **[web.dev Learn](https://web.dev/learn)** content, CC BY 3.0; **[OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/)** and **[OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/)**, CC BY-SA 4.0.
   Each folder in `knowledge/open/` has a `LICENSE-NOTE.md`.
 

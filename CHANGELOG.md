@@ -1,5 +1,52 @@
 # Changelog
 
+## 3.3.0 (2026-12-05)
+
+### New skill: `model-3d`
+Photoreal 3D models for websites, from the question "is 3D worth it here?" to a model on the page.
+- Eight phases: 3D brief, lane per asset, model, UV and PBR textures, light and poster, export and
+  variants, integration, verification and impact measurement. Template `docs/3d.md`.
+- Three lanes with pros and cons: Blender scripted (`bpy`, also through the Blender MCP), AI
+  generation plus Blender clean-up (Meshy, Higgsfield), licensed assets (Poly Haven, ambientCG, Sketchfab).
+- "Ultra-realistic 4K" means 4K source textures and poster; the web gets 2K desktop and 1K phone
+  variants within numeric budgets, and the trade-off is shown, not hidden.
+- Scripts:
+  - `blender-model.py`: procedural ceramic vase at real scale, Smart UV, procedural material baked
+    to Base Color, Roughness and Normal, glTF-clean material, GLB, Cycles poster (AgX, 85 mm).
+    Tested with Blender 5.3 (`pip install bpy`).
+  - `optimize-model.mjs`: per-tier variants with glTF-Transform 4.5: resize, WebP/AVIF/KTX2 (normal
+    maps near-lossless), simplification to the triangle budget by bisection, quantize/Meshopt/Draco.
+  - `check-3d-budget.mjs`: zero-dependency GLB measurement (triangles, draw calls, textures, GPU
+    memory) against phone, desktop and hero budgets; flags WebAssembly decoders for the CSP.
+  - `allocate-3d-budget.mjs`: exact multiple-choice knapsack (dynamic programming) to split one
+    page budget among several models.
+- `example/`: three r187 page with tiered GLBs (phone 0.27 MB / 23.7k triangles, desktop 0.68 MB),
+  poster as LCP and fallback, render on demand, adaptive pixel ratio, reduced motion, keyboard.
+  Checked headless at desktop, phone, reduced motion and without WebGL (CLS 0).
+- References: lanes, web pipeline (budgets, codecs, CSP, measured sizes), integration recipes
+  (plain HTML, React like the portfolio, Next.js with React Three Fiber, Astro, model-viewer).
+
+### New agent: `3d-artist`
+Clean-context review of scale, topology, UVs, materials, light, poster hand-off, budgets, GPU
+memory, runtime and fallback, with measured numbers and file and line.
+
+### Knowledge: 3D area and seven reading guides
+- `knowledge/topics/3d/` (10 notes): when to use 3D (with CSS 3D patterns adapted from
+  web-designer-plugin, MIT), modelling and topology, PBR materials and baking, lighting and
+  rendering, the glTF web pipeline, three.js integration, the maths of 3D, optimisation as a
+  decision problem, measuring impact with experiments, sourcing models.
+- Reading guides for Freeman (Blender), Tazetdinov (Three.js and Next.js), Straccia (Three.js and
+  A-Frame), Kochenderfer and Wheeler (Algorithms for Optimization), Chen and Moser (Applied
+  Mathematics Toolkit), Taddy et al. (Modern Business Analytics), Edward et al. (Enterprise GenAI).
+  Notes cite chapters; no book text is reproduced.
+- English and Italian aliases for 3D searches. Relevance on the 100-question set is unchanged
+  (terms 98%, plain 45%, Italian 100%, held-out 85% in the top 3); golden snapshot updated.
+
+### Wiring
+- `start` routes 3D requests to `model-3d` (routing table rows 31–32, cases 51–53).
+- `build`, `build-site`, `assets`, `scroll-film` hand 3D work to `model-3d`; `verify` gains a 3D
+  check (budgets, FPS, fallback, CSP); `qa-tester` tests the viewer; `design-critic` judges 3D realism.
+
 ## 3.2.0 (2026-12-03)
 
 ### Knowledge search: finds the right note more often

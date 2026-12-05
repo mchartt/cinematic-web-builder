@@ -1,7 +1,7 @@
 # Routing acceptance cases
 
-`fixtures/routing-cases.json` holds 50 requests with the lane the `start` skill should choose:
-the 30 phrases of `skills/start/references/routing-table.md` plus 20 new wordings, mostly Italian.
+`fixtures/routing-cases.json` holds 53 requests with the lane the `start` skill should choose:
+the 30 phrases of `skills/start/references/routing-table.md` (rows 31–32, added in 3.3.0, are covered by cases 51–53) plus 20 new wordings, mostly Italian.
 CI checks that the cases are well formed (`routing-cases.test.mjs`); the run itself needs Claude
 Code signed in, so it happens on your computer:
 

@@ -1,8 +1,8 @@
 ---
 name: start
-description: "Entry point of cinematic-web-builder. Use FIRST for any website request when no other plugin skill is already running: it reads the project state, understands what the person wants (new site, resume, change, redesign, audit, security, maintenance, deploy, one phase, a question) and sends them to the right lane or phase. Triggers: \"make me a website\", \"build a site for my business\", \"I have an idea for a site\", \"continue my site\", \"where are we\", \"add a page\", \"change the prices\", \"redesign my site\", \"is my site secure\", \"check my site\", \"put it online\", \"creami un sito\", \"riprendiamo il sito\", \"aggiungi una pagina\", \"rifai il sito\", \"/cinematic-web-builder:start\"."
+description: "Entry point of cinematic-web-builder. Use FIRST for any website request when no other plugin skill is already running: it reads the project state, understands what the person wants (new site, resume, change, redesign, audit, security, maintenance, deploy, one phase, a question) and sends them to the right lane or phase. Triggers: \"make me a website\", \"build a site for my business\", \"I have an idea for a site\", \"continue my site\", \"where are we\", \"add a page\", \"change the prices\", \"redesign my site\", \"is my site secure\", \"check my site\", \"put it online\", \"creami un sito\", \"riprendiamo il sito\", \"aggiungi una pagina\", \"rifai il sito\", \"modello 3D\", \"/cinematic-web-builder:start\"."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Start: understand the request, then route
@@ -53,10 +53,11 @@ Then read `../<lane>/SKILL.md` and follow it from its first step. Record the lan
 | Maintain | `maintain-site` | after launch: updates, backups, monitoring, monthly checks |
 | One phase | the phase skill | the person asks for exactly one thing (palette, deploy, copy check) |
 | Cinematic piece | `scroll-film` or `cinematic-ui` | a motion-led page or effect, alone |
+| 3D model | `model-3d` | a 3D object or viewer: make it (Blender, AI, licensed), optimise it, put it on a page |
 | Question | `knowledge` | "what is INP?", "how do I write a CSP?" |
 
 Phase skills: `setup`, `interview`, `goals`, `site-type`, `architecture`, `design`, `assets`,
-`build`, `secure-site`, `verify`, `deploy`, `recipes`.
+`build`, `model-3d`, `secure-site`, `verify`, `deploy`, `recipes`.
 
 ## Never
 

@@ -12,3 +12,10 @@ One guide per book in the owner's reference library. Each explains scope and poi
 - [Design and Implementation of Software Engineering for Modern Web Applications](software-engineering-web-applications.md), Mohammed Moreb
 - [Prompt Cartography: Interactive Web Map Design with LLMs](prompt-cartography.md), Ian Muehlenhaus
 - [Trendbook 2026](portobello-trendbook-2026.md), Portobello (Brazilian ceramics company)
+- [Mastering Blender 3D for Beginners](mastering-blender-3d.md), Adam Freeman
+- [3D Web Development with Three.js and Next.js](threejs-nextjs-3d-web.md), Andrei Tazetdinov
+- [Interactive Web Development With Three.js and A-Frame](interactive-web-threejs-aframe.md), Alessandro Straccia
+- [Algorithms for Optimization (2nd ed.)](algorithms-for-optimization.md), Mykel J. Kochenderfer and Tim A. Wheeler
+- [Applied Mathematics Toolkit: Modeling, Data, and Algorithms for Scientists and Engineers](applied-mathematics-toolkit.md), Nan Chen and Charlotte Moser
+- [Modern Business Analytics: Practical Data Science for Decision-making](modern-business-analytics.md), Matt Taddy, Leslie Hendrix and Matthew C. Harding
+- [Enterprise Guide for Implementing Generative AI and Agentic AI](enterprise-genai-agentic.md), Shakuntala Gupta Edward, Rahul Bhattacharya et al.

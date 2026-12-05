@@ -2,7 +2,7 @@
 name: verify
 description: "Checks a website before publishing with a chain of automatic and visual checks: build, console errors and broken resources, layout on desktop and phone, accessibility (axe-core + keyboard), structure and SEO, placeholder or trick-revealing copy, AI-tells and template look (Cinematic UI tells-check), motion proof and scroll smoothness, user-story paths, performance budget, security headers, extensibility test, legal duties. Produces a report and fixes defects. Triggers: \"check the site\", \"is it ready?\", \"verify before publishing\", \"any errors?\", \"test the site\", \"accessibility\", \"why does scrolling stutter?\", \"controlla il sito\". Phase 8 of build-site; produces docs/verify.md."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Verify the site
@@ -42,6 +42,7 @@ Each link adds problems to the report; none stops the others (Chain of Responsib
 | 13 | **Extensibility** | table in `docs/architecture.md`: each change touches the expected files | a typical change needs several components |
 | 14 | **Legal and privacy** | duties in `docs/site-type.md`: pages present, VAT number if due, accessibility statement if EAA scope, no non-essential cookie before consent (network requests on first load) | missing duty |
 | 15 | **Weight** | `python3 ../../shared/scripts/estimate-traffic.py --folder <build> --visits <estimate>` | (informative: drives hosting) |
+| 15b | **3D** (sites with 3D models) | `node ../model-3d/scripts/check-3d-budget.mjs <glb> --tier phone` and `--tier desktop` for every shipped GLB; FPS median while turning on real hardware (`window.__model3d` pattern); poster shown with WebGL off; reduced motion stops autorotation; CSP allows WebAssembly if decoders are used | budget exceeded without an ADR, phone FPS < 30, no fallback |
 | 16a | **Automated tests** | `npm test` and, if present, `npx playwright test` (Must stories at 1440 and 390 with axe) | any red test |
 | 16b | **Code metrics** | `node ../../shared/scripts/code-metrics.mjs site/src --json docs/metrics.json` | (informative: thresholds exceeded are judged and justified) |
 | 16c | **Design** | `/cinematic-web-builder:impeccable audit` on main pages, then `design-critic` on screenshots | unresolved blocking or material finding |

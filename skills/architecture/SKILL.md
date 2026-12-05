@@ -2,7 +2,7 @@
 name: architecture
 description: "Chooses the site's technology case by case (plain HTML, Astro, Next.js, SvelteKit, Shopify, WordPress, external services) explaining alternatives, and designs a readable, extensible architecture: rendering strategy per route, folder structure with each folder's responsibility, content separated from code with schemas, design patterns from the Refactoring.Guru catalogue where they solve a real problem, component and sequence diagrams, ADRs, i18n and security architecture, extensibility test. Triggers: \"which technology\", \"Astro or Next.js?\", \"how do I organise the code\", \"site architecture\", \"design patterns\", \"make it easy to extend\", \"folder structure\", \"che tecnologia uso\". Phase 4 of build-site; produces docs/architecture.md."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Site architecture

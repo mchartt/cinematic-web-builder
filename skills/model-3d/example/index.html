@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model-3d demo: a ceramic vase</title>
+<meta name="description" content="A photoreal ceramic vase built in Blender, shown with three.js: phone and desktop variants, a poster fallback, reduced motion respected.">
+<!-- The poster is the LCP image and the fallback: preload it, never the model. -->
+<link rel="preload" as="image" href="models/vase-poster-1600.webp" imagesrcset="models/vase-poster-800.webp 800w, models/vase-poster-1600.webp 1600w" imagesizes="(max-width: 900px) 100vw, 60vw">
+<style>
+  :root { --bg: #26221f; --ink: #efe9e1; --muted: #b9afa4; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem 4rem; display: grid; gap: 2rem; }
+  @media (min-width: 900px) { main { grid-template-columns: 3fr 2fr; align-items: center; min-height: 100vh; } }
+  h1 { font: 600 clamp(2rem, 5vw, 3.4rem)/1.05 Georgia, serif; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  p { color: var(--muted); max-width: 46ch; }
+  /* The stage keeps its aspect ratio before anything loads: no layout shift (CLS 0). */
+  .stage { position: relative; aspect-ratio: 4 / 3; margin: 0; border-radius: 4px; overflow: hidden; background: #3a342f; }
+  .stage img, .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .stage img { object-fit: cover; }
+  .stage canvas { opacity: 0; transition: opacity 600ms ease; touch-action: pan-y; cursor: grab; }
+  .stage.is-3d canvas { opacity: 1; }
+  .stage.is-3d img { visibility: hidden; transition: visibility 0s 600ms; }
+  .hint { position: absolute; left: 1rem; bottom: .8rem; font-size: .85rem; color: var(--muted); opacity: 0; transition: opacity 400ms; }
+  .stage.is-3d .hint { opacity: .9; }
+  #debug { position: fixed; right: .5rem; top: .5rem; font: 12px/1.4 ui-monospace, monospace; background: #000a; padding: .4rem .6rem; border-radius: 4px; white-space: pre; }
+  @media (prefers-reduced-motion: reduce) { .stage canvas, .hint { transition: none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<main>
+  <figure class="stage" id="stage">
+    <img src="models/vase-poster-1600.webp" srcset="models/vase-poster-800.webp 800w, models/vase-poster-1600.webp 1600w"
+         sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="1200" fetchpriority="high"
+         alt="A stoneware vase with a cream speckled glaze and a bare clay foot, on a warm grey backdrop.">
+    <canvas aria-hidden="true"></canvas>
+    <figcaption class="hint">Drag to turn the vase</figcaption>
+  </figure>
+  <section>
+    <h1>Cream glaze, bare foot.</h1>
+    <p>Thrown by hand, glazed to the last centimetre, 24 cm tall. Drag the vase to turn it and see how the
+       glaze pools near the base.</p>
+  </section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const params = new URLSearchParams(location.search);
+const stageEl = document.getElementById('stage');
+const canvas = stageEl.querySelector('canvas');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+// 1. Decide the tier before downloading anything (references/web-pipeline.md, "Device tiers").
+function chooseTier() {
+  if (params.get('tier')) return params.get('tier');
+  const c = navigator.connection;
+  if (c?.saveData || /(^|-)2g$/.test(c?.effectiveType ?? '')) return 'poster';
+  try { if (!document.createElement('canvas').getContext('webgl2')) return 'poster'; } catch { return 'poster'; }
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  const small = Math.max(screen.width, screen.height) < 1100;
+  const lowMemory = (navigator.deviceMemory ?? 8) <= 4;
+  return (coarse && small) || lowMemory ? 'phone' : 'desktop';
+}
+const tier = chooseTier();
+const stats = { tier, fps: 0, dpr: 0, triangles: 0, drawCalls: 0, ready: false, error: null };
+window.__model3d = stats;                       // read by tests (Playwright) and by the debug panel
+
+if (tier !== 'poster') {
+  // 2. Start after the page is idle: the poster has painted, the model never competes with it.
+  const start = () => mount().catch((err) => { stats.error = String(err); console.warn('[model-3d] keeping the poster:', err); });
+  const idle = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 300));
+  if (document.readyState === 'complete') idle(start, { timeout: 2000 });
+  else addEventListener('load', () => idle(start, { timeout: 2000 }), { once: true });
+}
+
+async function mount() {
+  const maxDpr = tier === 'phone' ? 1.5 : 2;    // pixels cost fill rate: past 2 nobody sees the difference
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, maxDpr));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.AgXToneMapping;   // the same view transform as the Blender poster
+  renderer.toneMappingExposure = 1.0;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;    // r187: PCFSoftShadowMap was removed; PCF + shadow.radius blurs
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x2b2724);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.55;
+  pmrem.dispose();
+
+  // Lights mirror the Blender studio: a soft warm key from front-left, a cool fill, a rim from behind.
+  const key = new THREE.DirectionalLight(0xfff1e2, 1.8);
+  key.position.set(-0.45, 0.95, 0.40);
+  key.castShadow = true;
+  key.shadow.mapSize.setScalar(tier === 'phone' ? 512 : 1024);
+  key.shadow.camera.near = 0.1; key.shadow.camera.far = 2;
+  Object.assign(key.shadow.camera, { left: -0.2, right: 0.2, top: 0.3, bottom: -0.1 });
+  key.shadow.radius = 6;
+  key.shadow.bias = -0.0004;
+  const rim = new THREE.DirectionalLight(0xdfe8ff, 1.2);
+  rim.position.set(0.25, 0.45, -0.6);
+  scene.add(key, rim, new THREE.HemisphereLight(0xf3ece4, 0x2b2724, 0.25));
+
+  // A floor that only receives the shadow: the vase sits, it does not float.
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(0.6, 48), new THREE.ShadowMaterial({ opacity: 0.35 }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
+
+  const camera = new THREE.PerspectiveCamera(22, 4 / 3, 0.05, 10);   // long lens, like the 85 mm poster
+  camera.position.set(0, 0.30, 1.05);
+
+  const loader = new GLTFLoader()
+    .setMeshoptDecoder(MeshoptDecoder)
+    .setKTX2Loader(new KTX2Loader().setTranscoderPath('https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/libs/basis/').detectSupport(renderer));
+  const gltf = await loader.loadAsync(`models/vase-${tier}.glb`);
+  const model = gltf.scene;
+  model.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    stats.triangles += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3;
+    const maps = ['map', 'roughnessMap', 'normalMap'];
+    for (const m of maps) if (o.material[m]) o.material[m].anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  });
+  scene.add(model);
+  const box = new THREE.Box3().setFromObject(model);
+  const target = box.getCenter(new THREE.Vector3());
+
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.copy(target);
+  controls.enableDamping = true;
+  controls.enablePan = false;
+  controls.enableZoom = false;                   // the page scrolls; wheel must not be stolen
+  controls.minPolarAngle = Math.PI * 0.30;
+  controls.maxPolarAngle = Math.PI * 0.52;
+  controls.autoRotate = !reduceMotion.matches;
+  controls.autoRotateSpeed = 0.6;
+  controls.listenToKeyEvents(window);
+  reduceMotion.addEventListener('change', () => { controls.autoRotate = !reduceMotion.matches; wake(); });
+  controls.update();
+
+  function resize() {
+    const { width, height } = canvas.getBoundingClientRect();
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(() => { resize(); wake(); }).observe(stageEl);
+  resize();
+
+  // 3. Render only when something changes or moves, and only while the stage is on screen and the tab visible.
+  let visible = true, running = false, last = performance.now();
+  const frames = [];
+  function frame(now) {
+    const dt = now - last; last = now;
+    const moving = controls.update();
+    renderer.render(scene, camera);
+    if (dt < 250) frames.push(dt);
+    if (frames.length >= 60) adapt();
+    if (!stats.ready) { stats.ready = true; stageEl.classList.add('is-3d'); }
+    running = visible && !document.hidden && (controls.autoRotate || moving);
+    if (running) requestAnimationFrame(frame);
+  }
+  function wake() { if (!running && visible && !document.hidden) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
+  controls.addEventListener('start', wake);
+  controls.addEventListener('change', wake);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(stageEl);
+  document.addEventListener('visibilitychange', wake);
+
+  // 4. Adaptive resolution: if the median frame is slower than 30 FPS, drop pixel ratio by a quarter step.
+  function adapt() {
+    const sorted = frames.splice(0).sort((a, b) => a - b);
+    const median = sorted[sorted.length >> 1];
+    stats.fps = Math.round(1000 / median);
+    stats.dpr = renderer.getPixelRatio();
+    stats.drawCalls = renderer.info.render.calls;
+    if (median > 1000 / 30 && renderer.getPixelRatio() > 1) {
+      renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - 0.25));
+      resize();
+    }
+    if (params.has('debug')) debug.textContent = `tier ${stats.tier}\nfps ${stats.fps}\ndpr ${stats.dpr}\ntris ${stats.triangles | 0}\ndraws ${stats.drawCalls}`;
+  }
+  let debug = null;
+  if (params.has('debug')) { debug = document.createElement('div'); debug.id = 'debug'; document.body.append(debug); }
+  wake();
+}
+</script>
+</body>
+</html>

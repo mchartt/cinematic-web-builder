@@ -35,3 +35,5 @@ Examples are in English and Italian; match meaning, not exact words. "State" is 
 | 28 | "Check before launch" | phase 8 | verify | |
 | 29 | "Set up tools / API keys" | any | setup | never print keys |
 | 30 | "Make a logo" | any | assets (or design if no direction yet) | |
+| 31 | "Add a 3D model of my product" / "crea un modello 3D ultra realistico" | any | model-3d | inside build if a project is in phase 7 |
+| 32 | "This GLB is too heavy on phones" / "il modello 3D scatta sul telefono" | any | model-3d (phases 6–8) | measure with check-3d-budget first |

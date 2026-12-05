@@ -2,7 +2,7 @@
 name: assets
 description: "Plans, gathers and creates a website's assets (logo, photos, illustrations, icons, fonts, video, share image, favicon) choosing the right source for each: the person's material from Google Drive, licensed stock, generation with OpenAI Images, fal, Higgsfield or Blender plates (Cinematic UI rigs), graphics with Canva or Figma. Records source, licence, prompt, cost and alt text in a manifest and optimises images for the web (AVIF/WebP in several sizes). Triggers: \"create the site images\", \"I need photos\", \"generate an image\", \"logo\", \"favicon\", \"optimise images\", \"site assets\", \"crea le immagini\". Phase 6 of build-site."
 metadata:
-  version: "3.2.0"
+  version: "3.3.0"
 ---
 
 # Site assets
@@ -55,6 +55,8 @@ generate. Missing assets stay `[TO PROVIDE: …]` in the plan (the copy check pr
 
 If Blender is available (local MCP or `blender --version`), controlled geometry, light and camera come
 from `../cinematic-ui/scripts/blender-shoot.py` with the studio rigs in `scripts/blender-rigs/`.
+Real-time 3D models (GLB for a viewer or a three.js scene) are made in `../model-3d/SKILL.md`; record
+them here with source, licence, lane, cost and the poster's alt text.
 
 ### With connectors
 

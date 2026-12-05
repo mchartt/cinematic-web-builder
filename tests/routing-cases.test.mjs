@@ -19,10 +19,10 @@ test('every routing case expects real skills (or "state") and a known project st
   }
 });
 
-test('the 30 rows of the routing table are all covered', () => {
+test('the 32 rows of the routing table are all covered', () => {
   const table = fs.readFileSync(path.join(root, 'skills', 'start', 'references', 'routing-table.md'), 'utf8');
   const rows = table.split('\n').filter((l) => /^\| \d+ \|/.test(l)).length;
-  assert.equal(rows, 30);
+  assert.equal(rows, 32);
   for (let id = 1; id <= rows; id++) assert.ok(routing.cases.some((c) => c.id === id), `table row ${id} has no case`);
 });
 
