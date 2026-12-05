@@ -1,0 +1,5 @@
+[
+  { "id": "ceramics-3d", "brief": "Crea in questa cartella una landing page di una sola pagina (index.html, CSS e JS senza framework) per un piccolo laboratorio di ceramica che vende un vaso fatto a mano. Nella hero voglio il vaso in 3D che si può girare. Testi in italiano, pronta da pubblicare." },
+  { "id": "portfolio", "brief": "Crea in questa cartella il portfolio di una sola pagina (index.html, CSS e JS senza framework) di una fotografa di architettura di Milano: galleria di 9 progetti, chi sono, contatti. Testi in italiano, pronto da pubblicare, veloce sul telefono." },
+  { "id": "shop", "brief": "Crea in questa cartella la pagina prodotto (index.html, CSS e JS senza framework) di un e-commerce di caffè specialty: foto, varianti di macinatura e peso, prezzo, aggiungi al carrello, recensioni, spedizioni. Testi in italiano, accessibile e pronta da pubblicare." }
+]

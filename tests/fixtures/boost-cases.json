@@ -1,0 +1,75 @@
+{
+  "inject": [
+    {
+      "prompt": "voglio una hero con un modello 3D che ruota allo scroll",
+      "notes": [
+        "knowledge/topics/3d/when-to-use-3d.md"
+      ],
+      "skill": "model-3d"
+    },
+    {
+      "prompt": "il sito è lento su telefono, sistemalo",
+      "notes": [
+        "knowledge/topics/performance/core-web-vitals.md"
+      ]
+    },
+    {
+      "prompt": "metti online il sito su Vercel con il mio dominio",
+      "notes": [
+        "knowledge/topics/operations/hosting-domains-deploy.md"
+      ],
+      "skill": "deploy"
+    },
+    {
+      "prompt": "make the palette warmer and check the contrast of body text",
+      "notes": [
+        "knowledge/topics/color/color-theory-and-palettes.md"
+      ],
+      "skill": "design",
+      "absent": [
+        "knowledge/topics/operations/launch-readiness.md"
+      ]
+    },
+    {
+      "prompt": "Crea in questa cartella una landing page di una sola pagina (index.html, CSS e JS senza framework) per un piccolo laboratorio di ceramica che vende un vaso fatto a mano. Nella hero voglio il vaso in 3D che si può girare. Testi in italiano, pronta da pubblicare.",
+      "notes": [
+        "knowledge/topics/3d/when-to-use-3d.md",
+        "knowledge/topics/site-types/landing-page.md",
+        "knowledge/topics/operations/launch-readiness.md"
+      ],
+      "absent": [
+        "knowledge/topics/operations/hosting-domains-deploy.md",
+        "knowledge/topics/architecture/choosing-a-stack.md"
+      ],
+      "skill": "model-3d"
+    },
+    {
+      "prompt": "Crea in questa cartella il portfolio di una sola pagina (index.html, CSS e JS senza framework) di una fotografa di architettura di Milano: galleria di 9 progetti, chi sono, contatti. Testi in italiano, pronto da pubblicare, veloce sul telefono.",
+      "notes": [
+        "knowledge/topics/site-types/portfolio.md",
+        "knowledge/topics/operations/launch-readiness.md"
+      ],
+      "absent": [
+        "knowledge/topics/operations/hosting-domains-deploy.md",
+        "knowledge/topics/architecture/choosing-a-stack.md"
+      ]
+    },
+    {
+      "prompt": "Crea in questa cartella la pagina prodotto (index.html, CSS e JS senza framework) di un e-commerce di caffè specialty: foto, varianti di macinatura e peso, prezzo, aggiungi al carrello, recensioni, spedizioni. Testi in italiano, accessibile e pronta da pubblicare.",
+      "notes": [
+        "knowledge/topics/site-types/ecommerce-store.md",
+        "knowledge/topics/patterns/ecommerce-product-page.md",
+        "knowledge/topics/operations/launch-readiness.md"
+      ],
+      "absent": [
+        "knowledge/topics/operations/hosting-domains-deploy.md"
+      ]
+    }
+  ],
+  "silent": [
+    "ok vai",
+    "sì procedi",
+    "scrivimi una mail al professore di databases",
+    "spiegami la dualità nella ricerca operativa con un esempio"
+  ]
+}

@@ -94,6 +94,18 @@ export default function Scene() {
 - `frameloop="demand"` renders only on change; with `autoRotate`, drei's controls invalidate each frame.
 - Avoid drei `<Environment preset=…>` in production: it downloads HDRIs from a third-party CDN
   (CSP and privacy); self-host an `.hdr` or use `RoomEnvironment` as above.
+- Metal models (brass, gold, steel): `RoomEnvironment` is too soft and they look dull. Use strip lights:
+  ```js
+  function metalEnvironment(renderer) {
+    const env = new THREE.Scene();
+    const strip = (w, h, x, y, z, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1, 0.97, 0.92).multiplyScalar(k), side: THREE.DoubleSide }));
+      m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
+    strip(0.6, 4, -2.5, 0.5, 1.5, 10); strip(0.4, 4, 2.5, 0.5, 1.2, 6); strip(3, 1.5, 0, 3, 0, 4);
+    return new THREE.PMREMGenerator(renderer).fromScene(env, 0.02).texture;   // black gaps between strips are the point
+  }
+  ```
+  See `knowledge/topics/3d/lighting-and-rendering.md`, "Metals need something to reflect".
 - `useGLTF.preload` only for models below the fold that will surely be needed; never before the poster paints.
 - Tazetdinov, ch. 13–17: R3F setup, state, controls, memoisation and profiling with `r3f-perf`.
 

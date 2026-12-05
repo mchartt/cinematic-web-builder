@@ -6,7 +6,7 @@
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-0b0b0d?style=flat-square"></a>
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-ff5a2c?style=flat-square">
   <img alt="22 skills" src="https://img.shields.io/badge/skills-22-1f2023?style=flat-square">
-  <img alt="11 agents" src="https://img.shields.io/badge/agents-11-1f2023?style=flat-square">
+  <img alt="14 agents" src="https://img.shields.io/badge/agents-14-1f2023?style=flat-square">
   <img alt="Windows, macOS, Linux" src="https://img.shields.io/badge/Windows%20·%20macOS%20·%20Linux-supported-1f2023?style=flat-square">
   <a href="https://github.com/mchartt/cinematic-web-builder/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mchartt/cinematic-web-builder/actions/workflows/ci.yml/badge.svg"></a>
 </p>
@@ -165,6 +165,8 @@ Reviews run in a **clean context**, so a critic never inherits the enthusiasm of
 | `engineering-reviewer` | contracts, ADTs and invariants, Liskov, SOLID, coupling, async, metrics, with file and line |
 | `qa-tester` | test plan from user stories (equivalence classes, boundaries, state graphs), Vitest, Playwright, axe, Lighthouse |
 | `security-reviewer` | OWASP Top 10:2025 and ASVS 5.0 review of plans and code; headers, CSP, secrets, dependencies |
+| `inspector` | at phase gates, checks every claim of done against evidence (files, test output, axe, screenshots), no placeholders, no skipped steps |
+| `counter-inspector` | reviews the inspector once: re-checks findings and a sample of accepted claims; the review ledger caps rounds and settles disputes by evidence, otherwise the person decides |
 | `3d-artist` | reviews 3D models and their page: scale, topology, UVs, PBR materials, light, budgets, GPU memory, FPS, fallback |
 | `impeccable-*` (5) | finish, motion, asset, documentation and live-edit helpers from Impeccable |
 
@@ -197,7 +199,7 @@ runs a BM25 search across three tiers:
 
 | Tier | What it is | Licence |
 |---|---|---|
-| `knowledge/topics/` | **97 original topic files** in 21 areas: 3D, accessibility, typography, colour, UX, patterns, motion, design systems, architecture, APIs, backend and data, security, performance, SEO and content, operations, maps, AI trends… Each has principles, do and don't lists, checklists, numbers and sources | MIT |
+| `knowledge/topics/` | **109 original topic files** in 23 areas: senior design, UX and engineering judgment, site types, 3D, accessibility, typography, colour, UX, patterns, motion, design systems, architecture, APIs, backend and data, security, performance, SEO and content, operations, maps, AI trends… Each has principles, do and don't lists, checklists, numbers and sources | MIT |
 | `knowledge/open/` | open documentation reproduced with attribution: **web.dev Learn** (130 modules), **OWASP Cheat Sheets** (143), **OWASP ASVS 5.0** | CC BY 3.0 / CC BY-SA 4.0 |
 | `knowledge/library/` | reading guides that point you to the best books on each topic | MIT |
 
@@ -233,6 +235,14 @@ A search from the command line takes about 0.1 s (it was 0.6–0.9 s before the 
 
 Hooks are plain Node, so they work the same on Windows, macOS and Linux.
 
+- **Before each request** about a website (prompt-boost): the request is split into facets
+  (3D, motion, e-commerce, legal, performance...) and each gets its own note and slice of the budget,
+  plus notes chosen as a senior would (the site type, one senior-judgment note on design, UX or engineering, and
+  the launch checklist when a page is built or published), with their checklist, numbers and matched
+  rules, never whole books; plus the project state from `docs/state.md` and the skill that fits,
+  about 1,500 tokens at most. Silent on short replies and
+  off-topic requests; every injection is logged in `.cwb/boost-log.jsonl`. Off with `CWB_BOOST=off`
+  or `{"promptBoost": false}`. Whether it helps is measured, not assumed: `tests/ab/`.
 - **After each edit** to a UI file: literal colours and fonts that bypass the design tokens, and
   text/background pairs with insufficient contrast.
 - **At the end of a turn**: placeholder text left in (`[TO PROVIDE]`, `[DA FORNIRE]`, lorem ipsum), a state file

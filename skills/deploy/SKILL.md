@@ -2,7 +2,7 @@
 name: deploy
 description: "Puts a website online choosing where and how from costs, commercial use, page weight and server needs (Cloudflare, Netlify, Vercel, GitHub Pages, Render/Railway), with transparent traffic calculation, GitHub link for automatic publishing, preview per change, domain and DNS (with SPF/DKIM/DMARC), security headers, monitoring, post-deploy checks, a tested rollback and instructions to update it. Triggers: \"put the site online\", \"publish\", \"deploy\", \"where do I host it?\", \"how much to keep it online\", \"connect the domain\", \"Vercel or Netlify?\", \"metti online il sito\". Phase 9 of build-site; produces docs/deploy.md."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Going online

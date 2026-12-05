@@ -2,7 +2,7 @@
 name: maintain-site
 description: "Keeps a live website healthy after launch: dependency and framework updates, backups and restore tests, uptime and error monitoring, Core Web Vitals and Search Console review, broken links, accessibility spot checks, privacy and legal page review, domain and certificate renewals, content freshness. Runs the weekly, monthly, quarterly or yearly routine and records it. Triggers: \"monthly check\", \"update dependencies\", \"maintain my site\", \"is everything ok with the site\", \"manutenzione del sito\", \"aggiorna il sito\"."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Maintain site

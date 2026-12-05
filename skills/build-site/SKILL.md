@@ -2,7 +2,7 @@
 name: build-site
 description: "Director of cinematic-web-builder: takes an idea to a complete, working website online, or resumes one, coordinating the phase skills in order (setup, interview, goals, site type, architecture, design, assets, build, secure, verify, deploy, recipes) with quality gates, independent reviewer agents and a project notebook in docs/ so work resumes anywhere. Two modes: guided (plain words, for non-experts) and studio (ADRs, NFRs with numbers, test-first, reviewers at every gate, for professionals and client work). Usually reached through the start skill. Triggers: \"build me a website\", \"from idea to online\", \"professional site for a client\", \"do it properly\", \"resume the site\", \"creami un sito\", \"sito professionale\"."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Build site: from idea to online
@@ -75,7 +75,10 @@ dependencies, forms provider); it never disappears.
    page before the rest.
 5. **Costs**: keep "spent so far" in `docs/state.md`; every paid call needs a yes first.
 6. **Knowledge**: when a rule, number or checklist is needed, search `knowledge` and cite it in
-   the phase file, so the person can read why.
+   the phase file, so the person can read why. Split each phase into sub-tasks, one per facet of the
+   brief, and search the notes for a sub-task when you start it, not all at the start (`build` §1b).
+   For facts that change (laws, prices, versions) or gaps in the notes, also search the web and cite
+   official sources with their date.
 
 ## Gates, reviewers, hooks
 
@@ -85,6 +88,12 @@ dependencies, forms provider); it never disappears.
   `ux-expert` (phases 2–3), `engineering-reviewer` (phase 4 and code), `design-system-architect` and
   `design-critic` (phase 5), `security-reviewer` (7S), `qa-tester` (7–9). In guided mode use them at
   least at gates 5, 7S and 8, and summarise their reports in plain words.
+- **Inspection** (did the work really happen?): at gates 5, 7, 8 and before deploy, open a review with
+  `node ../../hooks/scripts/review-ledger.mjs open <root> <gate>`, run `inspector` (claims against
+  evidence), let the person's site be fixed, run `inspector` once more on the fixes, then
+  `counter-inspector` once. The ledger refuses extra rounds, rejects repeated findings, settles disputes
+  by evidence and sends ties to the person; the end-of-turn hook reminds you of anything waiting for them.
+  Not every turn: the hook already does the cheap checks each turn for free.
 - **Hooks** run by themselves in projects with `docs/state.md`: after each edit (tokens, contrast,
   alt, focus, file size, Impeccable detector on UI files) and at the end of each turn
   (placeholders, checks not re-run, state not updated). Fix the site, not the check.

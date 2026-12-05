@@ -233,13 +233,25 @@ export function createKb({ tiers = TIERS, cacheDir = process.env.CWB_KB_CACHE ||
   function search(query, { top = 8, tier = null } = {}) {
     const { docs, postings, avg } = load();
     const { original, weighted, origin } = queryTerms(query);
-    const n = docs.length;
+    // With a tier filter, document frequencies count only that tier: otherwise adding books to
+    // another tier (the private library) would change the ranking of the notes.
+    const inTier = (id) => !tier || docs[id][3] === tier;
+    let n = docs.length;
+    let avgLen = avg;
+    if (tier) {
+      let len = 0;
+      n = 0;
+      for (const d of docs) if (d[3] === tier) { n++; len += d[4]; }
+      avgLen = n ? len / n : avg;
+    }
     const acc = new Map();
     for (const [t, weight] of weighted) {
       const i = lookup(t);
       if (i < 0) continue;
       const list = postings[i];
-      const df = list.length / 2;
+      let df = 0;
+      for (let k = 0; k < list.length; k += 2) if (inTier(list[k])) df++;
+      if (!df) continue;
       const idf = Math.log(1 + (n - df + 0.5) / (df + 0.5));
       for (let k = 0; k < list.length; k += 2) {
         const id = list[k];
@@ -247,7 +259,7 @@ export function createKb({ tiers = TIERS, cacheDir = process.env.CWB_KB_CACHE ||
         if (tier && d[3] !== tier) continue;
         const f = list[k + 1];
         const entry = acc.get(id) ?? { score: 0, covered: new Set() };
-        entry.score += weight * idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + (B * d[4]) / avg)));
+        entry.score += weight * idf * ((f * (K1 + 1)) / (f + K1 * (1 - B + (B * d[4]) / avgLen)));
         for (const word of origin.get(t)) entry.covered.add(word);
         acc.set(id, entry);
       }

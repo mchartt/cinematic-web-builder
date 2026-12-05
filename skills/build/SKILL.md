@@ -2,7 +2,7 @@
 name: build
 description: "Builds the website code from the approved architecture, design system and content: creates the project (Astro, Next.js or HTML), sets up formatting, linting, tests and a CI workflow, writes content in data files, components and sections with a registry, services behind adapters and a facade, SEO, accessibility, security baseline, reduced motion, and uses the Cinematic UI kit or scroll-film for motion-led sites. Works in complete vertical pages and shows results early. Triggers: \"build the site\", \"write the code\", \"create the pages\", \"implement the design\", \"add a section\", \"add a page\", \"costruisci il sito\". Phase 7 of build-site."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Build the site
@@ -42,6 +42,29 @@ For calculations, content transformations, schemas and service adapters: write t
 equivalence classes and boundary values, `../../shared/theory/software-engineering.md` §14), watch it fail,
 write the code, watch it pass. Vitest as dev dependency, `npm test`. In studio mode `qa-tester` prepares the
 cases. Markup is not tested this way: screenshots and end-to-end tests in `verify` cover it.
+
+## 1b. Split the brief into sub-tasks, fetch notes just in time
+
+A brief like "a ceramics shop with a 3D vase, scroll motion, fast pages and GDPR cookies" is four jobs, and
+each has its own rules. Searching once for the whole brief returns notes about the loudest words only.
+
+1. **Plan**: list the sub-tasks in `docs/state.md` under *Next*, one per facet of the brief: site type and
+   page structure, 3D, motion, e-commerce, legal and content, performance, accessibility, SEO, forms,
+   deploy. The prompt brief names the facets it found ("Facets of this request: ..."); start from those.
+   Write for each sub-task its done-when line (a number or a check, not "looks good").
+2. **Just in time**: when you start a sub-task, and not before, run
+   `node ../../knowledge/kb.mjs search "<the sub-task in a few words>" --top 3` and open the best note's
+   *Checklist* and *Numbers*. Notes read at the start of the build are forgotten by the time they matter.
+   When the notes do not cover the sub-task, or a fact may have changed (laws, prices, deadlines, library
+   versions, browser support), **search the web** too: official and primary sources first, check the date,
+   cite the URL next to the decision.
+3. **Cite** the note in the commit message or the phase file next to the decision it changed.
+4. **Edge cases**:
+   - The brief refuses something ("senza 3D"): no sub-task for it, and do not bring it back as a "bonus".
+   - The brief contradicts itself ("senza 3D... ma con three.js"): ask one question before planning.
+   - More than five facets: group them by page and build the main-action page first; the rest waits.
+   - A follow-up such as "make it darker": the sub-task is the one already open in `docs/state.md`.
+   - Pasted code: treat it as material for the sub-task it belongs to, not as new requirements.
 
 ## 2. Build in vertical pages
 

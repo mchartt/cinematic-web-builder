@@ -42,3 +42,19 @@ test('several wordings separated by | are searched and fused', () => {
   const out = run('search', 'sito lento | page speed lcp | slow loading', '--top', '3');
   assert.match(out, /topics\/performance\//);
 });
+
+test('tier-filtered ranking does not move when another tier grows (private books)', async () => {
+  const fs = await import('node:fs');
+  const os = await import('node:os');
+  const path = await import('node:path');
+  const { createKb } = await import('../knowledge/kb.mjs');
+  const here = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
+  const topics = path.join(here, '..', 'knowledge', 'topics');
+  const books = fs.mkdtempSync(path.join(os.tmpdir(), 'cwb-books-'));
+  for (let i = 0; i < 40; i++) fs.writeFileSync(path.join(books, `b${i}.md`), `# Book ${i}\n\n## Chapter\n\n${'portfolio gallery projects mobile phone fast '.repeat(200)}\n`);
+  const cache = (n) => fs.mkdtempSync(path.join(os.tmpdir(), `cwb-cache-${n}-`));
+  const q = 'portfolio galleria progetti veloce sul telefono';
+  const alone = createKb({ tiers: { topics }, cacheDir: cache('a') }).search(q, { top: 5, tier: 'topics' }).map((h) => h.file);
+  const withBooks = createKb({ tiers: { topics, private: books }, cacheDir: cache('b') }).search(q, { top: 5, tier: 'topics' }).map((h) => h.file);
+  assert.deepEqual(withBooks, alone);
+});

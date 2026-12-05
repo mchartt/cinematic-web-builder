@@ -2,7 +2,7 @@
 name: start
 description: "Entry point of cinematic-web-builder. Use FIRST for any website request when no other plugin skill is already running: it reads the project state, understands what the person wants (new site, resume, change, redesign, audit, security, maintenance, deploy, one phase, a question) and sends them to the right lane or phase. Triggers: \"make me a website\", \"build a site for my business\", \"I have an idea for a site\", \"continue my site\", \"where are we\", \"add a page\", \"change the prices\", \"redesign my site\", \"is my site secure\", \"check my site\", \"put it online\", \"creami un sito\", \"riprendiamo il sito\", \"aggiungi una pagina\", \"rifai il sito\", \"modello 3D\", \"/cinematic-web-builder:start\"."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Start: understand the request, then route

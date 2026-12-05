@@ -14,6 +14,7 @@
 //
 // Exit code: always 0. A broken hook must never stop the work: internal errors go to stderr.
 
+import { pendingForPerson } from './review-ledger.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -173,13 +174,21 @@ function checkRootAtStop(root, files, session) {
   if (siteFiles.length && !stateTouched) {
     items.push(`${path.relative(root, statePath)} was not updated in this turn: write the next action and the open questions, so the work can be resumed anywhere.`);
   }
+  items.push(...reviewItems(root));
   return items.map((item) => `${path.basename(root)}: ${item}`);
+}
+
+/** Gates whose inspector/counter-inspector review ended with questions for the person (review-ledger.mjs). */
+function reviewItems(root) {
+  return pendingForPerson(root).map((p) => `Review of gate ${p.gate} needs the person: ${p.findings.slice(0, 3).join('; ')}. Ask them; agents do not get another round.`);
 }
 
 export function countPlaceholders(text) {
   return (text.match(/\[TO PROVIDE/g) ?? []).length
     + (text.match(/\[DA FORNIRE/g) ?? []).length
-    + (text.match(/lorem ipsum/gi) ?? []).length;
+    + (text.match(/lorem ipsum/gi) ?? []).length
+    + (text.match(/\b(nome cognome|john doe|your name here|il tuo nome)\b/gi) ?? []).length
+    + (text.match(/\b(p\.? ?iva|vat)\W{0,3}0{8,}\b/gi) ?? []).length;
 }
 
 // ---------------------------------------------------------------------------

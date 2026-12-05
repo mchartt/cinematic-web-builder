@@ -2,7 +2,7 @@
 name: knowledge
 description: "Searches the cinematic-web-builder knowledge base and answers with citations: modern web and visual design, typography, colour, UX, accessibility (WCAG 2.2, EAA), CSS 2026, motion, design systems, architecture, software engineering, API design, Supabase and Postgres, web security (OWASP Top 10:2025, ASVS 5, CSP), performance (Core Web Vitals), SEO, maps, trends. Use when a person asks a question about these topics, and inside any other plugin skill that needs a rule, a number or a checklist. Triggers: \"what is\", \"how do I\", \"best practice\", \"what does WCAG say\", \"che cos'è\", \"come si fa\"."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Knowledge: search, read, answer with sources

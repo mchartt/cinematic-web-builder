@@ -2,7 +2,7 @@
 name: design
 description: "Designs a website the way a studio does: page modes, the Cinematic UI six-axis creative engine and Anti-Template Lock, a compact plan reviewed against defaults (frontend-design), variant exploration with Superdesign, product context and critique with Impeccable, named concepts critiqued independently (design-critic), art direction (palette with verified contrast, font pairing, logo, shapes, photography, motion), a three-tier design system by design-system-architect (tokens.css, design-tokens.json, DESIGN.md, component specs), wireframes and mockups in Figma, Canva, Superdesign or HTML preview. Triggers: \"what style\", \"palette and fonts\", \"design system\", \"design tokens\", \"wireframe\", \"mockup\", \"show me how it will look\", \"art direction\", \"design variants\", \"make it not look like a template\", \"DESIGN.md\". Phase 5 of build-site; produces docs/design.md and tokens."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Site design

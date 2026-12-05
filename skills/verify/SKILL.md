@@ -2,7 +2,7 @@
 name: verify
 description: "Checks a website before publishing with a chain of automatic and visual checks: build, console errors and broken resources, layout on desktop and phone, accessibility (axe-core + keyboard), structure and SEO, placeholder or trick-revealing copy, AI-tells and template look (Cinematic UI tells-check), motion proof and scroll smoothness, user-story paths, performance budget, security headers, extensibility test, legal duties. Produces a report and fixes defects. Triggers: \"check the site\", \"is it ready?\", \"verify before publishing\", \"any errors?\", \"test the site\", \"accessibility\", \"why does scrolling stutter?\", \"controlla il sito\". Phase 8 of build-site; produces docs/verify.md."
 metadata:
-  version: "3.3.0"
+  version: "3.6.1"
 ---
 
 # Verify the site
